@@ -119,6 +119,15 @@
 
   #frase .mo-gt__type { font-size: clamp(52px, 9.4vw, 144px); line-height: .98; }
   #frase .mo-gt__row { margin-top: var(--s-6); }
+  /* celular: "Atendimento" inteiro numa linha (sem hífen) e letras sólidas, legíveis sobre o fundo */
+  @media (max-width: 639px) {
+    #frase .mo-gt__type { font-size: clamp(38px, 12.4vw, 60px); line-height: 1.02; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal;
+      background-image: linear-gradient(100deg, #f4f7ff 30%, #5ce1e6) !important; -webkit-text-fill-color: transparent; color: transparent; }
+  }
+  /* celular e tablet: o vídeo do topo já tem o próprio botão de pausa; o do movimento (que ficava em cima dele) sai */
+  @media (max-width: 1023px) { .ws-hero > .ws-pause { display: none !important; } }
+  /* celular: o botão fixo de pausa no canto esquerdo ficava por cima dos textos; a faixa e o vídeo têm o próprio */
+  @media (max-width: 639px) { .ws-pause--fixed { display: none !important; } }
   .work__img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid #2a4380; border-radius: var(--r-lg); }
   #como-funciona .panel { --p-h: 260px; }
   .faq__photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(600px, var(--ly-fit)); }
