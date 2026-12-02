@@ -134,7 +134,7 @@
   .faq__photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
   @media (max-width: 1023px) { .faq__photo { height: auto; aspect-ratio: 16 / 9; margin-top: var(--s-7); } }
   @media (min-width: 640px) and (max-width: 1023px) { #servicos, #trabalhos, #como-funciona, #exemplos, #setores { --h: 2 } }
-  @media (max-width: 639px) { #servicos .panel, #como-funciona .panel { --p-h: 200px; } #servicos, #trabalhos, #como-funciona, #exemplos, #setores { --hm: 2 } .faq__photo { display: none; } }
+  @media (max-width: 639px) { #servicos .panel, #como-funciona .panel { --p-h: 200px; } #servicos, #exemplos, #setores { --hm: 2 } .faq__photo { display: none; } }
 
   /* segmentos: seletor "Qual é o seu negócio?" */
   .seg__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--s-5); }
@@ -309,6 +309,42 @@
   /* as duas faixas (serviços e clientes) rolam mesmo com "reduzir movimento" ligado, mais devagar e com pausa */
   @media (prefers-reduced-motion: reduce) { .ws-marquee .ws-marquee__track { animation: ws-marq 60s linear infinite !important; } .ws-marquee .ws-marquee__track > [aria-hidden] { display: inline-flex !important; } .ws-marquee .ws-pause { display: grid !important; } .cli .cli__track { animation-duration: 45s !important; animation-iteration-count: infinite !important; } }
   @media (max-width: 639px) { .cli__logo { width: 200px; height: 96px; padding: 14px 20px; } .cli__logo img { max-height: 56px; } .cli__logo--sesc img { max-height: 68px; } }
+
+  /* ajustes de 02/12: setores numa tela, segmentos mais baixos, perguntas cabendo, faixa de clientes com ar */
+  @media (min-width: 1024px) {
+    .setores__body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gutter); align-items: stretch; }
+    .setores__body .setores__photo { aspect-ratio: auto; margin: 0; height: 100%; min-height: 0; order: 2; }
+    #setores .section-head h2, #segmentos .section-head h2 { max-width: none; }
+    .setores__body > .grid { row-gap: 16px; }
+    .setores__body > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .setores__body > .grid > .setor { grid-column: auto; padding: 16px 20px; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; row-gap: 8px; }
+    .setores__body .setor__ic { width: 40px; height: 40px; }
+    .setores__body .setor h3 { margin: 0; align-self: center; }
+    .setores__body .setor p, .setores__body .setor .link { grid-column: 1 / -1; }
+    .setores__body .setor p { font-size: 15px; line-height: 1.45; }
+    #perguntas .faq > .faq__item { padding-block: 11px; }
+    #perguntas .faq > .faq__item:first-child { padding-top: 0; }
+    .cli-band { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+  }
+  @media (min-width: 1280px) {
+    #segmentos .seg__panel--video { grid-template-columns: minmax(0, 1.25fr) minmax(0, .72fr) minmax(0, .95fr); align-items: center; }
+    #segmentos .seg__panel--video .seg__side { grid-column: auto; grid-template-columns: 1fr; }
+    #segmentos .seg__panel--video .seg__side > .seg__sim { grid-column: auto; }
+    #segmentos .seg__panel--video { padding-block: 24px; }
+    #segmentos .seg__video video { max-height: 500px; width: auto; margin-inline: auto; }
+    .hero__art .ws-glass.ws-app { margin-right: 12px; }
+  }
+  .seg__main h3 { font-size: clamp(22px, 2vw, 26px); }
+  .tile { display: block; overflow: hidden; border-radius: var(--r-lg); }
+  .tile .work__img { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .tile:hover .work__img { transform: scale(1.025); }
+  .ws-wa { transition: translate .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, opacity .3s ease; }
+  .ws-wa.is-hero { opacity: 0; pointer-events: none; }
+  @media (max-width: 639px) { .dg-cap__l { white-space: normal; font-size: 11px; line-height: 1.2; } }
+  @media (max-width: 639px) { footer.closing > .wrap { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 379px) { .closing__links > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; } .closing__links > .grid > * { grid-column: auto; } .closing__links > .grid > .span-4 { grid-column: 1 / -1; } }
+  @media (max-width: 379px) { .closing__cta h2 { font-size: clamp(28px, 9.5vw, 36px); overflow-wrap: anywhere; } .closing__links, .closing__links * { min-width: 0; overflow-wrap: anywhere; } }
+
 </style>
 </head>
 <body>
@@ -357,17 +393,17 @@
         <div class="nav__menu">
           <div class="wrap grid">
             <a class="menu-card span-4" href="clinicas.html">
-              <div class="panel"><img class="frame__img" src="assets/img/reels-frame.jpg" alt="Conversa em que o agente de IA confirma uma consulta" style="object-position: 50% 62%"></div>
+              <div class="panel"><img class="frame__img" src="assets/img/photo-f186238639-960.webp" alt="Recepção de clínica com balcão de mármore"></div>
               <span class="t-card">Clínicas · Recepção 24h</span>
               <span class="t-small muted">Odontológicas, médicas e de estética</span>
             </a>
             <a class="menu-card span-4" href="provedor.html">
-              <div class="panel"><img class="frame__img" src="assets/img/photo-f196835411-960.jpg" alt="Mulher com fones de ouvido digitando no celular"></div>
+              <div class="panel"><img class="frame__img" src="assets/img/photo-f25809117-960.webp" alt="Máquina de fusão de fibra óptica"></div>
               <span class="t-card">Provedores · Central do Provedor</span>
               <span class="t-small muted">Atendimento, ordens de serviço e painel</span>
             </a>
             <a class="menu-card span-4" href="advocacia.html">
-              <div class="panel"><img class="frame__img" src="assets/img/photo-f194134742-960.jpg" alt="Mulher lendo uma mensagem no celular" style="object-position: 50% 35%"></div>
+              <div class="panel"><img class="frame__img" src="assets/img/photo-f55666535-960.webp" alt="Contrato com uma caneta sobre a mesa"></div>
               <span class="t-card">Advocacia · Escritório em Dia</span>
               <span class="t-small muted">Atendimento, prazos e portal do cliente</span>
             </a>
@@ -426,7 +462,7 @@
             <div class="pn__kpis">
               <div><small>Pedidos hoje</small><strong>18</strong></div>
               <div><small>A receber no mês</small><strong>R$ 12.480</strong></div>
-              <div><small>Ordens de serviço</small><strong>7</strong></div>
+              <div><small>Ordens abertas</small><strong>7</strong></div>
             </div>
             <div class="pn__list">
               <div class="pn__row"><span class="pn__ic"><img src="assets/icons/ui-file-text.svg" alt=""></span><span>Pedido 0412 · Hotel Central</span><em class="chip chip--ok">Faturado</em></div>
@@ -446,7 +482,7 @@
       </div>
     </div></div>
     <div class="ws-front" aria-hidden="true"><svg preserveAspectRatio="none"></svg>
-      <div class="ws-float" data-x=".905" data-y=".09" data-d="1.3" data-r="3"><div class="ws-bubble"><img src="assets/icons/ui-file-text.svg" alt="">Pedido pelo app ✓</div></div>
+      <div class="ws-float" data-x=".87" data-y=".14" data-d="1.3" data-r="3"><div class="ws-bubble"><img src="assets/icons/ui-file-text.svg" alt="">Pedido pelo app ✓</div></div>
     </div>
     <button class="ws-pause" type="button" aria-label="Pausar o movimento" aria-pressed="false"></button>
   </section>
@@ -720,6 +756,7 @@
       <div class="section-head">
         <h2 id="setores-h">Para empresas de qualquer setor. <span class="muted">O sistema se adapta ao processo da empresa.</span></h2>
       </div>
+      <div class="setores__body">
       <figure class="setores__photo"><img src="assets/img/photo-f26572139.webp" srcset="assets/img/photo-f26572139-500.webp 500w, assets/img/photo-f26572139-960.webp 960w, assets/img/photo-f26572139.webp 1280w" sizes="(max-width: 1023px) 100vw, 1280px" width="1280" height="853" alt="Chão de fábrica com máquinas de usinagem e operadores trabalhando" loading="lazy" decoding="async" data-source="stand-in" data-subject="indústria"></figure>
       <div class="grid">
         <article class="card setor span-4">
@@ -758,6 +795,7 @@
           <p>Painéis de indicadores, atendimento ao cidadão e controle de processos, seguindo o rito de contratação de cada instituição.</p>
           
         </article>
+      </div>
       </div>
       <p class="ex__note">Não achou o seu setor? Conte no <a class="link" href="diagnostico.html">diagnóstico gratuito</a> como a sua empresa funciona hoje.</p>
     </div>
@@ -943,6 +981,10 @@
       });
     });
   });
+</script>
+<script>
+/* botão fixo do WhatsApp aparece depois do topo: no topo já há o botão do menu e o do hero */
+(function(){var wa=document.querySelector('.ws-wa'),h=document.querySelector('main > section.hero');if(!wa||!h||!('IntersectionObserver' in window))return;wa.classList.add('is-hero');new IntersectionObserver(function(e){wa.classList.toggle('is-hero',e[0].isIntersecting);},{threshold:.35}).observe(h);})();
 </script>
 </body>
 </html>
