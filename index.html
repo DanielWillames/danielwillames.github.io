@@ -215,6 +215,11 @@
   .cli__logo--sesc img { max-height: 72px; }
   .cli__logo--hbr img { width: 100%; max-height: none; }
   .cli__logo:hover img { opacity: 1; }
+  .partner { display: flex; align-items: center; justify-content: center; gap: var(--s-6); margin-top: var(--s-7); text-align: left; }
+  .partner__logo { flex: none; width: 200px; height: auto; opacity: .85; }
+  .partner__text { margin: 0; max-width: 46ch; color: var(--p-muted); font-size: 15px; line-height: 1.5; padding-left: var(--s-6); border-left: 1px solid rgb(92 225 230 / .24); }
+  .partner__text strong { color: #f4f7ff; font-weight: 600; }
+  @media (max-width: 639px) { .partner { flex-direction: column; gap: var(--s-4); text-align: center; } .partner__logo { width: 170px; } .partner__text { padding-left: 0; border-left: 0; } }
   @keyframes cli-run { to { transform: translateX(-50%); } }
   @media (max-width: 639px) { .cli-band { padding-block: var(--s-8); } .cli__logo { width: 200px; height: 64px; padding-inline: var(--s-5); } .cli__logo img { max-height: 44px; } .cli__logo--sesc img { max-height: 56px; } }
   /* as duas faixas (serviços e clientes) rolam mesmo com "reduzir movimento" ligado, mais devagar e com pausa */
@@ -628,6 +633,12 @@
       <div class="cli__track">
         <div class="cli__set"><div class="cli__logo"><img src="assets/img/clientes/senac-rn.png" width="1419" height="446" alt="Senac RN" loading="lazy"></div><div class="cli__logo cli__logo--sesc"><img src="assets/img/clientes/sesc-rn.svg" width="186" height="181" alt="Sesc RN" loading="lazy"></div><div class="cli__logo cli__logo--hbr"><img src="assets/img/clientes/hotel-barreira-roxa.png" width="150" height="48" alt="Hotel Senac Barreira Roxa" loading="lazy"></div><div class="cli__logo"><img src="assets/img/clientes/senac-rn.png" width="1419" height="446" alt="" loading="lazy"></div><div class="cli__logo cli__logo--sesc"><img src="assets/img/clientes/sesc-rn.svg" width="186" height="181" alt="" loading="lazy"></div><div class="cli__logo cli__logo--hbr"><img src="assets/img/clientes/hotel-barreira-roxa.png" width="150" height="48" alt="" loading="lazy"></div></div>
         <div class="cli__set" aria-hidden="true"><div class="cli__logo"><img src="assets/img/clientes/senac-rn.png" width="1419" height="446" alt="" loading="lazy"></div><div class="cli__logo cli__logo--sesc"><img src="assets/img/clientes/sesc-rn.svg" width="186" height="181" alt="" loading="lazy"></div><div class="cli__logo cli__logo--hbr"><img src="assets/img/clientes/hotel-barreira-roxa.png" width="150" height="48" alt="" loading="lazy"></div><div class="cli__logo"><img src="assets/img/clientes/senac-rn.png" width="1419" height="446" alt="" loading="lazy"></div><div class="cli__logo cli__logo--sesc"><img src="assets/img/clientes/sesc-rn.svg" width="186" height="181" alt="" loading="lazy"></div><div class="cli__logo cli__logo--hbr"><img src="assets/img/clientes/hotel-barreira-roxa.png" width="150" height="48" alt="" loading="lazy"></div></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="partner" role="group" aria-label="Parceria Dell Technologies">
+        <img class="partner__logo" src="assets/img/parceiros/dell-technologies.png" width="284" height="37" alt="Dell Technologies" loading="lazy">
+        <p class="partner__text"><strong>Parceira Dell Technologies.</strong> Fornecemos computadores, notebooks e servidores Dell com nota fiscal para empresas e órgãos públicos do RN.</p>
       </div>
     </div>
   </div>
