@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Willames Store: atendimento com IA, sistemas, sites e anúncios</title>
-<meta name="description" content="Tecnologia que atende, vende e organiza a sua empresa: atendimento com IA no WhatsApp, sistemas e integração, sites, anúncios e conteúdo. Para empresas de qualquer setor e órgãos públicos. Parnamirim-RN, para todo o Brasil.">
+<title>Willames Store: sistemas, aplicativos, sites e atendimento com IA</title>
+<meta name="description" content="Tecnologia que organiza, vende e atende a sua empresa: sistemas sob medida, aplicativos web, sites, anúncios, atendimento com IA e conteúdo. Para empresas de qualquer setor e órgãos públicos. Parnamirim-RN, para todo o Brasil.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Willames Store: tecnologia que atende, vende e organiza a sua empresa">
-<meta property="og:description" content="Atendimento com IA, sistemas e integração, sites, anúncios e conteúdo. Faça o diagnóstico gratuito.">
+<meta property="og:title" content="Willames Store: tecnologia que organiza, vende e atende a sua empresa">
+<meta property="og:description" content="Sistemas, aplicativos web, sites, anúncios, atendimento com IA e conteúdo. Faça o diagnóstico gratuito.">
 <meta property="og:url" content="https://willamesstore.com.br/">
 <meta property="og:image" content="https://willamesstore.com.br/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -133,8 +133,8 @@
   .faq__photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(600px, var(--ly-fit)); }
   .faq__photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
   @media (max-width: 1023px) { .faq__photo { height: auto; aspect-ratio: 16 / 9; margin-top: var(--s-7); } }
-  @media (min-width: 640px) and (max-width: 1023px) { #servicos, #trabalhos, #como-funciona, #agente { --h: 2 } }
-  @media (max-width: 639px) { #servicos .panel, #como-funciona .panel { --p-h: 200px; } #servicos, #trabalhos, #como-funciona, #agente { --hm: 2 } .faq__photo { display: none; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #servicos, #trabalhos, #como-funciona, #exemplos { --h: 2 } }
+  @media (max-width: 639px) { #servicos .panel, #como-funciona .panel { --p-h: 200px; } #servicos, #trabalhos, #como-funciona, #exemplos { --hm: 2 } .faq__photo { display: none; } }
 
   /* segmentos: seletor "Qual é o seu negócio?" */
   .seg__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--s-5); }
@@ -198,9 +198,79 @@
   .frentes__cta p { margin: 0; max-width: 60ch; color: var(--p-muted); }
   .frentes__cta strong { color: var(--p-ink); }
   /* o painel muda de tamanho conforme o nicho: a seção cresce quando a tela é baixa, sem invadir a próxima */
-  main > section#segmentos, main > section#servicos { height: auto; min-height: 100vh; min-height: 100svh; }
-  main > section#segmentos > .wrap, main > section#servicos > .wrap { height: auto; }
+  main > section#segmentos, main > section#servicos, main > section#exemplos { height: auto; min-height: 100vh; min-height: 100svh; }
+  main > section#segmentos > .wrap, main > section#servicos > .wrap, main > section#exemplos > .wrap { height: auto; }
+  @media (max-width: 639px) { .seg__tab { min-height: 44px; } .frentes__cta .btn { width: 100%; white-space: normal; text-align: center; } }
   @media (max-width: 639px) { .seg__tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--s-4, 16px)); padding: 2px var(--s-4, 16px) 8px; scrollbar-width: none; } .seg__tab { flex: none; } }
+
+  /* topo: o painel da empresa e o app do técnico, desenhados em HTML */
+  .ws-app .pn { position: absolute; left: 76px; right: 28px; top: 50px; bottom: 26px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; gap: 12px; padding: 16px; background: rgb(11 21 48 / .84); border: 1px solid #2a4380; border-radius: 14px; font: 400 14px/1.35 var(--font-text); color: #e9eefc; overflow: hidden; }
+  .pn__bar { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .pn__bar b { font: 600 16px/1.2 var(--font-display); letter-spacing: -0.02em; }
+  .pn__bar span { font-size: 12px; color: #9fb0d6; }
+  .pn__kpis, .mini__kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pn__kpis div, .mini__kpis div { background: #132a63; border-radius: 10px; padding: 9px 11px; min-width: 0; }
+  .pn__kpis small, .mini__kpis small { display: block; font-size: 11.5px; color: #9fb0d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pn__kpis strong { font: 600 20px/1.2 var(--font-display); letter-spacing: -0.02em; white-space: nowrap; }
+  .pn__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; align-content: start; }
+  .pn > *, .mini > * { min-width: 0; }
+  .pn__row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: #0f2252; }
+  .pn__row > span:nth-child(2) { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pn__ic { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: #0a1a3f; }
+  .pn__ic img { width: 15px; height: 15px; }
+  .pn__chart small { font-size: 11.5px; color: #9fb0d6; }
+  .pn__chart { display: flex; flex-direction: column; min-height: 0; }
+  .pn__chart .ws-bars { flex: 1; height: auto; min-height: 48px; max-height: 190px; margin-right: 210px; }
+  .chip { flex: none; font: 600 11px/1 var(--font-text); font-style: normal; padding: 5px 8px; border-radius: 99px; background: #1d3a7a; color: #cfe0ff; white-space: nowrap; }
+  .chip--ok { background: rgb(92 225 230 / .16); color: #5ce1e6; }
+  .chip--new { background: #3b8bff; color: #0a1a3f; }
+  .pn-phone { position: absolute; right: 18px; bottom: 18px; z-index: 2; width: 196px; padding: 14px; border-radius: 24px; border: 6px solid #0a1a3f; background: #f4f7ff; color: #0a1a3f; font: 400 12.5px/1.35 var(--font-text); box-shadow: 0 30px 60px -16px rgb(2 8 24 / .8); }
+  .pn-phone__top { display: flex; justify-content: space-between; align-items: baseline; }
+  .pn-phone__top b { font: 600 14px/1.2 var(--font-display); }
+  .pn-phone__top small { color: #52617e; }
+  .pn-phone__addr { margin: 4px 0 10px; color: #52617e; }
+  .pn-phone ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 7px; }
+  .pn-phone li { display: flex; align-items: center; gap: 8px; }
+  .pn-phone li::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #b8c3da; }
+  .pn-phone li.is-done::before { border-color: #3b8bff; background: #3b8bff radial-gradient(circle, #f4f7ff 0 2px, transparent 3px); }
+  .pn-phone__btn { display: block; text-align: center; padding: 9px; border-radius: 10px; background: #3b8bff; color: #0a1a3f; font-weight: 600; }
+  @media (max-width: 1023px) { .pn-phone { right: 14px; bottom: 14px; } }
+  @media (max-width: 639px) { .ws-app .pn { left: 12px; right: 12px; top: 40px; bottom: 12px; padding: 12px; gap: 10px; } .pn__chart, .pn-phone { display: none; } .pn__kpis strong { font-size: 15px; } .pn__row { padding: 7px 8px; font-size: 13px; } }
+
+  /* exemplos: abas por tipo de solução, três cartões com a tela de cada uma */
+  .ex__intro { margin: 0 0 var(--s-5); color: var(--p-muted); max-width: 60ch; }
+  .ex__panel[hidden] { display: none; }
+  .ex__panel:not([hidden]) { animation: segIn .35s ease both; }
+  .ex__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .ex { display: grid; grid-template-rows: auto auto auto 1fr; align-content: start; gap: 10px; padding: 16px 16px 20px; background: #11265a; border: 1px solid #2a4380; border-radius: 20px; }
+  .ex h3 { margin: 6px 0 0; font: 600 19px/1.2 var(--font-display); letter-spacing: -0.02em; }
+  .ex p { margin: 0; color: var(--p-muted); font-size: 15px; line-height: 1.45; }
+  .ex .ex__tag { justify-self: start; margin: 6px 0 -2px; font: 600 11px/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: #0a1a3f; background: #5ce1e6; border-radius: 99px; padding: 6px 10px; }
+  .ex__note { margin: var(--s-5) 0 0; color: var(--p-muted); }
+  .mini { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2px; min-height: 172px; padding: 12px 14px; background: #0a1a3f; border: 1px solid #2a4380; border-radius: 14px; font: 400 13px/1.35 var(--font-text); color: #e9eefc; }
+  .mini__bar { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 8px; }
+  .mini__bar b { font: 600 14px/1.2 var(--font-display); }
+  .mini__bar small { color: #9fb0d6; font-size: 12px; }
+  .mini__row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid rgb(255 255 255 / .07); }
+  .mini__row > span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini__row b { font-weight: 600; white-space: nowrap; }
+  .mini__kpis strong { font: 600 15px/1.25 var(--font-display); white-space: nowrap; }
+  .mini .ws-bars { height: 46px; margin-top: 10px; }
+  .mini__kan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mini__kan > div { display: grid; align-content: start; gap: 6px; padding: 8px; background: #132a63; border-radius: 10px; min-width: 0; }
+  .mini__kan small { font-size: 11px; color: #9fb0d6; white-space: nowrap; }
+  .mini__kan i { font-style: normal; font-size: 12px; padding: 6px 7px; background: #1d4fae; border-radius: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini__h { margin: 6px 0 0 !important; font: 600 18px/1.2 var(--font-display) !important; color: #f4f7ff !important; letter-spacing: -0.02em; }
+  .mini__p { margin: 4px 0 12px !important; font-size: 13px !important; }
+  .mini__btn { justify-self: start; padding: 8px 12px; border-radius: 10px; background: #3b8bff; color: #0a1a3f; font-weight: 600; }
+  .mini__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mini__grid i { aspect-ratio: 4 / 3; border-radius: 8px; background: linear-gradient(140deg, #1d4fae, #132a63 60%, rgb(92 225 230 / .35)); }
+  .mini--light { background: #f4f7ff; color: #0a1a3f; border-color: #d6deef; min-height: 0; }
+  .mini--light .mini__bar small { color: #52617e; }
+  .mini--light .mini__row { border-top-color: rgb(10 26 63 / .08); }
+  .mini--light .chip--ok { background: #dfeaff; color: #1446a8; }
+  @media (max-width: 1023px) { .ex__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 639px) { .ex__grid { grid-template-columns: 1fr; } .mini { min-height: 0; } }
   /* clientes: faixa de logos em movimento, no fim da página (padrão "logo wall": uma cor só, sem cartões) */
   .cli-band { position: relative; z-index: 1; padding: var(--s-9) 0 var(--s-9); }
   .cli-band__head { display: grid; justify-items: center; gap: var(--s-3); text-align: center; margin-bottom: var(--s-7); }
@@ -228,7 +298,7 @@
 </style>
 </head>
 <body>
-<!-- type: software (o agente de IA é o produto; o brief pede fundo vivo e movimento com o mouse, só liberados em tech)
+<!-- type: software (sistemas, aplicativos web e o agente de IA são o produto; o brief pede fundo vivo e movimento com o mouse, só liberados em tech)
      deal: hero collage (sorteado entre os heróis com luz que segue o mouse), nav nav-cards, close close-type, footer footer-dark (no chão da página, que já é escuro), rhythm space, buttons arrow, mark: o logo da própria Willames Store
      palette: as cores da marca (start.mjs brand: #0A1A3F, #F4F7FF, #3B8BFF), tipo Sora + Figtree; lit ground sky
      cena do hero própria (assets/ws): formas 3D flutuantes em SVG, partículas ligadas por linhas que reagem ao mouse, esfera e anéis, painel de vidro que inclina com o mouse; luz que segue o mouse em todas as seções e cartões (como o eucriosites.com.br); título com palavra que troca; faixa de serviços correndo
@@ -243,20 +313,20 @@
         <a class="nav__link" href="#servicos">Serviços <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
-            <a class="menu-card span-3" href="#servicos">
-              <div class="panel"><img class="frame__img" src="assets/img/reels-frame.jpg" alt="Conversa em que o agente de IA confirma um horário" style="object-position: 50% 62%"></div>
-              <span class="t-card">Atendimento com IA</span>
-              <span class="t-small muted">WhatsApp, Instagram e site, 24 horas</span>
-            </a>
-            <a class="menu-card span-3" href="#servicos">
+            <a class="menu-card span-3" href="#exemplos">
               <div class="panel"><img class="frame__img" src="assets/img/photo-f187688198-960.jpg" alt="Mãos com um celular sobre o teclado de um notebook"></div>
-              <span class="t-card">Sistemas e integração</span>
-              <span class="t-small muted">Pedidos, estoque, agenda e painel</span>
+              <span class="t-card">Sistemas e aplicativos</span>
+              <span class="t-small muted">Pedidos, estoque, agenda, financeiro e apps</span>
             </a>
             <a class="menu-card span-3" href="#servicos">
               <div class="panel"><img class="frame__img" src="assets/img/photo-f194134742-960.jpg" alt="Mulher lendo uma mensagem no celular" style="object-position: 50% 35%"></div>
               <span class="t-card">Site e tráfego</span>
               <span class="t-small muted">Sites rápidos, Google e Meta Ads</span>
+            </a>
+            <a class="menu-card span-3" href="clinicas.html">
+              <div class="panel"><img class="frame__img" src="assets/img/reels-frame.jpg" alt="Conversa em que o agente de IA confirma um horário" style="object-position: 50% 62%"></div>
+              <span class="t-card">Atendimento com IA</span>
+              <span class="t-small muted">WhatsApp, Instagram e site, 24 horas</span>
             </a>
             <a class="menu-card span-3" href="#trabalhos">
               <div class="panel"><img class="frame__img" src="assets/img/work-carrossel-o-que-eu-faco.jpg" alt="Capa de carrossel da Willames Store" style="object-position: 50% 30%"></div>
@@ -267,9 +337,9 @@
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="#segmentos">Segmentos</a></div>
-      <div class="nav__item"><a class="nav__link" href="#agente">Agente</a></div>
-      <div class="nav__item"><a class="nav__link" href="#trabalhos">Trabalhos</a></div>
-      <div class="nav__item"><a class="nav__link" href="#como-funciona">Etapas</a></div>
+      <div class="nav__item"><a class="nav__link" href="#exemplos">Exemplos</a></div>
+      <div class="nav__item"><a class="nav__link" href="clinicas.html">Clínicas</a></div>
+            <div class="nav__item"><a class="nav__link" href="#como-funciona">Etapas</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary btn--diag" href="diagnostico.html">Diagnóstico grátis</a>
@@ -288,19 +358,19 @@
       <canvas></canvas>
       <svg class="ws-blobs" preserveAspectRatio="none"></svg>
       <div class="ws-float ws-float--far" data-x=".36" data-y=".83" data-d=".35" data-r="-4"><div class="ws-card"><div class="ws-card__head"><img src="assets/icons/google-ads.svg" alt=""><span class="ws-card__url">Anúncio · suaclinica.com.br</span></div><b>Clínica de estética em Natal</b><small>Agende sua avaliação pelo WhatsApp</small></div></div>
-      <div class="ws-float ws-float--mid" data-x=".475" data-y=".36" data-d=".7" data-r="-8"><div class="ws-post"><img src="assets/img/work-carrossel-agente-ia-whatsapp.jpg" alt=""><div class="ws-post__bar"><img src="assets/icons/instagram.svg" alt="">Carrossel</div></div></div>
+      <div class="ws-float ws-float--mid" data-x=".475" data-y=".36" data-d=".7" data-r="-8"><div class="ws-post"><img src="assets/img/work-carrossel-por-que-ter-site.jpg" alt=""><div class="ws-post__bar"><img src="assets/icons/instagram.svg" alt="">Carrossel</div></div></div>
       <div class="ws-float ws-float--far" data-x=".12" data-y=".86" data-d=".3" data-r="5"><div class="ws-mini-site"><div class="ws-mini-site__bar"><i></i><i></i><i></i></div><div class="ws-mini-site__body"><b>Seu site no celular</b><span>Rápido e direto ao ponto</span><span class="ws-mini-site__btn">Chamar no WhatsApp</span></div></div></div>
       <div class="ws-float ws-float--mid" data-x=".54" data-y=".72" data-d=".9" data-r="6" data-m=".87,.2"><div class="ws-tile"><img src="assets/icons/meta.svg" alt=""></div></div>
       <div class="ws-float ws-float--far" data-x=".26" data-y=".05" data-d=".4" data-r="-6"><div class="ws-tile"><img src="assets/icons/instagram.svg" alt=""></div></div>
       <div class="ws-float ws-float--far" data-x=".985" data-y=".06" data-d=".5" data-r="8"><div class="ws-tile"><img src="assets/icons/google-ads.svg" alt=""></div></div>
-      <div class="ws-float ws-float--mid" data-x=".455" data-y=".15" data-d=".25" data-r="-5"><div class="ws-card ws-card--sys"><div class="ws-card__head"><img src="assets/icons/ui-file-text.svg" alt=""><span class="ws-card__url">Pedido 0412 · Sistema</span></div><b>Faturado e enviado ✓</b><small>Estoque e financeiro atualizados</small></div></div>
+      <div class="ws-float ws-float--mid" data-x=".455" data-y=".15" data-d=".25" data-r="-5"><div class="ws-card ws-card--sys"><div class="ws-card__head"><img src="assets/icons/ui-file-text.svg" alt=""><span class="ws-card__url">Estoque · Sistema</span></div><b>Toner 85A: 4 unidades</b><small>Pedido de reposição criado</small></div></div>
       <div class="ws-float ws-float--far" data-x=".455" data-y=".63" data-d=".2" data-r="4"><div class="ws-card ws-card--sys"><div class="ws-card__head"><img src="assets/icons/google-calendar.svg" alt=""><span class="ws-card__url">Agenda de hoje</span></div><b>12 horários · 3 confirmados agora</b></div></div>
       <div class="ws-rings"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i></i></div>
     </div>
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <h1 id="hero-h" aria-label="Tecnologia que atende, vende e organiza a sua empresa">Tecnologia que <span class="ws-rotate" data-words="atende,vende,organiza,agenda"><span>atende</span></span> a sua empresa</h1>
-        <p class="hero__lead">Atendimento com IA no WhatsApp, sistemas que ligam o que a sua empresa já usa, sites, anúncios e conteúdo. Para empresas de qualquer setor e órgãos públicos.</p>
+        <h1 id="hero-h" aria-label="Tecnologia que organiza, vende e atende a sua empresa">Tecnologia que <span class="ws-rotate" data-words="organiza,vende,atende,agenda"><span>organiza</span></span> a sua empresa</h1>
+        <p class="hero__lead">Sistemas sob medida, aplicativos web, sites, anúncios e atendimento com IA no WhatsApp, num painel só. Para empresas de qualquer setor e órgãos públicos.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="diagnostico.html">Fazer o diagnóstico gratuito</a>
           <a class="btn btn--secondary" href="https://wa.me/5584988674691?text=Oi%20Daniel%2C%20vi%20o%20site%20da%20Willames%20Store%20e%20quero%20saber%20mais">Chamar no WhatsApp</a>
@@ -308,25 +378,40 @@
         <p class="hero__proof">De Parnamirim-RN para todo o Brasil. Primeiro o problema, depois a proposta com valor fechado.</p>
       </div>
       <div class="hero__art ws-stage3d span-6 start-7">
-        <div class="ws-glass ws-video" data-video style="position:absolute;inset:0">
+        <div class="ws-glass ws-app" style="position:absolute;inset:0" role="img" aria-label="Painel de uma empresa com pedidos, ordens de serviço, valores a receber e contatos do site e do WhatsApp, e o aplicativo do técnico no celular">
           <div class="ws-glass__dots" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="ws-rail" aria-hidden="true">
-            <span class="is-on"><img src="assets/icons/whatsapp.svg" alt=""></span>
-            <span><img src="assets/icons/instagram.svg" alt=""></span>
-            <span><img src="assets/icons/meta.svg" alt=""></span>
+            <span class="is-on"><img src="assets/icons/ui-file-text.svg" alt=""></span>
+            <span><img src="assets/icons/google-calendar.svg" alt=""></span>
+            <span><img src="assets/icons/whatsapp.svg" alt=""></span>
             <span><img src="assets/icons/google-ads.svg" alt=""></span>
           </div>
-          <!-- o Reels do agente de IA (marketing/conteudo/reels-agente-clinica-2026-11-26), mudo e em loop -->
-          <video autoplay muted loop playsinline preload="metadata" poster="assets/img/reels-frame.jpg" width="1080" height="1920" aria-label="Demonstração: o agente de IA de uma clínica responde às 23h no WhatsApp e confirma uma consulta">
-            <source src="assets/media/reels-agente.mp4" type="video/mp4">
-          </video>
-          <button class="loop-pause" type="button" aria-label="Pausar o vídeo" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z"/></svg></button>
+          <div class="pn" aria-hidden="true">
+            <div class="pn__bar"><b>Painel · Sua Empresa</b><span>Hoje, 14:32</span></div>
+            <div class="pn__kpis">
+              <div><small>Pedidos hoje</small><strong>18</strong></div>
+              <div><small>A receber no mês</small><strong>R$ 12.480</strong></div>
+              <div><small>Ordens de serviço</small><strong>7</strong></div>
+            </div>
+            <div class="pn__list">
+              <div class="pn__row"><span class="pn__ic"><img src="assets/icons/ui-file-text.svg" alt=""></span><span>Pedido 0412 · Hotel Central</span><em class="chip chip--ok">Faturado</em></div>
+              <div class="pn__row"><span class="pn__ic"><img src="assets/icons/google-calendar.svg" alt=""></span><span>OS 087 · Instalação, 15h</span><em class="chip">Técnico a caminho</em></div>
+              <div class="pn__row"><span class="pn__ic"><img src="assets/icons/google-ads.svg" alt=""></span><span>Orçamento pelo site · Ana Souza</span><em class="chip chip--new">Novo</em></div>
+              <div class="pn__row"><span class="pn__ic"><img src="assets/icons/whatsapp.svg" alt=""></span><span>WhatsApp · dúvida sobre prazo</span><em class="chip chip--ok">Respondida</em></div>
+            </div>
+            <div class="pn__chart"><small>Vendas da semana</small><div class="ws-bars"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:46%"></i><i style="--h:64%"></i><i style="--h:72%"></i><i style="--h:90%"></i></div></div>
+          </div>
+          <div class="pn-phone" aria-hidden="true">
+            <div class="pn-phone__top"><b>App do técnico</b><small>OS 087</small></div>
+            <p class="pn-phone__addr">Rua das Flores · Centro</p>
+            <ul><li class="is-done">Equipamento instalado</li><li class="is-done">Teste com o cliente</li><li>Foto e assinatura</li></ul>
+            <span class="pn-phone__btn">Concluir serviço</span>
+          </div>
         </div>
       </div>
     </div></div>
     <div class="ws-front" aria-hidden="true"><svg preserveAspectRatio="none"></svg>
-      <div class="ws-float" data-x=".905" data-y=".2" data-d="1.3" data-r="3"><div class="ws-bubble"><img src="assets/icons/whatsapp.svg" alt="">Horário marcado ✓</div></div>
-      <div class="ws-float" data-x=".925" data-y=".78" data-d="1.4" data-r="-5"><div class="ws-card" style="width:170px"><div class="ws-card__head"><img src="assets/icons/meta.svg" alt=""><b>Contatos pelo anúncio</b></div><div class="ws-bars"><i style="--h:30%"></i><i style="--h:44%"></i><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:78%"></i><i style="--h:96%"></i></div></div></div>
+      <div class="ws-float" data-x=".905" data-y=".09" data-d="1.3" data-r="3"><div class="ws-bubble"><img src="assets/icons/ui-file-text.svg" alt="">Pedido pelo app ✓</div></div>
     </div>
     <button class="ws-pause" type="button" aria-label="Pausar o movimento" aria-pressed="false"></button>
   </section>
@@ -339,18 +424,12 @@
       <div class="grid">
         <article class="card card--row span-6">
           <p class="frente__num">01</p>
-          <h3>Atendimento com IA</h3>
-          <p>Agentes no WhatsApp, no Instagram e no site que respondem na hora, marcam horários e enviam orçamentos, 24 horas por dia. O que precisa de uma pessoa vai para a sua equipe.</p>
-          <div class="panel"><div class="dg" data-diagram><script type="application/json">{"layout":"lanes","alt":"Uma mensagem no WhatsApp às 23h chega ao agente, que responde a dúvida, marca o horário e envia o orçamento.","input":{"label":"WhatsApp","icon":"whatsapp"},"core":{"label":"Agente","icon":"ui:bot"},"lanes":[{"label":"Dúvida respondida","icon":"ui:message-circle","done":true},{"label":"Horário marcado","icon":"google-calendar","done":true},{"label":"Orçamento enviado","icon":"ui:file-text","done":true}]}</script></div></div>
-        </article>
-        <article class="card card--row span-6">
-          <p class="frente__num">02</p>
-          <h3>Sistemas e integração</h3>
-          <p>Pedidos, estoque, agenda e financeiro conversando entre si, num painel feito para o seu processo. Começamos ligando o que a empresa já usa e criamos o que falta. Os dados são sempre da empresa.</p>
+          <h3>Sistemas e aplicativos</h3>
+          <p>Pedidos, estoque, agenda e financeiro num painel feito para o seu processo, e aplicativos web que a equipe e os clientes usam no celular. Começamos ligando o que a empresa já usa e criamos o que falta. Os dados são sempre da empresa.</p>
           <div class="panel"><div class="dg" data-diagram><script type="application/json">{"layout":"hub","alt":"WhatsApp, agenda, planilhas e site ligados num painel único da empresa.","center":{"label":"Painel da empresa","icon":"ui:file-text"},"spokes":[{"label":"WhatsApp","icon":"whatsapp"},{"label":"Agenda","icon":"google-calendar"},{"label":"Planilhas e sistemas","icon":"ui:file-text"},{"label":"Site","icon":"ui:globe"}]}</script></div></div>
         </article>
         <article class="card card--row span-6">
-          <p class="frente__num">03</p>
+          <p class="frente__num">02</p>
           <h3>Site e tráfego</h3>
           <p>Sites e páginas que abrem rápido no celular e levam direto para a conversa, com anúncios no Google, no Instagram e no Facebook medidos pelos contatos que chegam.</p>
           <div class="panel" role="img" aria-label="Página de uma empresa no celular, com o botão Pedir pelo WhatsApp">
@@ -367,10 +446,16 @@
           </div>
         </article>
         <article class="card card--row span-6">
+          <p class="frente__num">03</p>
+          <h3>Atendimento com IA</h3>
+          <p>Agentes no WhatsApp, no Instagram e no site que respondem na hora, marcam horários e enviam orçamentos, 24 horas por dia. O que precisa de uma pessoa vai para a sua equipe. <a class="link" href="clinicas.html">Para clínicas: Recepção 24h</a></p>
+          <div class="panel"><div class="dg" data-diagram><script type="application/json">{"layout":"lanes","alt":"Uma mensagem no WhatsApp às 23h chega ao agente, que responde a dúvida, marca o horário e envia o orçamento.","input":{"label":"WhatsApp","icon":"whatsapp"},"core":{"label":"Agente","icon":"ui:bot"},"lanes":[{"label":"Dúvida respondida","icon":"ui:message-circle","done":true},{"label":"Horário marcado","icon":"google-calendar","done":true},{"label":"Orçamento enviado","icon":"ui:file-text","done":true}]}</script></div></div>
+        </article>
+        <article class="card card--row span-6">
           <p class="frente__num">04</p>
           <h3>Conteúdo</h3>
           <p>Vídeos e carrosséis para o Instagram e o LinkedIn com a cara da sua marca, agendados para sair no horário certo.</p>
-          <div class="panel"><img class="frame__img" src="assets/img/work-carrossel-agente-ia-whatsapp.jpg" alt="Capa de carrossel da Willames Store sobre o agente de IA no WhatsApp" loading="lazy" data-source="client" data-subject="carrossel da Willames Store" style="object-position: 50% 30%"></div>
+          <div class="panel"><img class="frame__img" src="assets/img/work-carrossel-o-que-eu-faco.jpg" alt="Capa de carrossel da Willames Store sobre os serviços" loading="lazy" data-source="client" data-subject="carrossel da Willames Store" style="object-position: 50% 30%"></div>
         </article>
       </div>
       <div class="frentes__cta">
@@ -395,7 +480,6 @@
             <h3>Paciente com dor não espera até amanhã.</h3>
             <p class="seg__prob">Ele manda mensagem à noite perguntando do convênio e do horário. Se ninguém responde, marca na clínica que respondeu primeiro.</p>
             <ul class="seg__servs"><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><div><b>Agente de IA no WhatsApp</b><span>Responde na hora, tira dúvidas de convênio, valores e tratamentos e já agenda a consulta. Urgência vai direto para a equipe.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Site profissional</b><span>Mostra os tratamentos, a equipe e o endereço, com o botão de agendar pelo WhatsApp.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></span><div><b>Google Ads e Meta Ads</b><span>Anúncios para quem pesquisa &quot;dentista perto de mim&quot; e para quem mora perto da clínica.</span></div></li></ul>
-            <a class="btn btn--primary seg__cta" href="https://wa.me/5584988674691?text=Oi%21%20Tenho%20uma%20cl%C3%ADnica%20odontol%C3%B3gica%20e%20quero%20ver%20a%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero ver a demonstração</a>
           </div>
           <div class="seg__media"><div class="seg__video"><video muted loop playsinline preload="metadata" poster="assets/img/demo-odonto.jpg?v=20261126" width="352" height="700" aria-label="Demonstração: o agente de IA de uma clínica odontológica atendendo no WhatsApp"><source src="assets/media/demo-odonto.mp4?v=20261126" type="video/mp4"></video><span class="seg__vtag">Demonstração · conversa simulada</span></div></div>
           <div class="seg__side">
@@ -434,68 +518,68 @@
             <p class="seg__kicker">Provedor de internet</p>
             <h3>Segunda via não deveria ocupar a sua equipe.</h3>
             <p class="seg__prob">Boleto, cliente sem internet, plano e cobertura. A equipe responde a mesma coisa o dia todo, e quem quer assinar fica na fila.</p>
-            <ul class="seg__servs"><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><div><b>Agente de IA no WhatsApp</b><span>Envia a segunda via, faz o primeiro atendimento técnico, confere a cobertura e agenda a instalação, ligado ao seu sistema.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Site profissional</b><span>Página dos planos com a consulta de cobertura e a assinatura pelo WhatsApp.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></span><div><b>Google Ads e Meta Ads</b><span>Anúncios no Instagram e no Google para os bairros que você atende.</span></div></li></ul>
+            <ul class="seg__servs"><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M9 9v9"/></svg></span><div><b>Sistema de ordens de serviço e app do técnico</b><span>O chamado vira uma ordem de serviço, o técnico recebe no celular, conclui com foto e o cliente é avisado.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><div><b>Agente de IA no WhatsApp</b><span>Envia a segunda via, confere a cobertura e agenda a instalação, ligado ao seu sistema.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Site e anúncios</b><span>Página dos planos com a consulta de cobertura e anúncios para os bairros que você atende.</span></div></li></ul>
             <a class="btn btn--primary seg__cta" href="https://wa.me/5584988674691?text=Oi%21%20Tenho%20um%20provedor%20de%20internet%20e%20quero%20ver%20a%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero ver a demonstração</a>
           </div>
           <div class="seg__side">
             <p class="seg__label">Números do mercado</p>
             <div class="seg__stat"><strong>79%</strong><p>dos brasileiros que usam WhatsApp também falam com empresas por ele.</p><a href="https://diariodocomercio.com.br/economia/whatsapp-79-dos-brasileiros-utilizam-app-para-se-comunicar-com-empresas/" target="_blank" rel="noopener">Fonte: Opinion Box, 2023</a></div><div class="seg__stat"><strong>7x</strong><p>mais chance de qualificar o contato para quem responde em até 1 hora, comparado a quem responde depois.</p><a href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads" target="_blank" rel="noopener">Fonte: Harvard Business Review, 2011</a></div>
-            <div class="seg__sim"><p class="seg__label">Exemplo ilustrativo</p><p>Se metade das 200 mensagens do dia é pedido de segunda via, são 100 atendimentos que o agente resolve sozinho, e a equipe fica livre para o suporte e as vendas.</p></div>
+            <div class="seg__sim"><p class="seg__label">Exemplo ilustrativo</p><p>Cada chamado do dia vira uma ordem de serviço com técnico e horário. Você vê no painel o que está aberto, o que atrasou e o que já foi resolvido.</p></div>
           </div>
-        </div><div class="seg__panel seg__panel--video" role="tabpanel" id="seg-p-imobiliaria" aria-labelledby="seg-t-imobiliaria" hidden>
+        </div><div class="seg__panel" role="tabpanel" id="seg-p-imobiliaria" aria-labelledby="seg-t-imobiliaria" hidden>
           <div class="seg__main">
             <p class="seg__kicker">Imobiliária</p>
             <h3>O corretor conversa com quem quer visitar.</h3>
             <p class="seg__prob">Muita gente só quer saber o valor, e o cliente certo espera. Quem pesquisa imóvel à noite fica sem retorno até o dia seguinte.</p>
-            <ul class="seg__servs"><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><div><b>Agente de IA no WhatsApp</b><span>Pergunta se é compra ou aluguel, o bairro e a faixa de valor, envia opções da sua carteira e agenda a visita.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Site profissional</b><span>Vitrine dos imóveis com fotos, filtros e o contato direto pelo WhatsApp.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></span><div><b>Google Ads e Meta Ads</b><span>Anúncios dos imóveis no Instagram e no Google, levando direto para a conversa.</span></div></li></ul>
+            <ul class="seg__servs"><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Site com a vitrine dos imóveis</b><span>Fotos, filtros por bairro e valor e o contato direto com o corretor pelo WhatsApp.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span><div><b>Funil de vendas</b><span>Cada contato do site, do anúncio e do WhatsApp entra no funil, com o corretor responsável e o próximo passo.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><div><b>Agente de IA no WhatsApp</b><span>Pergunta se é compra ou aluguel, o bairro e a faixa de valor e agenda a visita.</span></div></li></ul>
             <a class="btn btn--primary seg__cta" href="https://wa.me/5584988674691?text=Oi%21%20Tenho%20uma%20imobili%C3%A1ria%20e%20quero%20ver%20a%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero ver a demonstração</a>
           </div>
-          <div class="seg__media"><div class="seg__video"><video muted loop playsinline preload="none" poster="assets/img/demo-imobiliaria.jpg?v=20261126" width="352" height="700" aria-label="Demonstração: o agente de IA de uma imobiliária atendendo no WhatsApp"><source src="assets/media/demo-imobiliaria.mp4?v=20261126" type="video/mp4"></video><span class="seg__vtag">Demonstração · conversa simulada</span></div></div>
+          
           <div class="seg__side">
             <p class="seg__label">Números do mercado</p>
             <div class="seg__stat"><strong>7x</strong><p>mais chance de qualificar o contato para quem responde em até 1 hora, comparado a quem responde depois.</p><a href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads" target="_blank" rel="noopener">Fonte: Harvard Business Review, 2011</a></div><div class="seg__stat"><strong>79%</strong><p>dos brasileiros que usam WhatsApp também falam com empresas por ele.</p><a href="https://diariodocomercio.com.br/economia/whatsapp-79-dos-brasileiros-utilizam-app-para-se-comunicar-com-empresas/" target="_blank" rel="noopener">Fonte: Opinion Box, 2023</a></div>
-            <div class="seg__sim"><p class="seg__label">Exemplo ilustrativo</p><p>De 50 contatos por semana, o agente separa quem quer comprar ou alugar, o bairro e o valor. O corretor recebe só as fichas prontas para a visita.</p></div>
+            <div class="seg__sim"><p class="seg__label">Exemplo ilustrativo</p><p>De 50 contatos por semana, cada um entra no funil com bairro, valor e corretor. Você vê no painel quantos viraram visita, proposta e contrato.</p></div>
           </div>
-        </div><div class="seg__panel seg__panel--video" role="tabpanel" id="seg-p-advocacia" aria-labelledby="seg-t-advocacia" hidden>
+        </div><div class="seg__panel" role="tabpanel" id="seg-p-advocacia" aria-labelledby="seg-t-advocacia" hidden>
           <div class="seg__main">
             <p class="seg__kicker">Advocacia</p>
             <h3>Quem tem um problema jurídico quer ser ouvido.</h3>
             <p class="seg__prob">A pessoa explica o caso por mensagem fora do horário e, se ninguém responde, procura outro escritório.</p>
-            <ul class="seg__servs"><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><div><b>Agente de IA no WhatsApp</b><span>Atende na hora, entende a área do caso, reúne as informações iniciais e agenda a consulta. Orientação jurídica fica sempre com o advogado.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Site profissional</b><span>Site sóbrio do escritório, com as áreas de atuação e o contato.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></span><div><b>Google Ads e Meta Ads</b><span>Anúncios informativos no Google, dentro das regras da OAB, para quem pesquisa a sua área.</span></div></li></ul>
+            <ul class="seg__servs"><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M9 9v9"/></svg></span><div><b>Sistema de prazos e clientes</b><span>Processos, prazos e documentos de cada cliente num painel, com aviso antes de cada prazo vencer.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><b>Portal do cliente</b><span>O cliente acompanha o andamento do caso e envia documentos pelo celular, sem precisar ligar.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Site profissional</b><span>Site sóbrio do escritório, com as áreas de atuação e o contato, dentro das regras da OAB.</span></div></li></ul>
             <a class="btn btn--primary seg__cta" href="https://wa.me/5584988674691?text=Oi%21%20Tenho%20um%20escrit%C3%B3rio%20de%20advocacia%20e%20quero%20ver%20a%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero ver a demonstração</a>
           </div>
-          <div class="seg__media"><div class="seg__video"><video muted loop playsinline preload="none" poster="assets/img/demo-advocacia.jpg?v=20261126" width="352" height="700" aria-label="Demonstração: o agente de IA de um escritório de advocacia atendendo no WhatsApp"><source src="assets/media/demo-advocacia.mp4?v=20261126" type="video/mp4"></video><span class="seg__vtag">Demonstração · conversa simulada</span></div></div>
+          
           <div class="seg__side">
             <p class="seg__label">Números do mercado</p>
             <div class="seg__stat"><strong>7x</strong><p>mais chance de qualificar o contato para quem responde em até 1 hora, comparado a quem responde depois.</p><a href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads" target="_blank" rel="noopener">Fonte: Harvard Business Review, 2011</a></div><div class="seg__stat"><strong>79%</strong><p>dos brasileiros que usam WhatsApp também falam com empresas por ele.</p><a href="https://diariodocomercio.com.br/economia/whatsapp-79-dos-brasileiros-utilizam-app-para-se-comunicar-com-empresas/" target="_blank" rel="noopener">Fonte: Opinion Box, 2023</a></div>
-            <div class="seg__sim"><p class="seg__label">Exemplo ilustrativo</p><p>As mensagens que chegam às 20h deixam de esperar até o dia seguinte: o agente acolhe, identifica a área do caso e agenda a consulta com o advogado.</p></div>
+            <div class="seg__sim"><p class="seg__label">Exemplo ilustrativo</p><p>Os prazos de todos os processos ficam num só lugar, com aviso dias antes de vencer. O cliente vê o andamento pelo portal e a equipe atende menos ligação.</p></div>
           </div>
         </div><div class="seg__panel" role="tabpanel" id="seg-p-arquitetura" aria-labelledby="seg-t-arquitetura" hidden>
           <div class="seg__main">
             <p class="seg__kicker">Arquitetura</p>
             <h3>Quem vai reformar quer ver o seu trabalho.</h3>
             <p class="seg__prob">Antes de chamar um arquiteto, a pessoa pesquisa no Instagram e no Google. Se o portfólio não aparece, escolhe outro escritório.</p>
-            <ul class="seg__servs"><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><div><b>Agente de IA no WhatsApp</b><span>Entende o tipo de projeto, o tamanho e o prazo e agenda a primeira reunião com você.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Site profissional</b><span>Site com o portfólio dos projetos, organizado por tipo de obra.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></span><div><b>Google Ads e Meta Ads</b><span>Carrosséis e anúncios no Instagram e no Google mostrando os seus projetos.</span></div></li></ul>
+            <ul class="seg__servs"><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Site com o portfólio</b><span>Projetos organizados por tipo de obra, com fotos e o contato para a primeira reunião.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M9 9v9"/></svg></span><div><b>Sistema de projetos e orçamentos</b><span>Orçamento, etapas da obra e pagamentos de cada projeto num painel. O cliente acompanha pelo celular.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></span><div><b>Google Ads e Meta Ads</b><span>Carrosséis e anúncios no Instagram e no Google mostrando os seus projetos.</span></div></li></ul>
             <a class="btn btn--primary seg__cta" href="https://wa.me/5584988674691?text=Oi%21%20Tenho%20um%20escrit%C3%B3rio%20de%20arquitetura%20e%20quero%20ver%20a%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero ver a demonstração</a>
           </div>
           <div class="seg__side">
             <p class="seg__label">Números do mercado</p>
             <div class="seg__stat"><strong>76%</strong><p>de quem busca algo perto de si no celular visita uma empresa do tipo em até um dia.</p><a href="https://www.thinkwithgoogle.com/data/mobile-near-me-searches/" target="_blank" rel="noopener">Fonte: Think with Google</a></div><div class="seg__stat"><strong>79%</strong><p>dos brasileiros que usam WhatsApp também falam com empresas por ele.</p><a href="https://diariodocomercio.com.br/economia/whatsapp-79-dos-brasileiros-utilizam-app-para-se-comunicar-com-empresas/" target="_blank" rel="noopener">Fonte: Opinion Box, 2023</a></div>
-            <div class="seg__sim"><p class="seg__label">Exemplo ilustrativo</p><p>Quem chega pelo portfólio é recebido pelo agente, que anota o tipo de projeto, a metragem e o prazo. Você conversa com quem já chega com um projeto real.</p></div>
+            <div class="seg__sim"><p class="seg__label">Exemplo ilustrativo</p><p>Cada projeto tem as etapas, os prazos e os pagamentos no painel. O cliente abre o link e vê em que fase está a obra, sem mandar mensagem perguntando.</p></div>
           </div>
-        </div><div class="seg__panel seg__panel--video" role="tabpanel" id="seg-p-restaurante" aria-labelledby="seg-t-restaurante" hidden>
+        </div><div class="seg__panel" role="tabpanel" id="seg-p-restaurante" aria-labelledby="seg-t-restaurante" hidden>
           <div class="seg__main">
             <p class="seg__kicker">Restaurante com delivery</p>
             <h3>Pedido direto, sem a comissão do aplicativo.</h3>
             <p class="seg__prob">No pico do almoço e do jantar chegam pedidos de cardápio, taxa e tempo de entrega. Enquanto a equipe responde um, o outro pede pelo aplicativo.</p>
-            <ul class="seg__servs"><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><div><b>Agente de IA no WhatsApp</b><span>Manda o cardápio, anota o pedido, calcula a taxa pelo bairro, informa o tempo de entrega e passa o pedido pronto para a cozinha.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Site profissional</b><span>Cardápio on-line com o pedido pelo WhatsApp.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></span><div><b>Google Ads e Meta Ads</b><span>Anúncios dos seus pratos no Instagram, no horário do almoço e do jantar, para quem está perto.</span></div></li></ul>
+            <ul class="seg__servs"><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><b>Cardápio e pedidos em app web</b><span>O cliente abre o link, escolhe, paga e acompanha o pedido. O pedido cai direto na cozinha, sem comissão.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><div><b>Agente de IA no WhatsApp</b><span>Manda o cardápio, anota o pedido, calcula a taxa pelo bairro e informa o tempo de entrega.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></span><div><b>Google Ads e Meta Ads</b><span>Anúncios dos seus pratos no Instagram, no horário do almoço e do jantar, para quem está perto.</span></div></li></ul>
             <a class="btn btn--primary seg__cta" href="https://wa.me/5584988674691?text=Oi%21%20Tenho%20um%20restaurante%20com%20delivery%20e%20quero%20ver%20a%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero ver a demonstração</a>
           </div>
-          <div class="seg__media"><div class="seg__video"><video muted loop playsinline preload="none" poster="assets/img/demo-restaurante.jpg?v=20261126" width="352" height="700" aria-label="Demonstração: o agente de IA de um restaurante com delivery atendendo no WhatsApp"><source src="assets/media/demo-restaurante.mp4?v=20261126" type="video/mp4"></video><span class="seg__vtag">Demonstração · conversa simulada</span></div></div>
+          
           <div class="seg__side">
             <p class="seg__label">Números do mercado</p>
             <div class="seg__stat"><strong>12% a 23%</strong><p>de comissão por pedido nos planos do iFood, mais 3,2% quando o pagamento é pelo app.</p><a href="https://saipos.com/integracoes/ifood/planos-ifood" target="_blank" rel="noopener">Fonte: Planos do iFood, 2025 (Saipos)</a></div><div class="seg__stat"><strong>79%</strong><p>dos brasileiros que usam WhatsApp também falam com empresas por ele.</p><a href="https://diariodocomercio.com.br/economia/whatsapp-79-dos-brasileiros-utilizam-app-para-se-comunicar-com-empresas/" target="_blank" rel="noopener">Fonte: Opinion Box, 2023</a></div>
-            <div class="seg__sim"><p class="seg__label">Exemplo ilustrativo</p><p>Um restaurante que vende R$ 30 mil por mês pelo aplicativo no plano Entrega paga cerca de R$ 6.900 de comissão (23%). Cada pedido que vai para o WhatsApp próprio deixa essa parte na casa.</p></div>
+            <div class="seg__sim"><p class="seg__label">Exemplo ilustrativo</p><p>Um restaurante que vende R$ 30 mil por mês pelo aplicativo no plano Entrega paga cerca de R$ 6.900 de comissão (23%). Cada pedido que vai para o app ou o WhatsApp próprio deixa essa parte na casa.</p></div>
           </div>
         </div>
       </div>
@@ -503,53 +587,107 @@
     </div>
   </section>
 
-  <section class="section" id="agente" aria-labelledby="agente-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5">
-        <div class="section-head">
-          <h2 id="agente-h">O agente de uma clínica atendendo às 23h</h2>
-          <p>Este é o tipo de conversa que o agente resolve sozinho, enquanto a recepção está fechada.</p>
-        </div>
-        <ul class="agent-list">
-          <li><div><b>Fala como a sua empresa</b><span>Aprende seus serviços, preços e horários antes de entrar no ar.</span></div></li>
-          <li><div><b>Marca na sua agenda</b><span>Oferece os horários livres e confirma com o cliente.</span></div></li>
-          <li><div><b>Passa para você quando precisa</b><span>Casos fora do roteiro vão para o seu WhatsApp com o resumo da conversa.</span></div></li>
-        </ul>
+  <section class="section" id="exemplos" aria-labelledby="exemplos-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="exemplos-h">Sistemas, aplicativos e sites para a sua empresa. <span class="muted">Exemplos do que dá para construir, feitos para o processo de cada uma.</span></h2>
       </div>
-      <div class="ws-glass ws-chat span-6 start-7" role="img" aria-label="Às 23h12, o agente de IA de uma clínica responde no WhatsApp, oferece dois horários e marca a consulta para sexta às 9h">
-        <div class="ws-glass__dots" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div aria-hidden="true">
-          <div class="ly-piece ly-piece--main wa">
-            <div class="wa__bar"><img src="assets/icons/whatsapp.svg" alt=""><b>Recepção da clínica</b><small>online agora</small></div>
-            <div class="wa__body">
-              <span class="wa__day">Hoje</span>
-              <div class="wa__msg wa__msg--in">Boa noite! Tem horário para limpeza de pele essa semana?<time>23:12</time></div>
-              <div class="wa__msg wa__msg--out"><span class="wa__tag">Agente de IA</span><br>Boa noite! Temos sexta às 9h ou às 14h30. Qual fica melhor para você?<time>23:12</time></div>
-              <div class="wa__msg wa__msg--in">Sexta às 9h, por favor<time>23:13</time></div>
-              <div class="wa__msg wa__msg--out">Pronto, está marcado. Na quinta eu te mando um lembrete por aqui.<time>23:13</time></div>
-            </div>
-          </div>
-          <div class="ly-piece ly-piece--note ok-card" data-ly-steps="700">
-            <div class="ok-card__row"><h3>Consulta marcada</h3><span class="ok-chip" data-step data-step-at="4">Na agenda</span></div>
-            <div class="ok-line" data-step><i>✓</i><span>Respondeu às <b>23h12</b></span></div>
-            <div class="ok-line" data-step><i>✓</i><span><b>Sexta, 9h</b> na agenda da clínica</span></div>
-            <div class="ok-line" data-step><i>✓</i><span>Lembrete na <b>quinta</b></span></div>
+      <div class="ex-tabs" data-seg>
+        <div class="seg__tabs" role="tablist" aria-label="Escolha o tipo de solução"><button class="seg__tab" role="tab" id="ex-t-operacao" aria-controls="ex-p-operacao" aria-selected="true" tabindex="0">Operação</button><button class="seg__tab" role="tab" id="ex-t-gestao" aria-controls="ex-p-gestao" aria-selected="false" tabindex="-1">Gestão</button><button class="seg__tab" role="tab" id="ex-t-apps" aria-controls="ex-p-apps" aria-selected="false" tabindex="-1">Aplicativos web</button><button class="seg__tab" role="tab" id="ex-t-sites" aria-controls="ex-p-sites" aria-selected="false" tabindex="-1">Sites</button></div>
+        <div class="ex__panel" role="tabpanel" id="ex-p-operacao" aria-labelledby="ex-t-operacao">
+          <p class="ex__intro">Pedidos, serviços e estoque andando sem planilha solta.</p>
+          <div class="ex__grid">
+          <article class="ex">
+            <div class="mini" aria-hidden="true"><div class="mini__bar"><b>Cotações</b><small>dezembro</small></div><div class="mini__row"><span>Notebook i5 16 GB</span><b>36%</b><em class="chip chip--ok">Ganha</em></div><div class="mini__row"><span>Monitor 24 polegadas</span><b>38%</b><em class="chip">Enviada</em></div><div class="mini__row"><span>Pedido 0412</span><em class="chip chip--ok">Entregue</em></div></div>
+            <p class="ex__tag">Em uso na nossa revenda</p><h3>Cotações e pedidos</h3>
+            <p>Preço, frete, imposto e margem de cada item, e o pedido acompanhado da compra até o pagamento.</p>
+          </article>
+          <article class="ex">
+            <div class="mini" aria-hidden="true"><div class="mini__bar"><b>Ordens de hoje</b><small>3 técnicos</small></div><div class="mini__row"><span>08:00 · Instalação</span><em class="chip chip--ok">Concluída</em></div><div class="mini__row"><span>10:30 · Manutenção</span><em class="chip">A caminho</em></div><div class="mini__row"><span>14:00 · Visita técnica</span><em class="chip chip--new">Agendada</em></div></div>
+            <h3>Agenda e ordens de serviço</h3>
+            <p>Cada chamado vira uma ordem com técnico, horário e situação. O cliente recebe o aviso quando o técnico sai.</p>
+          </article>
+          <article class="ex">
+            <div class="mini" aria-hidden="true"><div class="mini__bar"><b>Estoque</b><small>312 itens</small></div><div class="mini__row"><span>Toner 85A</span><b>4 un</b><em class="chip chip--new">Repor</em></div><div class="mini__row"><span>Cabo HDMI 2 m</span><b>38 un</b><em class="chip chip--ok">Ok</em></div><div class="mini__row"><span>Mouse sem fio</span><b>12 un</b><em class="chip chip--ok">Ok</em></div></div>
+            <h3>Estoque e catálogo</h3>
+            <p>Entrada e saída de produtos, alerta de estoque baixo e o catálogo on-line ligado ao mesmo estoque.</p>
+          </article>
           </div>
         </div>
+        <div class="ex__panel" role="tabpanel" id="ex-p-gestao" aria-labelledby="ex-t-gestao" hidden>
+          <p class="ex__intro">Números da empresa num lugar só, para decidir olhando o dado.</p>
+          <div class="ex__grid">
+          <article class="ex">
+            <div class="mini" aria-hidden="true"><div class="mini__bar"><b>Financeiro</b><small>novembro</small></div><div class="mini__kpis"><div><small>Entradas</small><strong>48,3 mil</strong></div><div><small>Saídas</small><strong>31,9 mil</strong></div><div><small>Resultado</small><strong>16,4 mil</strong></div></div><div class="ws-bars"><i style="--h:42%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:66%"></i><i style="--h:60%"></i><i style="--h:84%"></i></div></div>
+            <p class="ex__tag">Em uso na Willames Store</p><h3>Painel financeiro</h3>
+            <p>Entradas, saídas e o resultado do mês por conta e por área, com o que vence na semana.</p>
+          </article>
+          <article class="ex">
+            <div class="mini" aria-hidden="true"><div class="mini__bar"><b>Funil</b><small>esta semana</small></div><div class="mini__kan"><div><small>Novos · 12</small><i>Ana Souza</i><i>Hotel Central</i></div><div><small>Proposta · 5</small><i>Clínica Sol</i></div><div><small>Fechados · 3</small><i>Loja Mar</i></div></div></div>
+            <h3>Funil de vendas</h3>
+            <p>Todo contato do site, do anúncio e do WhatsApp entra no funil, com o próximo passo e o responsável.</p>
+          </article>
+          <article class="ex">
+            <div class="mini" aria-hidden="true"><div class="mini__bar"><b>Indicadores</b><small>hoje</small></div><div class="mini__kpis"><div><small>Vendas</small><strong>+12%</strong></div><div><small>Resposta</small><strong>4 min</strong></div><div><small>Ticket</small><strong>R$ 386</strong></div></div><div class="ws-bars"><i style="--h:42%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:66%"></i><i style="--h:60%"></i><i style="--h:84%"></i></div></div>
+            <h3>Painel de indicadores</h3>
+            <p>Vendas, atendimento e financeiro juntos, atualizados sozinhos, sem montar relatório no fim do mês.</p>
+          </article>
+          </div>
+        </div>
+        <div class="ex__panel" role="tabpanel" id="ex-p-apps" aria-labelledby="ex-t-apps" hidden>
+          <p class="ex__intro">Abrem no navegador e ficam na tela do celular como um app, sem passar por loja.</p>
+          <div class="ex__grid">
+          <article class="ex">
+            <div class="mini" aria-hidden="true"><div class="mini__bar"><b>Minha conta</b><small>portal</small></div><div class="mini__row"><span>Pedido 0412</span><em class="chip">Em entrega</em></div><div class="mini__row"><span>Boleto de dezembro</span><b>R$ 390</b><em class="chip chip--new">Abrir</em></div><div class="mini__row"><span>Contrato assinado</span><em class="chip chip--ok">Ok</em></div></div>
+            <h3>Portal do cliente</h3>
+            <p>O cliente entra com senha e vê pedidos, segunda via, documentos e o andamento do serviço, sem ligar para a empresa.</p>
+          </article>
+          <article class="ex">
+            <div class="mini" aria-hidden="true"><div class="mini__bar"><b>OS 087</b><small>Centro</small></div><div class="mini__row"><span>Equipamento instalado</span><em class="chip chip--ok">Feito</em></div><div class="mini__row"><span>Teste com o cliente</span><em class="chip chip--ok">Feito</em></div><div class="mini__row"><span>Foto e assinatura</span><em class="chip chip--new">Falta</em></div></div>
+            <h3>App do técnico</h3>
+            <p>A ordem do dia no celular: endereço, checklist, foto e assinatura do cliente ao concluir.</p>
+          </article>
+          <article class="ex">
+            <div class="mini" aria-hidden="true"><div class="mini__bar"><b>Pedido 231</b><small>delivery</small></div><div class="mini__row"><span>2 x Prato do dia</span><b>R$ 58</b></div><div class="mini__row"><span>1 x Suco de caju</span><b>R$ 9</b></div><div class="mini__row"><span>Taxa · Nova Parnamirim</span><b>R$ 6</b><em class="chip chip--ok">Pago</em></div></div>
+            <h3>Pedidos e cardápio</h3>
+            <p>O cliente escolhe, paga e acompanha o pedido pelo celular. O pedido cai direto na cozinha ou no estoque.</p>
+          </article>
+          </div>
+        </div>
+        <div class="ex__panel" role="tabpanel" id="ex-p-sites" aria-labelledby="ex-t-sites" hidden>
+          <p class="ex__intro">Rápidos no celular, encontrados no Google e feitos para virar conversa.</p>
+          <div class="ex__grid">
+          <article class="ex">
+            <div class="mini" aria-hidden="true"><div class="mini__bar"><b>suaempresa.com.br</b><small>site</small></div><p class="mini__h">Orçamento no mesmo dia</p><p class="mini__p">Atendimento de segunda a sábado.</p><span class="mini__btn">Pedir orçamento</span></div>
+            <h3>Site institucional</h3>
+            <p>A empresa, os serviços e o contato, com o botão do WhatsApp e o formulário de orçamento.</p>
+          </article>
+          <article class="ex">
+            <div class="mini" aria-hidden="true"><div class="mini__bar"><b>Campanha</b><small>Google Ads</small></div><div class="mini__row"><span>Visitas</span><b>1.240</b></div><div class="mini__row"><span>Cliques no WhatsApp</span><b>186</b></div><div class="mini__row"><span>Orçamentos</span><b>41</b><em class="chip chip--ok">Bom</em></div></div>
+            <h3>Página de campanha</h3>
+            <p>Uma página para cada anúncio, com um pedido só: chamar no WhatsApp, agendar ou pedir orçamento.</p>
+          </article>
+          <article class="ex">
+            <div class="mini" aria-hidden="true"><div class="mini__bar"><b>Vitrine</b><small>48 itens</small></div><div class="mini__grid"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <h3>Vitrine e catálogo</h3>
+            <p>Produtos ou imóveis com fotos, filtros e o botão de pedir, ligados ao estoque ou à carteira.</p>
+          </article>
+          </div>
         </div>
       </div>
+      <p class="ex__note">Atendimento com IA no WhatsApp para clínicas? Conheça a <a class="link" href="clinicas.html">Recepção 24h</a>.</p>
     </div>
   </section>
 
   <section class="section" id="frase" data-moment="giant-type-pass" data-moment-opts='{"image": "../../img/photo-f192534273.jpg", "travel": 60, "focus": 55}' aria-labelledby="frase-h">
     <div class="wrap">
-      <h2 class="mo-gt__type" id="frase-h">Atendimento<br>que não para</h2>
+      <h2 class="mo-gt__type" id="frase-h">A empresa<br>num painel só</h2>
       <div class="mo-gt__row">
-        <p>Quem manda mensagem fora do horário recebe resposta na hora. De manhã, você abre o WhatsApp e vê o que já foi resolvido.</p>
+        <p>Pedidos, agenda, financeiro e atendimento conversando entre si. De manhã, você abre o painel e vê como a empresa está.</p>
         <a class="link" href="#como-funciona">Ver as etapas</a>
       </div>
       <div class="ws-marquee" aria-label="Serviços da Willames Store">
-        <div class="ws-marquee__track"><span>Agentes de IA</span><span>Sites</span><span>Meta Ads</span><span>Google Ads</span><span>Reels</span><span>Carrosséis</span><span aria-hidden="true">Agentes de IA</span><span aria-hidden="true">Sites</span><span aria-hidden="true">Meta Ads</span><span aria-hidden="true">Google Ads</span><span aria-hidden="true">Reels</span><span aria-hidden="true">Carrosséis</span></div>
+        <div class="ws-marquee__track"><span>Sistemas</span><span>Aplicativos web</span><span>Sites</span><span>Google Ads</span><span>Meta Ads</span><span>Agentes de IA</span><span>Reels</span><span>Carrosséis</span><span aria-hidden="true">Sistemas</span><span aria-hidden="true">Aplicativos web</span><span aria-hidden="true">Sites</span><span aria-hidden="true">Google Ads</span><span aria-hidden="true">Meta Ads</span><span aria-hidden="true">Agentes de IA</span><span aria-hidden="true">Reels</span><span aria-hidden="true">Carrosséis</span></div>
         <button class="ws-pause" type="button" aria-label="Pausar o movimento" aria-pressed="false"></button>
       </div>
     </div>
@@ -568,8 +706,8 @@
         <a class="tile span-4" href="https://www.instagram.com/willamesstore/" target="_blank" rel="noopener" aria-label="Carrossel sobre o agente de IA no WhatsApp, no Instagram">
           <img class="work__img" src="assets/img/work-carrossel-agente-ia-whatsapp.jpg" width="800" height="1000" alt="Capa de carrossel: Seu WhatsApp respondendo às 3 da manhã" loading="lazy" data-source="client" data-subject="carrossel da Willames Store">
         </a>
-        <a class="tile span-4" href="https://www.instagram.com/willamesstore/" target="_blank" rel="noopener" aria-label="Carrossel para clínicas, no Instagram">
-          <img class="work__img" src="assets/img/work-carrossel-clinicas-depois-das-18h.jpg" width="800" height="1000" alt="Capa de carrossel: Quantos pacientes sua clínica perde depois das 18h" loading="lazy" data-source="client" data-subject="carrossel da Willames Store">
+        <a class="tile span-4" href="https://www.instagram.com/willamesstore/" target="_blank" rel="noopener" aria-label="Carrossel sobre sites, no Instagram">
+          <img class="work__img" src="assets/img/work-carrossel-por-que-ter-site.jpg" width="800" height="1000" alt="Capa de carrossel: Instagram não é site" loading="lazy" data-source="client" data-subject="carrossel da Willames Store">
         </a>
       </div>
     </div>
@@ -598,7 +736,7 @@
           <span class="step-num">3</span>
           <h3>Veja funcionando antes da entrega</h3>
           <p>Eu configuro, testo com você e coloco no ar. Depois, ajusto o que for preciso.</p>
-          <div class="panel"><img class="frame__img" src="assets/img/reels-frame.jpg" alt="Tela de conversa em que o agente de IA confirma um agendamento" loading="lazy" data-source="client" data-subject="agente de IA confirmando agendamento" style="object-position: 50% 62%"></div>
+          <div class="panel" role="img" aria-label="Lista de testes de entrega de um sistema, todos aprovados"><div class="stage"><div class="at-center" style="--w: 300px" aria-hidden="true"><div class="mini mini--light"><div class="mini__bar"><b>Teste de entrega</b><small>com você</small></div><div class="mini__row"><span>Pedidos ligados ao estoque</span><em class="chip chip--ok">Ok</em></div><div class="mini__row"><span>Aviso no WhatsApp</span><em class="chip chip--ok">Ok</em></div><div class="mini__row"><span>Acesso da equipe</span><em class="chip chip--ok">Ok</em></div><div class="mini__row"><span>App no celular</span><em class="chip chip--ok">Ok</em></div></div></div></div></div>
         </article>
       </div>
     </div>
@@ -615,7 +753,7 @@
           <div class="faq__item"><h3>Vocês atendem indústrias e órgãos públicos?</h3><p>Sim. As quatro frentes servem para empresas de qualquer setor, privadas ou públicas. Para órgãos públicos, a proposta segue o processo de contratação de cada instituição.</p></div>
           <div class="faq__item"><h3>A agência atende fora de Parnamirim-RN?</h3><p>Sim. Atendemos todo o Brasil, com tudo combinado pelo WhatsApp e por videochamada.</p></div>
           <div class="faq__item"><h3>De quem são os dados, o domínio e as contas de anúncio?</h3><p>Sempre da empresa. A Willames Store tem acesso por contrato enquanto presta o serviço.</p></div>
-          <div class="faq__item"><h3>O agente de IA substitui minha equipe?</h3><p>Não. Ele responde as perguntas que se repetem e passa para a sua equipe o que precisa de uma pessoa.</p></div>
+          <div class="faq__item"><h3>Vocês fazem aplicativo?</h3><p>Sim, aplicativo web: abre pelo link, fica na tela do celular como um app e não depende de loja. Serve para a equipe, para os clientes ou para os dois.</p></div>
           <div class="faq__item"><h3>A verba dos anúncios está incluída?</h3><p>Não. Você decide o valor e paga direto ao Meta ou ao Google.</p></div>
         </div>
       </div>
@@ -657,9 +795,9 @@
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top"><img src="logo.svg" alt="" width="32" height="32">Willames Store</a>
-          <p class="footer__lede">Tecnologia que atende, vende e organiza a sua empresa. Para qualquer setor, privado ou público.</p>
+          <p class="footer__lede">Tecnologia que organiza, vende e atende a sua empresa. Para qualquer setor, privado ou público.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Frentes</h3><ul><li><a href="#servicos">Atendimento com IA</a></li><li><a href="#servicos">Sistemas e integração</a></li><li><a href="#servicos">Site e tráfego</a></li><li><a href="#trabalhos">Conteúdo</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Frentes</h3><ul><li><a href="#exemplos">Sistemas e aplicativos</a></li><li><a href="#servicos">Site e tráfego</a></li><li><a href="clinicas.html">Atendimento com IA</a></li><li><a href="#trabalhos">Conteúdo</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Trabalhos</h3><ul><li><a href="#trabalhos">Carrosséis</a></li><li><a href="https://www.instagram.com/willamesstore/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Etapas</h3><ul><li><a href="diagnostico.html">Diagnóstico</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#perguntas">Perguntas</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contato</h3><ul><li><a href="https://wa.me/5584988674691">WhatsApp</a></li><li><a href="mailto:willamesstore@gmail.com">E-mail</a></li></ul></div>
@@ -680,7 +818,7 @@
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
-<script type="module" src="assets/ws/ws-fx.js?v=20261127"></script>
+<script type="module" src="assets/ws/ws-fx.js?v=20261202"></script>
 <script>
   // o vídeo do agente: toca sozinho, com botão de pausa
   document.querySelectorAll('[data-video]').forEach(f => {
