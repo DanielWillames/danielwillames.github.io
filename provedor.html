@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="pt-BR" data-ground="sky" data-type="software" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Central do Provedor para provedores de internet · Willames Store</title>
+<meta name="description" content="Central do Provedor: atendimento no WhatsApp, ordens de serviço com app do técnico e painel do provedor num lugar só. Segunda via, aviso de queda e cobertura respondidos na hora.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Central do Provedor · Willames Store">
+<meta property="og:description" content="Atendimento, ordens de serviço e painel do provedor num lugar só. Faça o diagnóstico gratuito.">
+<meta property="og:url" content="https://willamesstore.com.br/provedor.html">
+<meta property="og:image" content="https://willamesstore.com.br/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a1a3f">
+<link rel="canonical" href="https://willamesstore.com.br/provedor.html">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..700&family=Figtree:wght@400..600&family=Martian+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #0a1a3f; --p-surface: #11265a; --p-ink: #f4f7ff; --p-muted: #b9c6e4;
+  --p-accent: #3b8bff; --p-accent-ink: #0a1a3f; --p-action: #3b8bff; --p-action-ink: #0a1a3f;
+  --p-inv-bg: #f4f7ff; --p-inv-surface: #e1e6f1; --p-inv-ink: #0a1a3f; --p-inv-muted: #52617e;
+  --p-inv-accent: #3b8bff; --p-inv-accent-ink: #0a1a3f; --p-inv-action: #3b8bff; --p-inv-action-ink: #0a1a3f;
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.9;
+}
+</style>
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<link rel="stylesheet" href="assets/moments/giant-type-pass/moment.css">
+<link rel="stylesheet" href="assets/ws/ws-fx.css?v=20261127b">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/giant-type-pass/moment.js">
+<style>
+  .nav__logo img { width: 32px; height: 32px; }
+
+  .hero__proof { font-size: var(--t-small); color: var(--muted); }
+
+  /* a moldura da direita: chão escuro da marca, a luz que segue o mouse por cima */
+  .hero__art { overflow: visible; background: none; }
+  .ws-glass { overflow: hidden; }
+  .ws-chat > div > .ly-piece { position: absolute; }
+  .ws-chat { height: min(640px, var(--ly-fit, 640px)); --ry: -4deg; --rx: 2deg; --ly-cut-room: 48px; }
+  .ws-chat > div > .ly-piece--main { left: 28px; top: 52px; width: calc(100% - 0px); }
+  .ws-chat > div > .ly-piece--note { left: 34px; bottom: 30px; width: 290px; z-index: 2; box-shadow: 0 24px 50px -16px rgb(2 8 24 / .7); }
+
+  /* a conversa do agente de IA, desenhada em HTML (dentro do visual) */
+  .wa { background: rgb(11 21 48 / .78); border: 1px solid #2a4380; border-radius: 14px; overflow: hidden; font: 400 15px/1.4 var(--font-text); color: #e9eefc; }
+  .wa__bar { display: flex; align-items: center; gap: 10px; padding: 14px 18px; background: #132a63; border-bottom: 1px solid #2a4380; }
+  .wa__bar img { width: 22px; height: 22px; }
+  .wa__bar b { font-weight: 600; }
+  .wa__bar small { color: #9fb0d6; font-size: 13px; margin-left: auto; padding-right: var(--ly-cut-room); }
+  .wa__body { display: grid; gap: 10px; padding: 18px var(--ly-cut-room) 22px 18px; }
+  .wa__day { justify-self: center; font-size: 12px; color: #9fb0d6; background: #132a63; border-radius: 99px; padding: 3px 10px; }
+  .wa__msg { max-width: 78%; padding: 9px 12px 18px; border-radius: 12px; position: relative; }
+  .wa__msg time { position: absolute; right: 10px; bottom: 4px; font-size: 11px; color: #9fb0d6; }
+  .wa__msg--in { justify-self: start; background: #17306b; border-top-left-radius: 4px; }
+  .wa__msg--out { justify-self: end; background: #1d4fae; border-top-right-radius: 4px; }
+  .wa__msg--out time { color: #cfe0ff; }
+  .wa__tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #5ce1e6; margin-bottom: 2px; }
+
+  .ok-card { background: #f4f7ff; color: #0a1a3f; border-radius: 12px; padding: 14px 16px; font: 400 14px/1.4 var(--font-text); }
+  .ok-card__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .ok-card h3 { margin: 0; font: 600 15px/1.3 var(--font-text); letter-spacing: 0; }
+  .ok-chip { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 99px; font-size: 13px; font-weight: 500; background: #dfeaff; color: #1446a8; white-space: nowrap; }
+  .ok-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .ok-line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #33405e; border-top: 1px solid rgb(10 26 63 / .08); }
+  .ok-line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #dfeaff; color: #1446a8; font-style: normal; font-size: 12px; font-weight: 700; }
+  .ok-line b { font-weight: 600; color: #0a1a3f; }
+  @media (max-width: 1023px) { .ws-chat > div > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } .ws-chat { height: 560px; margin-top: var(--s-7); } }
+  @media (max-width: 639px) { .ws-rail, .ws-chat > div > .ly-piece--note { display: none; } .ws-chat > div > .ly-piece--main { left: 14px; top: 40px; } .ws-chat { height: 440px; } }
+  @media (max-width: 639px) { .wa__msg:nth-of-type(n+4) { display: none; } .wa { font-size: 14px; } }
+
+  /* serviços: três cartões, painéis no chão iluminado */
+  #servicos .panel { --p-h: 340px; }
+  .site-mock { width: min(100%, 300px); margin: 0 auto; background: #f4f7ff; color: #0a1a3f; border-radius: 12px; overflow: hidden; font: 400 13px/1.4 var(--font-text); }
+  .site-mock__bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #e1e6f1; font-size: 12px; color: #52617e; }
+  .site-mock__bar i { width: 8px; height: 8px; border-radius: 50%; background: #b8c3da; }
+  .site-mock__bar span { margin-left: 6px; }
+  .site-mock__body { padding: 18px 16px 20px; display: grid; gap: 10px; }
+  .site-mock__body strong { font: 600 19px/1.15 var(--font-display); letter-spacing: -0.02em; }
+  .site-mock__body p { margin: 0; color: #52617e; }
+  .site-mock__btn { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px; background: #3b8bff; color: #0a1a3f; font-weight: 600; }
+  .site-mock__btn img { width: 16px; height: 16px; }
+
+  /* o agente em vídeo: o Reels dentro de um celular, sobre o chão da seção */
+  .phone-frame { position: relative; height: min(640px, var(--ly-fit, 640px)); border-radius: 22px; overflow: hidden; border: 1px solid rgb(92 225 230 / .28);
+    background:
+      radial-gradient(circle at 22% 28%, rgb(236 254 255 / .9) 0 2%, rgb(134 241 244 / .85) 6%, #2fb5d6 13%, rgb(27 74 152 / 0) 20%),
+      radial-gradient(circle at 82% 78%, rgb(227 230 255 / .9) 0 2%, rgb(143 155 255 / .85) 7%, #5060e2 15%, rgb(32 38 114 / 0) 23%),
+      radial-gradient(60% 60% at 70% 20%, rgb(59 139 255 / .25), transparent 70%),
+      linear-gradient(140deg, rgb(255 255 255 / .06), transparent 40%), #0b1a46;
+    box-shadow: 0 40px 90px -24px rgb(2 8 24 / .8), 0 0 40px rgb(92 225 230 / .08); }
+  .phone-frame video { position: absolute; top: var(--s-6); left: 50%; transform: translateX(-50%); height: calc(100% - 2 * var(--s-6)); width: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 28px; border: 1px solid rgb(92 225 230 / .35); background: #0a1a3f; box-shadow: 0 30px 60px -10px rgb(2 8 24 / .8); }
+  .agent-list { list-style: none; padding: 0; margin: var(--s-7) 0 0; display: grid; gap: var(--s-5); }
+  .agent-list li { padding-top: var(--s-4); border-top: 1px solid #2a4380; }
+  .agent-list b { display: block; font-weight: 600; }
+  .agent-list span { color: var(--muted); }
+  @media (max-width: 1023px) { .phone-frame { height: 520px; margin-top: var(--s-7); } }
+  @media (max-width: 639px) { .phone-frame { height: 440px; } .phone-frame video { top: var(--s-4); height: calc(100% - 2 * var(--s-4)); } }
+
+  #frase .mo-gt__type { font-size: clamp(52px, 9.4vw, 144px); line-height: .98; }
+  #frase .mo-gt__row { margin-top: var(--s-6); }
+  /* celular: "Atendimento" inteiro numa linha (sem hífen) e letras sólidas, legíveis sobre o fundo */
+  @media (max-width: 639px) {
+    #frase .mo-gt__type { font-size: clamp(38px, 12.4vw, 60px); line-height: 1.02; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal;
+      background-image: linear-gradient(100deg, #f4f7ff 30%, #5ce1e6) !important; -webkit-text-fill-color: transparent; color: transparent; }
+  }
+  /* celular e tablet: o vídeo do topo já tem o próprio botão de pausa; o do movimento (que ficava em cima dele) sai */
+  @media (max-width: 1023px) { .ws-hero > .ws-pause { display: none !important; } }
+  /* celular: o botão fixo de pausa no canto esquerdo ficava por cima dos textos; a faixa e o vídeo têm o próprio */
+  @media (max-width: 639px) { .ws-pause--fixed { display: none !important; } }
+  .work__img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid #2a4380; border-radius: var(--r-lg); }
+  #como-funciona .panel { --p-h: 260px; }
+  .faq__photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(600px, var(--ly-fit)); }
+  .faq__photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 1023px) { .faq__photo { height: auto; aspect-ratio: 16 / 9; margin-top: var(--s-7); } }
+  @media (min-width: 640px) and (max-width: 1023px) { #pacotes, #como-funciona, #agente, #dia { --h: 2 } }
+  @media (max-width: 639px) { #como-funciona .panel { --p-h: 200px; } #pacotes, #como-funciona, #agente, #dia { --hm: 2 } .faq__photo { display: none; } }
+
+  /* segmentos: seletor "Qual é o seu negócio?" */
+  .seg__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--s-5); }
+  .seg__tab { font: 500 15px/1 var(--font-text); color: var(--muted); background: #11265a; border: 1px solid #2a4380; border-radius: 99px; padding: 10px 16px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .seg__tab:hover { color: var(--ink, #f4f7ff); border-color: #3b8bff; }
+  .seg__tab[aria-selected="true"] { background: #3b8bff; border-color: #3b8bff; color: #0a1a3f; font-weight: 600; }
+  .seg__tab:focus-visible { outline: 2px solid #5ce1e6; outline-offset: 2px; }
+  .seg__panel { display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--s-6); background: #11265a; border: 1px solid #2a4380; border-radius: 20px; padding: clamp(20px, 2.6vw, 34px); }
+  .seg__panel[hidden] { display: none; }
+  .seg__panel:not([hidden]) { animation: segIn .35s ease both; }
+  @keyframes segIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .seg__kicker, .seg__label { margin: 0 0 8px; font: 600 12px/1.2 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: #5ce1e6; }
+  .seg__main h3 { margin: 0; font: 600 clamp(22px, 2.2vw, 30px)/1.12 var(--font-display); letter-spacing: -0.03em; }
+  .seg__prob { margin: 10px 0 0; color: var(--muted); max-width: 56ch; font-size: 15px; }
+  .seg__servs { list-style: none; padding: 0; margin: var(--s-5) 0 0; display: grid; gap: 12px; font-size: 15px; line-height: 1.45; }
+  .seg__servs li { display: flex; gap: 14px; align-items: flex-start; }
+  .seg__servs b { display: block; font-weight: 600; margin-bottom: 2px; }
+  .seg__servs span:not(.seg__ic) { color: var(--muted); }
+  .seg__ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #0a1a3f; border: 1px solid #2a4380; color: #5ce1e6; }
+  .seg__ic svg { width: 20px; height: 20px; }
+  .seg__cta { margin-top: var(--s-5); }
+  .seg__side { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; } .seg__side > .seg__label, .seg__side > .seg__sim { grid-column: 1 / -1; }
+  .seg__stat { background: #0a1a3f; border: 1px solid #2a4380; border-radius: 16px; padding: 16px 18px; }
+  .seg__stat strong { display: block; font: 600 clamp(28px, 2.8vw, 38px)/1 var(--font-display); letter-spacing: -0.03em; color: #f4f7ff; }
+  .seg__stat p { margin: 8px 0 6px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+  .seg__stat a { font-size: 13px; color: #8fb6ff; text-decoration: underline; text-underline-offset: 3px; }
+  .seg__sim { border: 1px dashed #3b8bff; border-radius: 16px; padding: 14px 18px; }
+  .seg__sim p:last-child { margin: 0; color: #e9eefc; font-size: 14px; line-height: 1.45; }
+  .seg__panel--video { grid-template-columns: 1fr 1.1fr; }
+  .seg__media { align-self: center; }
+  .seg__panel--video .seg__side { grid-column: 1 / -1; grid-template-columns: 1fr 1fr 1.25fr; }
+  .seg__panel--video .seg__side > .seg__sim { grid-column: auto; }
+  @media (max-width: 1023px) { .seg__panel--video { grid-template-columns: 1fr; } .seg__panel--video .seg__side { grid-template-columns: 1fr 1fr; } .seg__panel--video .seg__side > .seg__sim { grid-column: 1 / -1; } }
+  @media (max-width: 639px) { .seg__panel--video .seg__side { grid-template-columns: 1fr; } }
+  .seg__video { position: relative; width: min(100%, 300px); margin-inline: auto; border-radius: 28px; overflow: hidden; background: #0a1a3f; }
+  .seg__video video { display: block; width: 100%; height: auto; aspect-ratio: 352 / 700; object-fit: cover; }
+  .seg__vtag { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); white-space: nowrap; font: 600 11px/1 var(--font-text); letter-spacing: .06em; text-transform: uppercase; color: #0a1a3f; background: #5ce1e6; border-radius: 99px; padding: 6px 10px; }
+  .seg__nota { margin: var(--s-3, 12px) 0 0; font-size: 13px; color: var(--muted); }
+  @media (max-width: 1023px) { .seg__panel { grid-template-columns: 1fr; } }
+  @media (max-width: 639px) { .seg__side { grid-template-columns: 1fr; } }
+  /* botões: no lugar da seta, o ícone do que o botão faz (WhatsApp ou diagnóstico), à esquerda do texto */
+  html[data-buttons="arrow"] :is(.btn--primary, .btn--secondary)::after { content: none !important; display: none !important; }
+  .btn { gap: 10px; }
+  a.btn[href*="wa.me"]::before, a.btn[href^="diagnostico.html"]::before { content: ""; flex: none; width: 18px; height: 18px; }
+  a.btn[href*="wa.me"]::before { background: url("assets/icons/whatsapp.svg") center / contain no-repeat; }
+  a.btn[href^="diagnostico.html"]::before { background: currentColor; -webkit-mask: var(--ic-diag) center / contain no-repeat; mask: var(--ic-diag) center / contain no-repeat; }
+  .btn--xl[href*="wa.me"]::before { width: 22px; height: 22px; }
+  :root { --ic-diag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='2' width='8' height='4' rx='1'/%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Cpath d='m9 14 2 2 4-4'/%3E%3C/svg%3E"); }
+  .btn--diag::before { color: #5ce1e6; }
+  /* diagnóstico em destaque no topo: botão com contorno ciano e um ponto que pulsa */
+  .nav__actions .btn--diag, .btn--diag { display: inline-flex; align-items: center; gap: 8px; color: #f4f7ff; background: rgb(92 225 230 / .1); border: 1px solid #5ce1e6; box-shadow: 0 0 0 0 rgb(92 225 230 / .35); }
+  .btn--diag:hover { background: rgb(92 225 230 / .2); }
+  .btn--diag__dot { width: 8px; height: 8px; border-radius: 50%; background: #5ce1e6; box-shadow: 0 0 0 0 rgb(92 225 230 / .6); animation: diag-pulse 2s ease-out infinite; }
+  @keyframes diag-pulse { 0% { box-shadow: 0 0 0 0 rgb(92 225 230 / .6); } 70%, 100% { box-shadow: 0 0 0 8px rgb(92 225 230 / 0); } }
+  @media (prefers-reduced-motion: reduce) { .btn--diag__dot { animation: diag-pulse 2s ease-out infinite !important; } }
+  @media (max-width: 1023px) { .nav:not(.is-open) .nav__actions { gap: 8px; } .nav:not(.is-open) .nav__actions .nav__wa { display: none; } .nav__toggle { margin-left: 8px; } }
+  @media (max-width: 639px) { .nav__logo { font-size: 0; gap: 0; } }
+  /* 4 frentes: número da frente e chamada para o diagnóstico */
+  .frente__num { margin: 0 0 4px; font: 500 12px/1 var(--font-mono); letter-spacing: .14em; color: #5ce1e6; }
+  .frentes__cta { margin-top: var(--s-6, 32px); display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; padding: 20px 24px; border: 1px dashed #3b8bff; border-radius: 16px; }
+  .frentes__cta p { margin: 0; max-width: 60ch; color: var(--p-muted); }
+  .frentes__cta strong { color: var(--p-ink); }
+  /* o painel muda de tamanho conforme o nicho: a seção cresce quando a tela é baixa, sem invadir a próxima */
+  main > section#dia, main > section#servicos { height: auto; min-height: 100vh; min-height: 100svh; }
+  main > section#dia > .wrap, main > section#servicos > .wrap { height: auto; }
+  @media (max-width: 639px) { .seg__tab { min-height: 44px; } .frentes__cta .btn { width: 100%; white-space: normal; text-align: center; } }
+  @media (max-width: 639px) { .seg__tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--s-4, 16px)); padding: 2px var(--s-4, 16px) 8px; scrollbar-width: none; } .seg__tab { flex: none; } }
+  /* topo: o painel da empresa e o app do técnico, desenhados em HTML */
+  .ws-app .pn { position: absolute; left: 76px; right: 28px; top: 50px; bottom: 26px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; gap: 12px; padding: 16px; background: rgb(11 21 48 / .84); border: 1px solid #2a4380; border-radius: 14px; font: 400 14px/1.35 var(--font-text); color: #e9eefc; overflow: hidden; }
+  .pn__bar { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .pn__bar b { font: 600 16px/1.2 var(--font-display); letter-spacing: -0.02em; }
+  .pn__bar span { font-size: 12px; color: #9fb0d6; }
+  .pn__kpis, .mini__kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pn__kpis div, .mini__kpis div { background: #132a63; border-radius: 10px; padding: 9px 11px; min-width: 0; }
+  .pn__kpis small, .mini__kpis small { display: block; font-size: 11.5px; color: #9fb0d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pn__kpis strong { font: 600 20px/1.2 var(--font-display); letter-spacing: -0.02em; white-space: nowrap; }
+  .pn__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; align-content: start; }
+  .pn > *, .mini > * { min-width: 0; }
+  .pn__row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: #0f2252; }
+  .pn__row > span:nth-child(2) { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pn__ic { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: #0a1a3f; }
+  .pn__ic img { width: 15px; height: 15px; }
+  .pn__chart small { font-size: 11.5px; color: #9fb0d6; }
+  .pn__chart { display: flex; flex-direction: column; min-height: 0; }
+  .pn__chart .ws-bars { flex: 1; height: auto; min-height: 48px; max-height: 190px; margin-right: 210px; }
+  .chip { flex: none; font: 600 11px/1 var(--font-text); font-style: normal; padding: 5px 8px; border-radius: 99px; background: #1d3a7a; color: #cfe0ff; white-space: nowrap; }
+  .chip--ok { background: rgb(92 225 230 / .16); color: #5ce1e6; }
+  .chip--new { background: #3b8bff; color: #0a1a3f; }
+  .pn-phone { position: absolute; right: 18px; bottom: 18px; z-index: 2; width: 196px; padding: 14px; border-radius: 24px; border: 6px solid #0a1a3f; background: #f4f7ff; color: #0a1a3f; font: 400 12.5px/1.35 var(--font-text); box-shadow: 0 30px 60px -16px rgb(2 8 24 / .8); }
+  .pn-phone__top { display: flex; justify-content: space-between; align-items: baseline; }
+  .pn-phone__top b { font: 600 14px/1.2 var(--font-display); }
+  .pn-phone__top small { color: #52617e; }
+  .pn-phone__addr { margin: 4px 0 10px; color: #52617e; }
+  .pn-phone ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 7px; }
+  .pn-phone li { display: flex; align-items: center; gap: 8px; }
+  .pn-phone li::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #b8c3da; }
+  .pn-phone li.is-done::before { border-color: #3b8bff; background: #3b8bff radial-gradient(circle, #f4f7ff 0 2px, transparent 3px); }
+  .pn-phone__btn { display: block; text-align: center; padding: 9px; border-radius: 10px; background: #3b8bff; color: #0a1a3f; font-weight: 600; }
+  @media (max-width: 1023px) { .pn-phone { right: 14px; bottom: 14px; } }
+  @media (max-width: 639px) { .ws-app .pn { left: 12px; right: 12px; top: 40px; bottom: 12px; padding: 12px; gap: 10px; } .pn__chart, .pn-phone { display: none; } .pn__kpis strong { font-size: 15px; } .pn__row { padding: 7px 8px; font-size: 13px; } }
+
+  /* exemplos: abas por tipo de solução, três cartões com a tela de cada uma */
+  .ex__intro { margin: 0 0 var(--s-5); color: var(--p-muted); max-width: 60ch; }
+  .ex__panel[hidden] { display: none; }
+  .ex__panel:not([hidden]) { animation: segIn .35s ease both; }
+  .ex__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .ex { display: grid; grid-template-rows: auto auto auto 1fr; align-content: start; gap: 10px; padding: 16px 16px 20px; background: #11265a; border: 1px solid #2a4380; border-radius: 20px; }
+  .ex h3 { margin: 6px 0 0; font: 600 19px/1.2 var(--font-display); letter-spacing: -0.02em; }
+  .ex p { margin: 0; color: var(--p-muted); font-size: 15px; line-height: 1.45; }
+  .ex .ex__tag { justify-self: start; margin: 6px 0 -2px; font: 600 11px/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: #0a1a3f; background: #5ce1e6; border-radius: 99px; padding: 6px 10px; }
+  .ex__note { margin: var(--s-5) 0 0; color: var(--p-muted); }
+  .mini { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2px; min-height: 172px; padding: 12px 14px; background: #0a1a3f; border: 1px solid #2a4380; border-radius: 14px; font: 400 13px/1.35 var(--font-text); color: #e9eefc; }
+  .mini__bar { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 8px; }
+  .mini__bar b { font: 600 14px/1.2 var(--font-display); }
+  .mini__bar small { color: #9fb0d6; font-size: 12px; }
+  .mini__row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid rgb(255 255 255 / .07); }
+  .mini__row > span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini__row b { font-weight: 600; white-space: nowrap; }
+  .mini__kpis strong { font: 600 15px/1.25 var(--font-display); white-space: nowrap; }
+  .mini .ws-bars { height: 46px; margin-top: 10px; }
+  .mini__kan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mini__kan > div { display: grid; align-content: start; gap: 6px; padding: 8px; background: #132a63; border-radius: 10px; min-width: 0; }
+  .mini__kan small { font-size: 11px; color: #9fb0d6; white-space: nowrap; }
+  .mini__kan i { font-style: normal; font-size: 12px; padding: 6px 7px; background: #1d4fae; border-radius: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini__h { margin: 6px 0 0 !important; font: 600 18px/1.2 var(--font-display) !important; color: #f4f7ff !important; letter-spacing: -0.02em; }
+  .mini__p { margin: 4px 0 12px !important; font-size: 13px !important; }
+  .mini__btn { justify-self: start; padding: 8px 12px; border-radius: 10px; background: #3b8bff; color: #0a1a3f; font-weight: 600; }
+  .mini__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mini__grid i { aspect-ratio: 4 / 3; border-radius: 8px; background: linear-gradient(140deg, #1d4fae, #132a63 60%, rgb(92 225 230 / .35)); }
+  .mini--light { background: #f4f7ff; color: #0a1a3f; border-color: #d6deef; min-height: 0; }
+  .mini--light .mini__bar small { color: #52617e; }
+  .mini--light .mini__row { border-top-color: rgb(10 26 63 / .08); }
+  .mini--light .chip--ok { background: #dfeaff; color: #1446a8; }
+  @media (max-width: 1023px) { .ex__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 639px) { .ex__grid { grid-template-columns: 1fr; } .mini { min-height: 0; } }
+  /* pacotes da oferta */
+  .pac { display: grid; align-content: start; gap: 10px; }
+  .pac h3 { margin: 0; }
+  .pac--on { border-color: #3b8bff; box-shadow: 0 0 0 1px #3b8bff, 0 24px 60px -30px rgb(59 139 255 / .6); }
+  .pac__list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; }
+  .pac__list li { display: flex; gap: 10px; align-items: flex-start; color: var(--p-muted); }
+  .pac__list svg { flex: none; width: 18px; height: 18px; margin-top: 3px; color: #5ce1e6; }
+  /* clientes: faixa de logos em movimento, no fim da página (padrão "logo wall": uma cor só, sem cartões) */
+  .cli-band { position: relative; z-index: 1; padding: var(--s-9) 0 var(--s-9); }
+  .cli-band__head { display: grid; justify-items: center; gap: var(--s-3); text-align: center; margin-bottom: var(--s-7); }
+  .cli-band__eyebrow { font: 500 12px/1 'Martian Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: #5ce1e6; margin: 0; }
+  .cli-band h2 { font-size: var(--t-h3); font-weight: 400; color: var(--p-muted); max-width: 32ch; margin: 0; }
+  .cli { position: relative; overflow: hidden; border-block: 1px solid rgb(92 225 230 / .16); padding-block: var(--s-6); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .cli__track { display: flex; width: max-content; animation: cli-run 30s linear infinite; }
+  .cli:hover .cli__track, .is-ws-paused .cli__track { animation-play-state: paused; }
+  .cli__set { display: flex; align-items: center; }
+  .cli__logo { flex: none; display: grid; place-items: center; width: 280px; height: 80px; padding-inline: var(--s-7); }
+  .cli__logo img { max-width: 100%; max-height: 56px; width: auto; height: auto; object-fit: contain; filter: brightness(0) invert(1); opacity: .62; transition: opacity .3s; }
+  .cli__logo--sesc img { max-height: 72px; }
+  .cli__logo--hbr img { width: 100%; max-height: none; }
+  .cli__logo:hover img { opacity: 1; }
+  .partner { display: flex; align-items: center; justify-content: center; gap: var(--s-6); margin-top: var(--s-7); text-align: left; }
+  .partner__logo { flex: none; width: 200px; height: auto; opacity: .85; }
+  .partner__text { margin: 0; max-width: 46ch; color: var(--p-muted); font-size: 15px; line-height: 1.5; padding-left: var(--s-6); border-left: 1px solid rgb(92 225 230 / .24); }
+  .partner__text strong { color: #f4f7ff; font-weight: 600; }
+  @media (max-width: 639px) { .partner { flex-direction: column; gap: var(--s-4); text-align: center; } .partner__logo { width: 170px; } .partner__text { padding-left: 0; border-left: 0; } }
+  @keyframes cli-run { to { transform: translateX(-50%); } }
+  @media (max-width: 639px) { .cli-band { padding-block: var(--s-8); } .cli__logo { width: 200px; height: 64px; padding-inline: var(--s-5); } .cli__logo img { max-height: 44px; } .cli__logo--sesc img { max-height: 56px; } }
+  /* as duas faixas (serviços e clientes) rolam mesmo com "reduzir movimento" ligado, mais devagar e com pausa */
+  @media (prefers-reduced-motion: reduce) { .ws-marquee .ws-marquee__track { animation: ws-marq 60s linear infinite !important; } .ws-marquee .ws-marquee__track > [aria-hidden] { display: inline-flex !important; } .ws-marquee .ws-pause { display: grid !important; } .cli .cli__track { animation-duration: 45s !important; animation-iteration-count: infinite !important; } }
+  @media (max-width: 639px) { .cli__logo { width: 200px; height: 96px; padding: 14px 20px; } .cli__logo img { max-height: 56px; } .cli__logo--sesc img { max-height: 68px; } }
+</style>
+</head>
+<body>
+<!-- página da oferta Central do Provedor (gestao/agencia/oferta-provedores.md); feita a partir da clinicas.html; feita a partir da index.html, mesmo sistema; o brief pede fundo vivo e movimento com o mouse, só liberados em tech)
+     deal: hero collage (sorteado entre os heróis com luz que segue o mouse), nav nav-cards, close close-type, footer footer-dark (no chão da página, que já é escuro), rhythm space, buttons arrow, mark: o logo da própria Willames Store
+     palette: as cores da marca (start.mjs brand: #0A1A3F, #F4F7FF, #3B8BFF), tipo Sora + Figtree; lit ground sky
+     cena do hero própria (assets/ws): formas 3D flutuantes em SVG, partículas ligadas por linhas que reagem ao mouse, esfera e anéis, painel de vidro que inclina com o mouse; luz que segue o mouse em todas as seções e cartões (como o eucriosites.com.br); título com palavra que troca; faixa de serviços correndo
+     moments: giant-type-pass na seção #frase (a foto passa por dentro das letras ao rolar)
+     grounds: bg-dusk em #agente, bg-band em #como-funciona -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Pular para o conteúdo</a>
+    <a class="nav__logo" href="index.html"><img src="logo.svg" alt="" width="32" height="32">Willames Store</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="#pacotes">Pacotes</a></div>
+      <div class="nav__item"><a class="nav__link" href="#dia">No dia a dia</a></div>
+      <div class="nav__item"><a class="nav__link" href="#como-funciona">Etapas</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="clinicas.html">Nichos <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="clinicas.html">
+              <div class="panel"><img class="frame__img" src="assets/img/reels-frame.jpg" alt="Conversa em que o agente de IA confirma uma consulta" style="object-position: 50% 62%"></div>
+              <span class="t-card">Clínicas · Recepção 24h</span>
+              <span class="t-small muted">Odontológicas, médicas e de estética</span>
+            </a>
+            <a class="menu-card span-4" href="provedor.html">
+              <div class="panel"><img class="frame__img" src="assets/img/photo-f196835411-960.jpg" alt="Mulher com fones de ouvido digitando no celular"></div>
+              <span class="t-card">Provedores · Central do Provedor</span>
+              <span class="t-small muted">Atendimento, ordens de serviço e painel</span>
+            </a>
+            <a class="menu-card span-4" href="advocacia.html">
+              <div class="panel"><img class="frame__img" src="assets/img/photo-f194134742-960.jpg" alt="Mulher lendo uma mensagem no celular" style="object-position: 50% 35%"></div>
+              <span class="t-card">Advocacia · Escritório em Dia</span>
+              <span class="t-small muted">Atendimento, prazos e portal do cliente</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="index.html">Todas as soluções</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary btn--diag" href="diagnostico.html">Diagnóstico grátis</a>
+      <a class="btn btn--primary nav__wa" href="https://wa.me/5584988674691?text=Oi%20Daniel%2C%20tenho%20um%20provedor%20de%20internet%20e%20quero%20saber%20da%20Central%20do%20Provedor">Chamar no WhatsApp</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--collage ws-hero" data-enter aria-labelledby="hero-h">
+    <div class="ws-scene" aria-hidden="true">
+      <div class="ws-base"></div>
+      <canvas></canvas>
+      <svg class="ws-blobs" preserveAspectRatio="none"></svg>
+      <div class="ws-float ws-float--far" data-x=".36" data-y=".83" data-d=".35" data-r="-4"><div class="ws-card"><div class="ws-card__head"><img src="assets/icons/google-ads.svg" alt=""><span class="ws-card__url">Anúncio · suaclinica.com.br</span></div><b>Clínica de estética em Natal</b><small>Agende sua avaliação pelo WhatsApp</small></div></div>
+      <div class="ws-float ws-float--mid" data-x=".475" data-y=".36" data-d=".7" data-r="-8"><div class="ws-post"><img src="assets/img/work-carrossel-por-que-ter-site.jpg" alt=""><div class="ws-post__bar"><img src="assets/icons/instagram.svg" alt="">Carrossel</div></div></div>
+      <div class="ws-float ws-float--far" data-x=".12" data-y=".86" data-d=".3" data-r="5"><div class="ws-mini-site"><div class="ws-mini-site__bar"><i></i><i></i><i></i></div><div class="ws-mini-site__body"><b>Seu site no celular</b><span>Rápido e direto ao ponto</span><span class="ws-mini-site__btn">Chamar no WhatsApp</span></div></div></div>
+      <div class="ws-float ws-float--mid" data-x=".54" data-y=".72" data-d=".9" data-r="6" data-m=".87,.2"><div class="ws-tile"><img src="assets/icons/meta.svg" alt=""></div></div>
+      <div class="ws-float ws-float--far" data-x=".26" data-y=".05" data-d=".4" data-r="-6"><div class="ws-tile"><img src="assets/icons/instagram.svg" alt=""></div></div>
+      <div class="ws-float ws-float--far" data-x=".985" data-y=".06" data-d=".5" data-r="8"><div class="ws-tile"><img src="assets/icons/google-ads.svg" alt=""></div></div>
+      <div class="ws-float ws-float--mid" data-x=".455" data-y=".15" data-d=".25" data-r="-5"><div class="ws-card ws-card--sys"><div class="ws-card__head"><img src="assets/icons/ui-file-text.svg" alt=""><span class="ws-card__url">Estoque · Sistema</span></div><b>Toner 85A: 4 unidades</b><small>Pedido de reposição criado</small></div></div>
+      <div class="ws-float ws-float--far" data-x=".455" data-y=".63" data-d=".2" data-r="4"><div class="ws-card ws-card--sys"><div class="ws-card__head"><img src="assets/icons/google-calendar.svg" alt=""><span class="ws-card__url">Agenda de hoje</span></div><b>12 horários · 3 confirmados agora</b></div></div>
+      <div class="ws-rings"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i></i></div>
+    </div>
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Central do Provedor para provedores de internet</h1>
+        <p class="hero__lead">Segunda via, aviso de queda e cobertura respondidos na hora no WhatsApp. Cada chamado vira uma ordem de serviço que o técnico recebe no celular. E você vê tudo num painel.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="diagnostico.html">Fazer o diagnóstico gratuito</a>
+          <a class="btn btn--secondary" href="https://wa.me/5584988674691?text=Oi%20Daniel%2C%20tenho%20um%20provedor%20de%20internet%20e%20quero%20saber%20da%20Central%20do%20Provedor">Chamar no WhatsApp</a>
+        </div>
+        <p class="hero__proof">Ligamos ao sistema que o provedor já usa, como IXC, SGP ou MK-Auth, conferido no diagnóstico. Para provedores de qualquer tamanho.</p>
+      </div>
+      <div class="hero__art ws-stage3d span-6 start-7">
+        <div class="ws-glass ws-app" style="position:absolute;inset:0" role="img" aria-label="Painel do provedor com chamados, instalações e inadimplência, e o app do técnico no celular">
+          <div class="ws-glass__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="ws-rail" aria-hidden="true">
+            <span class="is-on"><img src="assets/icons/ui-file-text.svg" alt=""></span>
+            <span><img src="assets/icons/google-calendar.svg" alt=""></span>
+            <span><img src="assets/icons/whatsapp.svg" alt=""></span>
+            <span><img src="assets/icons/ui-globe.svg" alt=""></span>
+          </div>
+          <div class="pn" aria-hidden="true">
+            <div class="pn__bar"><b>Central do Provedor</b><span>Hoje, 14:32</span></div>
+            <div class="pn__kpis"><div><small>Chamados abertos</small><strong>23</strong></div><div><small>Instalações hoje</small><strong>9</strong></div><div><small>Inadimplência</small><strong>4,1%</strong></div></div>
+            <div class="pn__list"><div class="pn__row"><span class="pn__ic"><img src="assets/icons/whatsapp.svg" alt=""></span><span>WhatsApp · segunda via enviada</span><em class="chip chip--ok">Resolvido</em></div><div class="pn__row"><span class="pn__ic"><img src="assets/icons/google-calendar.svg" alt=""></span><span>OS 312 · Sem sinal, bairro Centro</span><em class="chip">Técnico a caminho</em></div><div class="pn__row"><span class="pn__ic"><img src="assets/icons/ui-message-circle.svg" alt=""></span><span>Aviso de queda · 48 clientes avisados</span><em class="chip chip--ok">Enviado</em></div><div class="pn__row"><span class="pn__ic"><img src="assets/icons/ui-globe.svg" alt=""></span><span>Novo plano 500 Mega · cobertura ok</span><em class="chip chip--new">Venda</em></div></div>
+            <div class="pn__chart"><small>Chamados da semana</small><div class="ws-bars"><i style="--h:44%"></i><i style="--h:58%"></i><i style="--h:50%"></i><i style="--h:68%"></i><i style="--h:76%"></i><i style="--h:88%"></i></div></div>
+          </div>
+          <div class="pn-phone" aria-hidden="true">
+            <div class="pn-phone__top"><b>App do técnico</b><small>OS 312</small></div>
+            <p class="pn-phone__addr">Rua das Acácias · Centro</p>
+            <ul><li class="is-done">Sinal medido na caixa</li><li class="is-done">Conector trocado</li><li>Foto e assinatura</li></ul>
+            <span class="pn-phone__btn">Concluir chamado</span>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <div class="ws-front" aria-hidden="true"><svg preserveAspectRatio="none"></svg>
+      <div class="ws-float" data-x=".905" data-y=".09" data-d="1.3" data-r="3"><div class="ws-bubble"><img src="assets/icons/ui-file-text.svg" alt="">Pedido pelo app ✓</div></div>
+    </div>
+    <button class="ws-pause" type="button" aria-label="Pausar o movimento" aria-pressed="false"></button>
+  </section>
+
+  <section class="section" id="pacotes" aria-labelledby="pacotes-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="pacotes-h">Três pacotes da Central do Provedor. <span class="muted">Comece pelo atendimento ou pelas ordens de serviço, ou junte tudo num painel.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card pac span-4">
+          <p class="frente__num">ATENDIMENTO</p>
+          <h3>Para a equipe parar de responder a mesma coisa</h3>
+          <ul class="pac__list"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Segunda via, cobertura e planos no WhatsApp</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Aviso de queda para os clientes da região</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Problema técnico vai para a equipe com o resumo</span></li></ul>
+        </article>
+        <article class="card pac pac--on span-4">
+          <p class="frente__num">ORDENS DE SERVIÇO</p>
+          <h3>Para nenhum chamado se perder</h3>
+          <ul class="pac__list"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Chamado vira ordem com técnico e horário</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>App do técnico com checklist, foto e assinatura</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Cliente avisado quando o técnico sai e quando conclui</span></li></ul>
+        </article>
+        <article class="card pac span-4">
+          <p class="frente__num">COMPLETO</p>
+          <h3>Para ver o provedor inteiro num painel</h3>
+          <ul class="pac__list"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Atendimento e ordens de serviço juntos</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Painel com chamados, instalações e inadimplência</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>Site dos planos com consulta de cobertura</span></li></ul>
+        </article>
+      </div>
+      <div class="frentes__cta">
+        <p><strong>Não sabe qual pacote serve?</strong> No diagnóstico gratuito você conta como o atendimento e a rotina funcionam hoje e recebe a indicação com o valor fechado.</p>
+        <a class="btn btn--primary" href="diagnostico.html">Fazer o diagnóstico gratuito</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dia" aria-labelledby="dia-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="dia-h">O dia do provedor com a Central. <span class="muted">Atendimento, técnicos e painel ligados ao seu sistema.</span></h2>
+      </div>
+      <div class="seg__panel">
+          <div class="seg__main">
+            <p class="seg__kicker">Provedor de internet</p>
+            <h3>Segunda via não deveria ocupar a sua equipe.</h3>
+            <p class="seg__prob">Boleto, cliente sem internet, plano e cobertura. A equipe responde a mesma coisa o dia todo, e quem quer assinar fica na fila.</p>
+            <ul class="seg__servs"><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M9 9v9"/></svg></span><div><b>Sistema de ordens de serviço e app do técnico</b><span>O chamado vira uma ordem de serviço, o técnico recebe no celular, conclui com foto e o cliente é avisado.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><div><b>Agente de IA no WhatsApp</b><span>Envia a segunda via, confere a cobertura e agenda a instalação, ligado ao seu sistema.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Site e anúncios</b><span>Página dos planos com a consulta de cobertura e anúncios para os bairros que você atende.</span></div></li></ul>
+            <a class="btn btn--primary seg__cta" href="https://wa.me/5584988674691?text=Oi%21%20Tenho%20um%20provedor%20de%20internet%20e%20quero%20ver%20a%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero ver a demonstração</a>
+          </div>
+          <div class="seg__side">
+            <p class="seg__label">Números do mercado</p>
+            <div class="seg__stat"><strong>79%</strong><p>dos brasileiros que usam WhatsApp também falam com empresas por ele.</p><a href="https://diariodocomercio.com.br/economia/whatsapp-79-dos-brasileiros-utilizam-app-para-se-comunicar-com-empresas/" target="_blank" rel="noopener">Fonte: Opinion Box, 2023</a></div><div class="seg__stat"><strong>7x</strong><p>mais chance de qualificar o contato para quem responde em até 1 hora, comparado a quem responde depois.</p><a href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads" target="_blank" rel="noopener">Fonte: Harvard Business Review, 2011</a></div>
+            <div class="seg__sim"><p class="seg__label">Exemplo ilustrativo</p><p>Cada chamado do dia vira uma ordem de serviço com técnico e horário. Você vê no painel o que está aberto, o que atrasou e o que já foi resolvido.</p></div>
+          </div>
+        </div>
+      <p class="seg__nota">Os números do mercado vêm das pesquisas citadas. Os exemplos ilustram como o serviço funciona e não são resultados de clientes.</p>
+    </div>
+  </section>
+
+  <section class="section" id="agente" aria-labelledby="agente-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="agente-h">O agente do provedor às 22h</h2>
+          <p>Este é o tipo de conversa que o agente resolve sozinho, sem ocupar a equipe do suporte.</p>
+        </div>
+        <ul class="agent-list">
+          <li><div><b>Fala como o seu provedor</b><span>Aprende seus planos, bairros atendidos e regras antes de entrar no ar.</span></div></li>
+          <li><div><b>Consulta o seu sistema</b><span>Confere a situação do cliente e envia a segunda via, quando a integração permite.</span></div></li>
+          <li><div><b>Passa para o suporte quando precisa</b><span>Problema técnico vai para a equipe com o resumo da conversa.</span></div></li>
+        </ul>
+      </div>
+      <div class="ws-glass ws-chat span-6 start-7" role="img" aria-label="Às 22h05, o agente de um provedor responde no WhatsApp, informa a manutenção no bairro e avisa a previsão de volta">
+        <div class="ws-glass__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div aria-hidden="true">
+          <div class="ly-piece ly-piece--main wa">
+            <div class="wa__bar"><img src="assets/icons/whatsapp.svg" alt=""><b>Suporte do provedor</b><small>online agora</small></div>
+            <div class="wa__body">
+              <span class="wa__day">Hoje</span>
+              <div class="wa__msg wa__msg--in">Boa noite, minha internet caiu agora<time>22:05</time></div>
+              <div class="wa__msg wa__msg--out"><span class="wa__tag">Agente de IA</span><br>Boa noite! Tem uma manutenção no seu bairro, com volta prevista às 23h.<time>22:05</time></div>
+              <div class="wa__msg wa__msg--in">Ah, ok. Me avisa quando voltar?<time>22:06</time></div>
+              <div class="wa__msg wa__msg--out">Aviso sim! Se não voltar até 23h, abro um chamado.<time>22:06</time></div>
+            </div>
+          </div>
+          <div class="ly-piece ly-piece--note ok-card" data-ly-steps="700">
+            <div class="ok-card__row"><h3>Cliente atendido</h3><span class="ok-chip" data-step data-step-at="4">Sem chamado</span></div>
+            <div class="ok-line" data-step><i>✓</i><span>Respondeu às <b>22h05</b></span></div>
+            <div class="ok-line" data-step><i>✓</i><span>Manutenção no <b>Centro</b> informada</span></div>
+            <div class="ok-line" data-step><i>✓</i><span>Aviso de volta <b>agendado</b></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="frase" data-moment="giant-type-pass" data-moment-opts='{"image": "../../img/photo-f192534273.jpg", "travel": 60, "focus": 55}' aria-labelledby="frase-h">
+    <div class="wrap">
+      <h2 class="mo-gt__type" id="frase-h">Chamado<br>não se perde</h2>
+      <div class="mo-gt__row">
+        <p>Cada contato vira atendimento ou ordem de serviço, com responsável e horário. De manhã, você abre o painel e vê o que está aberto.</p>
+        <a class="link" href="#como-funciona">Ver as etapas</a>
+      </div>
+      <div class="ws-marquee" aria-label="O que a Central do Provedor faz">
+        <div class="ws-marquee__track"><span>Segunda via</span><span>Cobertura</span><span>Aviso de queda</span><span>Ordem de serviço</span><span>App do técnico</span><span>Painel</span><span aria-hidden="true">Segunda via</span><span aria-hidden="true">Cobertura</span><span aria-hidden="true">Aviso de queda</span><span aria-hidden="true">Ordem de serviço</span><span aria-hidden="true">App do técnico</span><span aria-hidden="true">Painel</span></div>
+        <button class="ws-pause" type="button" aria-label="Pausar o movimento" aria-pressed="false"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="como-funciona" aria-labelledby="como-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="como-h">Do primeiro contato ao ar em 3 etapas</h2>
+        <p>Você continua cuidando do seu negócio. Eu monto, testo e acompanho.</p>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-4">
+          <span class="step-num">1</span>
+          <h3>Conte onde a empresa se perde</h3>
+          <p>Pelo <a href="diagnostico.html">diagnóstico gratuito</a> ou numa conversa pelo WhatsApp: seus clientes, seus processos e onde a venda trava.</p>
+          <div class="panel"><img class="frame__img" src="assets/img/photo-f187688198-960.jpg" alt="Mãos segurando um celular sobre o teclado de um notebook" loading="lazy" data-source="stand-in" data-subject="empresário no celular e no notebook"></div>
+        </article>
+        <article class="card card--row span-4">
+          <span class="step-num">2</span>
+          <h3>Receba a proposta por escrito</h3>
+          <p>O que faz sentido para o seu caso, com prazo e valor fechados antes de começar.</p>
+          <div class="panel"><img class="frame__img" src="assets/img/photo-f194134742-960.jpg" alt="Mulher lendo uma mensagem no celular" loading="lazy" data-source="stand-in" data-subject="cliente lendo a proposta no celular" style="object-position: 50% 35%"></div>
+        </article>
+        <article class="card card--row span-4">
+          <span class="step-num">3</span>
+          <h3>Veja funcionando antes da entrega</h3>
+          <p>Eu configuro, testo com você e coloco no ar. Depois, ajusto o que for preciso.</p>
+          <div class="panel" role="img" aria-label="Lista de testes de entrega de um sistema, todos aprovados"><div class="stage"><div class="at-center" style="--w: 300px" aria-hidden="true"><div class="mini mini--light"><div class="mini__bar"><b>Teste de entrega</b><small>com você</small></div><div class="mini__row"><span>Pedidos ligados ao estoque</span><em class="chip chip--ok">Ok</em></div><div class="mini__row"><span>Aviso no WhatsApp</span><em class="chip chip--ok">Ok</em></div><div class="mini__row"><span>Acesso da equipe</span><em class="chip chip--ok">Ok</em></div><div class="mini__row"><span>App no celular</span><em class="chip chip--ok">Ok</em></div></div></div></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="perguntas" aria-labelledby="perguntas-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="perguntas-h">Perguntas frequentes</h2>
+        </div>
+        <div class="faq">
+          <div class="faq__item"><h3>Quanto custa?</h3><p>Depende do pacote e do tamanho da base. Comece pelo <a href="diagnostico.html">diagnóstico gratuito</a>: depois dele você recebe a indicação e a proposta com valor fechado.</p></div>
+          <div class="faq__item"><h3>Funciona com o sistema que o provedor já usa?</h3><p>Na maioria dos casos dá para ligar ao sistema do provedor, como IXC, SGP ou MK-Auth. Conferimos o seu no diagnóstico, antes da proposta.</p></div>
+          <div class="faq__item"><h3>O agente substitui o suporte?</h3><p>Não. Ele responde o que se repete e passa para a equipe o que precisa de um técnico, com o resumo da conversa.</p></div>
+          <div class="faq__item"><h3>O app do técnico precisa de loja?</h3><p>Não. É um aplicativo web: abre pelo link e fica na tela do celular do técnico como um app.</p></div>
+          <div class="faq__item"><h3>De quem são os dados dos clientes?</h3><p>Sempre do provedor. A Willames Store tem acesso por contrato enquanto presta o serviço.</p></div>
+          <div class="faq__item"><h3>Atendem provedores fora de Parnamirim-RN?</h3><p>Sim. Atendemos todo o Brasil, com tudo combinado pelo WhatsApp e por videochamada.</p></div>
+        </div>
+      </div>
+      <figure class="faq__photo span-6 start-7"><img src="assets/img/photo-f196835411-960.jpg" srcset="assets/img/photo-f196835411-500.jpg 500w, assets/img/photo-f196835411-960.jpg 960w, assets/img/photo-f196835411.jpg 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="853" alt="Mulher com fones de ouvido digitando no celular" loading="lazy" decoding="async" data-source="stand-in" data-subject="cliente digitando no celular"></figure>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Fale com a Willames Store pelo WhatsApp</h2>
+        <p>(84) 98867-4691. Quem responde é o Daniel, dono da agência. Prefere escrever com calma? <a href="diagnostico.html">Faça o diagnóstico</a>.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://wa.me/5584988674691?text=Oi%20Daniel%2C%20tenho%20um%20provedor%20de%20internet%20e%20quero%20saber%20da%20Central%20do%20Provedor">Chamar no WhatsApp</a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="index.html"><img src="logo.svg" alt="" width="32" height="32">Willames Store</a>
+          <p class="footer__lede">Tecnologia que atende, vende e organiza a sua empresa. Para qualquer setor, privado ou público.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Frentes</h3><ul><li><a href="index.html#exemplos">Sistemas e aplicativos</a></li><li><a href="index.html#servicos">Site e tráfego</a></li><li><a href="index.html#servicos">Atendimento com IA</a></li><li><a href="index.html#trabalhos">Conteúdo</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Trabalhos</h3><ul><li><a href="index.html#trabalhos">Carrosséis</a></li><li><a href="https://www.instagram.com/willamesstore/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Etapas</h3><ul><li><a href="diagnostico.html">Diagnóstico</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#perguntas">Perguntas</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contato</h3><ul><li><a href="https://wa.me/5584988674691">WhatsApp</a></li><li><a href="mailto:willamesstore@gmail.com">E-mail</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Willames Store · D W DA S ASEVEDO COMERCIO E SERVICOS · CNPJ 43.743.105/0001-43 · Parnamirim-RN &nbsp; <a href="politica-de-privacidade.html">Política de Privacidade</a></span>
+        <div class="socials"></div>
+        <a class="credits" href="credits.html">Fotos via Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="ws-pause ws-pause--fixed" type="button" aria-label="Pausar o movimento" aria-pressed="false"></button>
+<a class="ws-wa" href="https://wa.me/5584988674691?text=Oi%20Daniel%2C%20tenho%20um%20provedor%20de%20internet%20e%20quero%20saber%20da%20Central%20do%20Provedor" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><img src="assets/icons/whatsapp.svg" alt="" width="34" height="34"><span class="ws-wa__tip" aria-hidden="true">Fale no WhatsApp</span></a>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script type="module" src="assets/ws/ws-fx.js?v=20261202"></script>
+<script>
+  // o vídeo do agente: toca sozinho, com botão de pausa
+  document.querySelectorAll('[data-video]').forEach(f => {
+    const v = f.querySelector('video'), b = f.querySelector('.loop-pause');
+    const set = p => { b.setAttribute('aria-pressed', p); b.setAttribute('aria-label', p ? 'Tocar o vídeo' : 'Pausar o vídeo'); b.innerHTML = p ? '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2l8 5-8 5z"/></svg>' : '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z"/></svg>'; };
+    b.addEventListener('click', () => { if (v.paused) { v.play(); set(false); } else { v.pause(); set(true); } });
+    // o vídeo é mudo e é a demonstração do serviço: toca sempre, com o botão de pausa
+    v.muted = true; const go = () => v.play().catch(() => {}); if (v.readyState >= 2) go(); else v.addEventListener('canplay', go, { once: true }); go();
+  });
+</script>
+
+<script>
+  // segmentos: troca o painel ao escolher o nicho (clique ou setas do teclado)
+  document.querySelectorAll('[data-seg]').forEach(seg => {
+    const tabs = [...seg.querySelectorAll('[role="tab"]')];
+    // o vídeo do painel aberto toca sozinho (mudo, em loop, como o da clínica no início) enquanto a seção está na tela; clique pausa
+    let naTela = false;
+    const tocaVideo = () => seg.querySelectorAll('.seg__panel video').forEach(v => {
+      const ativo = !v.closest('.seg__panel').hidden;
+      if (ativo && naTela) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+    });
+    new IntersectionObserver(es => { naTela = es[0].isIntersecting; tocaVideo(); }, { threshold: 0.25 }).observe(seg);
+    seg.querySelectorAll('.seg__video video').forEach(v => v.addEventListener('click', () => v.paused ? v.play() : v.pause()));
+    const ativa = (t, foco) => {
+      tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+      if (foco) t.focus();
+      tocaVideo();
+      const bar = t.parentElement; if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => ativa(t));
+      t.addEventListener('keydown', e => {
+        const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (k) { e.preventDefault(); ativa(tabs[(i + k + tabs.length) % tabs.length], true); }
+        if (e.key === 'Home') { e.preventDefault(); ativa(tabs[0], true); }
+        if (e.key === 'End') { e.preventDefault(); ativa(tabs[tabs.length - 1], true); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

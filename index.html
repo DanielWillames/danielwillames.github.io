@@ -133,8 +133,8 @@
   .faq__photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(600px, var(--ly-fit)); }
   .faq__photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
   @media (max-width: 1023px) { .faq__photo { height: auto; aspect-ratio: 16 / 9; margin-top: var(--s-7); } }
-  @media (min-width: 640px) and (max-width: 1023px) { #servicos, #trabalhos, #como-funciona, #exemplos { --h: 2 } }
-  @media (max-width: 639px) { #servicos .panel, #como-funciona .panel { --p-h: 200px; } #servicos, #trabalhos, #como-funciona, #exemplos { --hm: 2 } .faq__photo { display: none; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #servicos, #trabalhos, #como-funciona, #exemplos, #setores { --h: 2 } }
+  @media (max-width: 639px) { #servicos .panel, #como-funciona .panel { --p-h: 200px; } #servicos, #trabalhos, #como-funciona, #exemplos, #setores { --hm: 2 } .faq__photo { display: none; } }
 
   /* segmentos: seletor "Qual é o seu negócio?" */
   .seg__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--s-5); }
@@ -198,8 +198,8 @@
   .frentes__cta p { margin: 0; max-width: 60ch; color: var(--p-muted); }
   .frentes__cta strong { color: var(--p-ink); }
   /* o painel muda de tamanho conforme o nicho: a seção cresce quando a tela é baixa, sem invadir a próxima */
-  main > section#segmentos, main > section#servicos, main > section#exemplos { height: auto; min-height: 100vh; min-height: 100svh; }
-  main > section#segmentos > .wrap, main > section#servicos > .wrap, main > section#exemplos > .wrap { height: auto; }
+  main > section#segmentos, main > section#servicos, main > section#exemplos, main > section#setores { height: auto; min-height: 100vh; min-height: 100svh; }
+  main > section#segmentos > .wrap, main > section#servicos > .wrap, main > section#exemplos > .wrap, main > section#setores > .wrap { height: auto; }
   @media (max-width: 639px) { .seg__tab { min-height: 44px; } .frentes__cta .btn { width: 100%; white-space: normal; text-align: center; } }
   @media (max-width: 639px) { .seg__tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--s-4, 16px)); padding: 2px var(--s-4, 16px) 8px; scrollbar-width: none; } .seg__tab { flex: none; } }
 
@@ -271,6 +271,15 @@
   .mini--light .chip--ok { background: #dfeaff; color: #1446a8; }
   @media (max-width: 1023px) { .ex__grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 639px) { .ex__grid { grid-template-columns: 1fr; } .mini { min-height: 0; } }
+  /* setores: qualquer empresa */
+  .setor { display: grid; align-content: start; gap: 10px; }
+  .setor h3 { margin: 4px 0 0; }
+  .setor p { margin: 0; color: var(--p-muted); }
+  .setor .link { justify-self: start; margin-top: 4px; }
+  .setor__ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #0a1a3f; border: 1px solid #2a4380; color: #5ce1e6; }
+  .setor__ic svg { width: 22px; height: 22px; }
+  .seg__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: var(--s-5); }
+  .seg__actions .seg__cta { margin-top: 0; }
   /* clientes: faixa de logos em movimento, no fim da página (padrão "logo wall": uma cor só, sem cartões) */
   .cli-band { position: relative; z-index: 1; padding: var(--s-9) 0 var(--s-9); }
   .cli-band__head { display: grid; justify-items: center; gap: var(--s-3); text-align: center; margin-bottom: var(--s-7); }
@@ -338,7 +347,28 @@
       </div>
       <div class="nav__item"><a class="nav__link" href="#segmentos">Segmentos</a></div>
       <div class="nav__item"><a class="nav__link" href="#exemplos">Exemplos</a></div>
-      <div class="nav__item"><a class="nav__link" href="clinicas.html">Clínicas</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="clinicas.html">Nichos <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="clinicas.html">
+              <div class="panel"><img class="frame__img" src="assets/img/reels-frame.jpg" alt="Conversa em que o agente de IA confirma uma consulta" style="object-position: 50% 62%"></div>
+              <span class="t-card">Clínicas · Recepção 24h</span>
+              <span class="t-small muted">Odontológicas, médicas e de estética</span>
+            </a>
+            <a class="menu-card span-4" href="provedor.html">
+              <div class="panel"><img class="frame__img" src="assets/img/photo-f196835411-960.jpg" alt="Mulher com fones de ouvido digitando no celular"></div>
+              <span class="t-card">Provedores · Central do Provedor</span>
+              <span class="t-small muted">Atendimento, ordens de serviço e painel</span>
+            </a>
+            <a class="menu-card span-4" href="advocacia.html">
+              <div class="panel"><img class="frame__img" src="assets/img/photo-f194134742-960.jpg" alt="Mulher lendo uma mensagem no celular" style="object-position: 50% 35%"></div>
+              <span class="t-card">Advocacia · Escritório em Dia</span>
+              <span class="t-small muted">Atendimento, prazos e portal do cliente</span>
+            </a>
+          </div>
+        </div>
+      </div>
             <div class="nav__item"><a class="nav__link" href="#como-funciona">Etapas</a></div>
     </nav>
     <div class="nav__actions">
@@ -480,6 +510,7 @@
             <h3>Paciente com dor não espera até amanhã.</h3>
             <p class="seg__prob">Ele manda mensagem à noite perguntando do convênio e do horário. Se ninguém responde, marca na clínica que respondeu primeiro.</p>
             <ul class="seg__servs"><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><div><b>Agente de IA no WhatsApp</b><span>Responde na hora, tira dúvidas de convênio, valores e tratamentos e já agenda a consulta. Urgência vai direto para a equipe.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Site profissional</b><span>Mostra os tratamentos, a equipe e o endereço, com o botão de agendar pelo WhatsApp.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></span><div><b>Google Ads e Meta Ads</b><span>Anúncios para quem pesquisa &quot;dentista perto de mim&quot; e para quem mora perto da clínica.</span></div></li></ul>
+            <div class="seg__actions"><a class="link" href="clinicas.html">Conheça a Recepção 24h</a></div>
           </div>
           <div class="seg__media"><div class="seg__video"><video muted loop playsinline preload="metadata" poster="assets/img/demo-odonto.jpg?v=20261126" width="352" height="700" aria-label="Demonstração: o agente de IA de uma clínica odontológica atendendo no WhatsApp"><source src="assets/media/demo-odonto.mp4?v=20261126" type="video/mp4"></video><span class="seg__vtag">Demonstração · conversa simulada</span></div></div>
           <div class="seg__side">
@@ -493,7 +524,7 @@
             <h3>Consulta também se marca à noite.</h3>
             <p class="seg__prob">O paciente quer resolver rápido: convênio, valor, especialidade e horário. Se a recepção está ocupada ou fechada, ele procura outro médico.</p>
             <ul class="seg__servs"><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><div><b>Agente de IA no WhatsApp</b><span>Informa convênios e especialidades, mostra os horários livres, agenda e manda o lembrete na véspera.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Site profissional</b><span>Página com as especialidades, os médicos e o agendamento pelo WhatsApp.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></span><div><b>Google Ads e Meta Ads</b><span>Anúncios para quem pesquisa a sua especialidade na sua cidade.</span></div></li></ul>
-            <a class="btn btn--primary seg__cta" href="https://wa.me/5584988674691?text=Oi%21%20Tenho%20uma%20cl%C3%ADnica%20m%C3%A9dica%20e%20quero%20ver%20a%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero ver a demonstração</a>
+            <div class="seg__actions"><a class="btn btn--primary seg__cta" href="https://wa.me/5584988674691?text=Oi%21%20Tenho%20uma%20cl%C3%ADnica%20m%C3%A9dica%20e%20quero%20ver%20a%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero ver a demonstração</a><a class="link" href="clinicas.html">Conheça a Recepção 24h</a></div>
           </div>
           <div class="seg__side">
             <p class="seg__label">Números do mercado</p>
@@ -506,7 +537,7 @@
             <h3>Quem vê o procedimento quer saber o valor agora.</h3>
             <p class="seg__prob">O post chama atenção, a mensagem chega no direct ou no WhatsApp e, se a resposta demora, o interesse passa.</p>
             <ul class="seg__servs"><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><div><b>Agente de IA no WhatsApp</b><span>Explica o procedimento, passa os valores que você definir e agenda a avaliação. Caso específico vai para a equipe.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Site profissional</b><span>Página dos procedimentos com fotos, valores de referência e o botão do WhatsApp.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></span><div><b>Google Ads e Meta Ads</b><span>Anúncios no Instagram para quem mora perto da clínica, chamando para a conversa.</span></div></li></ul>
-            <a class="btn btn--primary seg__cta" href="https://wa.me/5584988674691?text=Oi%21%20Tenho%20uma%20cl%C3%ADnica%20de%20est%C3%A9tica%20e%20quero%20ver%20a%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero ver a demonstração</a>
+            <div class="seg__actions"><a class="btn btn--primary seg__cta" href="https://wa.me/5584988674691?text=Oi%21%20Tenho%20uma%20cl%C3%ADnica%20de%20est%C3%A9tica%20e%20quero%20ver%20a%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero ver a demonstração</a><a class="link" href="clinicas.html">Conheça a Recepção 24h</a></div>
           </div>
           <div class="seg__side">
             <p class="seg__label">Números do mercado</p>
@@ -519,7 +550,7 @@
             <h3>Segunda via não deveria ocupar a sua equipe.</h3>
             <p class="seg__prob">Boleto, cliente sem internet, plano e cobertura. A equipe responde a mesma coisa o dia todo, e quem quer assinar fica na fila.</p>
             <ul class="seg__servs"><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M9 9v9"/></svg></span><div><b>Sistema de ordens de serviço e app do técnico</b><span>O chamado vira uma ordem de serviço, o técnico recebe no celular, conclui com foto e o cliente é avisado.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><div><b>Agente de IA no WhatsApp</b><span>Envia a segunda via, confere a cobertura e agenda a instalação, ligado ao seu sistema.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Site e anúncios</b><span>Página dos planos com a consulta de cobertura e anúncios para os bairros que você atende.</span></div></li></ul>
-            <a class="btn btn--primary seg__cta" href="https://wa.me/5584988674691?text=Oi%21%20Tenho%20um%20provedor%20de%20internet%20e%20quero%20ver%20a%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero ver a demonstração</a>
+            <div class="seg__actions"><a class="btn btn--primary seg__cta" href="https://wa.me/5584988674691?text=Oi%21%20Tenho%20um%20provedor%20de%20internet%20e%20quero%20ver%20a%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero ver a demonstração</a><a class="link" href="provedor.html">Conheça a Central do Provedor</a></div>
           </div>
           <div class="seg__side">
             <p class="seg__label">Números do mercado</p>
@@ -546,7 +577,7 @@
             <h3>Quem tem um problema jurídico quer ser ouvido.</h3>
             <p class="seg__prob">A pessoa explica o caso por mensagem fora do horário e, se ninguém responde, procura outro escritório.</p>
             <ul class="seg__servs"><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M9 9v9"/></svg></span><div><b>Sistema de prazos e clientes</b><span>Processos, prazos e documentos de cada cliente num painel, com aviso antes de cada prazo vencer.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><b>Portal do cliente</b><span>O cliente acompanha o andamento do caso e envia documentos pelo celular, sem precisar ligar.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Site profissional</b><span>Site sóbrio do escritório, com as áreas de atuação e o contato, dentro das regras da OAB.</span></div></li></ul>
-            <a class="btn btn--primary seg__cta" href="https://wa.me/5584988674691?text=Oi%21%20Tenho%20um%20escrit%C3%B3rio%20de%20advocacia%20e%20quero%20ver%20a%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero ver a demonstração</a>
+            <div class="seg__actions"><a class="btn btn--primary seg__cta" href="https://wa.me/5584988674691?text=Oi%21%20Tenho%20um%20escrit%C3%B3rio%20de%20advocacia%20e%20quero%20ver%20a%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero ver a demonstração</a><a class="link" href="advocacia.html">Conheça o Escritório em Dia</a></div>
           </div>
           
           <div class="seg__side">
@@ -676,6 +707,53 @@
         </div>
       </div>
       <p class="ex__note">Atendimento com IA no WhatsApp para clínicas? Conheça a <a class="link" href="clinicas.html">Recepção 24h</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="setores" aria-labelledby="setores-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="setores-h">Para empresas de qualquer setor. <span class="muted">O sistema se adapta ao processo da empresa.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card setor span-4">
+          <span class="setor__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V6l6-3v18z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg></span>
+          <h3>Indústria</h3>
+          <p>Ordens de produção, estoque de insumos, manutenção das máquinas e pedidos dos representantes num painel só.</p>
+          
+        </article>
+        <article class="card setor span-4">
+          <span class="setor__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span>
+          <h3>Comércio e distribuição</h3>
+          <p>Pedidos, estoque, catálogo on-line e cotações para clientes empresariais, como fazemos na nossa própria revenda.</p>
+          
+        </article>
+        <article class="card setor span-4">
+          <span class="setor__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span>
+          <h3>Serviços e manutenção</h3>
+          <p>Agenda, ordens de serviço, app do técnico e contratos, com o cliente avisado a cada etapa.</p>
+          <a class="link" href="provedor.html">Para provedores: Central do Provedor</a>
+        </article>
+        <article class="card setor span-4">
+          <span class="setor__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>
+          <h3>Saúde</h3>
+          <p>Atendimento 24 horas no WhatsApp, agenda, confirmação e lembrete de consulta.</p>
+          <a class="link" href="clinicas.html">Para clínicas: Recepção 24h</a>
+        </article>
+        <article class="card setor span-4">
+          <span class="setor__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+          <h3>Escritórios e consultorias</h3>
+          <p>Prazos, documentos, funil de clientes e portal para o cliente acompanhar o trabalho.</p>
+          <a class="link" href="advocacia.html">Para advocacia: Escritório em Dia</a>
+        </article>
+        <article class="card setor span-4">
+          <span class="setor__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/></svg></span>
+          <h3>Órgãos públicos e educação</h3>
+          <p>Painéis de indicadores, atendimento ao cidadão e controle de processos, seguindo o rito de contratação de cada instituição.</p>
+          
+        </article>
+      </div>
+      <p class="ex__note">Não achou o seu setor? Conte no <a class="link" href="diagnostico.html">diagnóstico gratuito</a> como a sua empresa funciona hoje.</p>
     </div>
   </section>
 
