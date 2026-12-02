@@ -272,6 +272,11 @@
   @media (max-width: 1023px) { .ex__grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 639px) { .ex__grid { grid-template-columns: 1fr; } .mini { min-height: 0; } }
   /* setores: qualquer empresa */
+  .setores__photo { position: relative; margin: 0 0 var(--s-6); border-radius: var(--r-lg, 20px); overflow: hidden; aspect-ratio: 16 / 4.6; border: 1px solid #2a4380; }
+  .setores__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; filter: grayscale(1) contrast(1.05) brightness(.9); transition: transform .6s ease; }
+  .setores__photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(10 26 63 / .55), rgb(59 139 255 / .18) 60%, rgb(92 225 230 / .12)); mix-blend-mode: multiply; }
+  .setores__photo:hover img { transform: scale(1.025); }
+  @media (max-width: 639px) { .setores__photo { aspect-ratio: 16 / 9; } }
   .setor { display: grid; align-content: start; gap: 10px; }
   .setor h3 { margin: 4px 0 0; }
   .setor p { margin: 0; color: var(--p-muted); }
@@ -715,6 +720,7 @@
       <div class="section-head">
         <h2 id="setores-h">Para empresas de qualquer setor. <span class="muted">O sistema se adapta ao processo da empresa.</span></h2>
       </div>
+      <figure class="setores__photo"><img src="assets/img/photo-f26572139.webp" srcset="assets/img/photo-f26572139-500.webp 500w, assets/img/photo-f26572139-960.webp 960w, assets/img/photo-f26572139.webp 1280w" sizes="(max-width: 1023px) 100vw, 1280px" width="1280" height="853" alt="Chão de fábrica com máquinas de usinagem e operadores trabalhando" loading="lazy" decoding="async" data-source="stand-in" data-subject="indústria"></figure>
       <div class="grid">
         <article class="card setor span-4">
           <span class="setor__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V6l6-3v18z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg></span>
