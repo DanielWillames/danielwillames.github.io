@@ -264,7 +264,11 @@
   .mini__p { margin: 4px 0 12px !important; font-size: 13px !important; }
   .mini__btn { justify-self: start; padding: 8px 12px; border-radius: 10px; background: #3b8bff; color: #0a1a3f; font-weight: 600; }
   .mini__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .mini__grid i { aspect-ratio: 4 / 3; border-radius: 8px; background: linear-gradient(140deg, #1d4fae, #132a63 60%, rgb(92 225 230 / .35)); }
+  .mini__grid i { position: relative; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #f4f7ff; }
+  .mini__grid i img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .ex:hover .mini__grid i img { transform: scale(1.04); }
+  .mini__grid i span { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 1px; padding: 16px 7px 5px; font: 500 10px/1.15 var(--font-text); color: #f4f7ff; background: linear-gradient(180deg, transparent, rgb(10 26 63 / .88)); white-space: nowrap; }
+  .mini__grid i span b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
   .mini--light { background: #f4f7ff; color: #0a1a3f; border-color: #d6deef; min-height: 0; }
   .mini--light .mini__bar small { color: #52617e; }
   .mini--light .mini__row { border-top-color: rgb(10 26 63 / .08); }
@@ -740,7 +744,7 @@
             <p>Uma página para cada anúncio, com um pedido só: chamar no WhatsApp, agendar ou pedir orçamento.</p>
           </article>
           <article class="ex">
-            <div class="mini" aria-hidden="true"><div class="mini__bar"><b>Vitrine</b><small>48 itens</small></div><div class="mini__grid"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="mini" aria-hidden="true"><div class="mini__bar"><b>Vitrine</b><small>48 itens</small></div><div class="mini__grid"><i><img src="assets/img/photo-f70246781-500.webp" alt="" loading="lazy" data-source="stand-in"><span><b>Notebook</b>R$ 3.890</span></i><i><img src="assets/img/photo-f3829386-500.webp" alt="" loading="lazy" data-source="stand-in"><span><b>Monitor</b>R$ 899</span></i><i><img src="assets/img/photo-f15603784-500.webp" alt="" loading="lazy" data-source="stand-in"><span><b>Impressora</b>R$ 1.450</span></i><i><img src="assets/img/photo-f18574988-500.webp" alt="" loading="lazy" data-source="stand-in"><span><b>Mouse</b>R$ 49</span></i><i><img src="assets/img/photo-f3613567-500.webp" alt="" loading="lazy" data-source="stand-in"><span><b>Cadeira</b>R$ 690</span></i><i><img src="assets/img/photo-f2205879-500.webp" alt="" loading="lazy" data-source="stand-in"><span><b>Projetor</b>R$ 2.790</span></i></div></div>
             <h3>Vitrine e catálogo</h3>
             <p>Produtos ou imóveis com fotos, filtros e o botão de pedir, ligados ao estoque ou à carteira.</p>
           </article>
