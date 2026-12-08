@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-49KBZMWDTR"></script>
+<script src="assets/ga.js?v=1"></script>
 <title>Diagnóstico gratuito | Willames Store</title>
 <meta name="description" content="Conte onde a sua empresa se perde hoje. A Willames Store analisa e indica a solução certa: atendimento com IA, sistemas e integração, site e tráfego ou conteúdo. Depois, o orçamento inicial no seu e-mail.">
 <meta property="og:type" content="website">
@@ -212,6 +214,7 @@ button:disabled { opacity: .6; cursor: wait; }
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'falha');
       document.getElementById('area').classList.add('sent');
+      if (window.gtag) gtag('event', 'diagnostico_enviado', { setor: d['Setor'] || '' });
       document.getElementById('done').focus();
       window.scrollTo({ top: document.getElementById('area').offsetTop - 16, behavior: 'smooth' });
     } catch (x) {

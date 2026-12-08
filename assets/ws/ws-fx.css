@@ -184,3 +184,6 @@ main > section:not(.ws-hero), footer.closing { background-color: transparent !im
 .ws-reels i { position: absolute; left: 50%; top: 50%; translate: -40% -50%; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent rgb(244 247 255 / .9); }
 .ws-dots { display: flex; gap: 5px; margin-top: 8px; } .ws-dots i { width: 18px; height: 4px; border-radius: 2px; background: rgb(185 198 228 / .35); } .ws-dots i.on { background: #5ce1e6; }
 @media (max-width: 639px) { .ws-bg__card { display: none; } }
+
+/* menu do celular aberto: o botão flutuante do WhatsApp sai da frente (o menu já tem o próprio botão) */
+body:has(.nav.is-open) .ws-wa { opacity: 0 !important; pointer-events: none !important; }
