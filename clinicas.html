@@ -18,9 +18,13 @@
 <link rel="canonical" href="https://willamesstore.com.br/clinicas.html">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..700&family=Figtree:wght@400..600&family=Martian+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Sora';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/sora.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400 600;font-display:swap;src:url(assets/fonts/figtree.woff2) format('woff2')}
+@font-face{font-family:'Martian Mono';font-style:normal;font-weight:400 500;font-stretch:100%;font-display:swap;src:url(assets/fonts/martian-mono.woff2) format('woff2')}
+</style>
 <link rel="stylesheet" href="assets/bundle-a.css?v=20261208">
 <style>
 :root {
@@ -37,7 +41,7 @@
   --ly-scale: 0.9;
 }
 </style>
-<link rel="stylesheet" href="assets/bundle-b.css?v=20261208">
+<link rel="stylesheet" href="assets/bundle-b.css?v=20261208b">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -374,7 +378,7 @@
             <p class="seg__prob">Ele manda mensagem à noite perguntando do convênio e do horário. Se ninguém responde, marca na clínica que respondeu primeiro.</p>
             <ul class="seg__servs"><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span><div><b>Agente de IA no WhatsApp</b><span>Responde na hora, tira dúvidas de convênio, valores e tratamentos e já agenda a consulta. Urgência vai direto para a equipe.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Site profissional</b><span>Mostra os tratamentos, a equipe e o endereço, com o botão de agendar pelo WhatsApp.</span></div></li><li><span class="seg__ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></span><div><b>Google Ads e Meta Ads</b><span>Anúncios para quem pesquisa &quot;dentista perto de mim&quot; e para quem mora perto da clínica.</span></div></li></ul>
           </div>
-          <div class="seg__media"><div class="seg__video"><video muted loop playsinline preload="metadata" poster="assets/img/demo-odonto.jpg?v=20261126" width="352" height="700" aria-label="Demonstração: o agente de IA de uma clínica odontológica atendendo no WhatsApp"><source src="assets/media/demo-odonto.mp4?v=20261126" type="video/mp4"></video><span class="seg__vtag">Demonstração · conversa simulada</span></div></div>
+          <div class="seg__media"><div class="seg__video"><video muted loop playsinline preload="none" poster="assets/img/demo-odonto.jpg?v=20261126" width="352" height="700" aria-label="Demonstração: o agente de IA de uma clínica odontológica atendendo no WhatsApp"><source src="assets/media/demo-odonto.mp4?v=20261126" type="video/mp4"></video><span class="seg__vtag">Demonstração · conversa simulada</span></div></div>
           <div class="seg__side">
             <p class="seg__label">Números do mercado</p>
             <div class="seg__stat"><strong>33%</strong><p>dos agendamentos de consulta acontecem fora do horário comercial, antes das 9h ou depois das 18h.</p><a href="https://medicinasa.com.br/paciente-digital-25" target="_blank" rel="noopener">Fonte: Doctoralia, Perfil do Paciente Digital</a></div><div class="seg__stat"><strong>76%</strong><p>de quem busca algo perto de si no celular visita uma empresa do tipo em até um dia.</p><a href="https://www.thinkwithgoogle.com/data/mobile-near-me-searches/" target="_blank" rel="noopener">Fonte: Think with Google</a></div>

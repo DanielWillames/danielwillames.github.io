@@ -187,3 +187,6 @@ main > section:not(.ws-hero), footer.closing { background-color: transparent !im
 
 /* menu do celular aberto: o botão flutuante do WhatsApp sai da frente (o menu já tem o próprio botão) */
 body:has(.nav.is-open) .ws-wa { opacity: 0 !important; pointer-events: none !important; }
+
+/* celular: o subtítulo do topo aparece desde o início (é o texto que o Google mede na velocidade); o título continua com a animação */
+@media (max-width: 1023px) { .hero[data-enter] .hero__lead { opacity: 1 !important; } }
