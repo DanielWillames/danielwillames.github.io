@@ -132,8 +132,18 @@ button:disabled { opacity: .6; cursor: wait; }
         <legend>O problema</legend>
         <div><label for="dor">Onde a empresa se perde hoje? <span class="hint">Em poucas linhas, do seu jeito.</span></label>
           <textarea id="dor" name="Onde se perde" required placeholder="Ex.: chegam muitas mensagens e a recepção não dá conta; os pedidos ficam em várias planilhas; ninguém acha a gente no Google..."></textarea></div>
-        <div><label for="tarefa">Qual tarefa se repete todo dia e quem faz hoje? <span class="hint">Se não souber, deixe em branco.</span></label>
+        <div class="row row--2">
+          <div><label for="area-tarefa">Em que área a equipe gasta mais tempo?</label>
+            <select id="area-tarefa" name="Área que mais toma tempo"><option value="">Escolha</option><option>Atendimento</option><option>Orçamentos e cotações</option><option>Pedidos</option><option>Financeiro</option><option>Documentos e dados</option><option>Outra</option><option>Não sei</option></select></div>
+          <div><label for="horas">Quantas horas por semana vão nisso?</label>
+            <select id="horas" name="Horas por semana"><option value="">Escolha</option><option>Até 5</option><option>5 a 15</option><option>15 a 30</option><option>Mais de 30</option><option>Não sei</option></select></div>
+        </div>
+        <div><label for="tarefa">Qual tarefa mais se repete e quem faz hoje? <span class="hint">Se não souber, deixe em branco.</span></label>
           <input id="tarefa" name="Tarefa repetida e quem faz" type="text" placeholder="Ex.: a recepção copia os pedidos para a planilha"></div>
+        <div><label for="decisao">Nessa tarefa, o que uma pessoa precisa conferir ou aprovar? <span class="hint">Se não souber, deixe em branco.</span></label>
+          <input id="decisao" name="O que uma pessoa confere ou aprova" type="text" placeholder="Ex.: o preço antes de enviar o orçamento"></div>
+        <div><label for="sistemas">Que sistemas ou planilhas a empresa usa? <span class="hint">Agenda, ERP, planilha, caderno... Se não souber, deixe em branco.</span></label>
+          <input id="sistemas" name="Sistemas usados" type="text"></div>
         <div><span class="label">O que interessa? <span class="hint">Marque quantas quiser.</span></span>
           <div class="chips" role="group" aria-label="Frentes de interesse">
             <label class="chip"><input type="checkbox" name="Frentes" value="Atendimento com IA"><span>Atendimento com IA</span></label>
@@ -142,21 +152,6 @@ button:disabled { opacity: .6; cursor: wait; }
             <label class="chip"><input type="checkbox" name="Frentes" value="Conteúdo"><span>Conteúdo</span></label>
             <label class="chip"><input type="checkbox" name="Frentes" value="Ainda não sei"><span>Ainda não sei</span></label>
           </div></div>
-      </fieldset>
-
-      <fieldset>
-        <legend>A rotina hoje</legend>
-        <div class="row row--2">
-          <div><label for="msgs">Contatos por dia (WhatsApp, Instagram, telefone)</label>
-            <select id="msgs" name="Contatos por dia"><option value="">Escolha</option><option>Até 10</option><option>11 a 30</option><option>31 a 100</option><option>Mais de 100</option><option>Não sei</option></select></div>
-          <div><label for="quem">Quem responde e até que horas?</label><input id="quem" name="Quem responde" type="text" placeholder="Ex.: a recepção, até as 18h"></div>
-        </div>
-        <div><label for="sistemas">Que sistemas ou planilhas a empresa usa? <span class="hint">Agenda, ERP, planilha, caderno... Se não souber, deixe em branco.</span></label>
-          <input id="sistemas" name="Sistemas usados" type="text"></div>
-        <div class="row row--2">
-          <div><label for="site">Tem site?</label><select id="site" name="Tem site"><option value="">Escolha</option><option>Sim</option><option>Não</option><option>Tenho, mas está desatualizado</option></select></div>
-          <div><label for="anuncios">Faz anúncios pagos?</label><select id="anuncios" name="Anuncios pagos"><option value="">Escolha</option><option>Não</option><option>Sim, no Instagram/Facebook</option><option>Sim, no Google</option><option>Sim, nos dois</option></select></div>
-        </div>
       </fieldset>
 
       <fieldset>
