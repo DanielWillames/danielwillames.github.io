@@ -34,10 +34,10 @@ fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:700;margin-bottom:8
 .op{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid #e2d5bd}.op input{width:22px;height:22px;accent-color:var(--vermelho)}.op span{flex:1}
 .cl{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #e2d5bd}.cl>div:first-child{flex:1}.cl b{display:block}.cl small{display:block;font-size:14px}
 .q{display:flex;align-items:center;gap:4px}.q button{width:44px;height:44px;border:2px solid var(--preto);border-radius:8px;background:none;font-size:20px;font-weight:700}.q span{min-width:26px;text-align:center;font-weight:800}
-textarea{width:100%;border:2px solid var(--preto);border-radius:8px;padding:10px;background:#fff;margin:6px 0 16px;resize:none}
-label.obs{display:block;margin-top:18px;font-weight:700}.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin-bottom:14px}
+textarea,#nome{width:100%;border:2px solid var(--preto);border-radius:8px;padding:10px;background:#fff;margin:6px 0 16px;resize:none}
+label.obs{display:block;margin-top:14px;font-weight:700}.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin-bottom:14px}
 .erro{color:var(--vermelho);font-weight:700;margin-bottom:12px}
-#acomp{padding-top:34px}#acomp h1,#qual h1{font-size:34px;line-height:1.12;font-weight:800;letter-spacing:-.03em}#acomp>p,#qual>p{margin:10px 0 24px;font-size:17px}
+#acomp{padding-top:34px}#acomp h1{overflow-wrap:anywhere}#acomp h1,#qual h1{font-size:34px;line-height:1.12;font-weight:800;letter-spacing:-.03em}#acomp>p,#qual>p{margin:10px 0 24px;font-size:17px}
 ol{list-style:none;padding:0;margin-bottom:26px}ol li{padding:15px 16px;border:2px solid var(--preto);margin-bottom:-2px;font-weight:700;font-size:18px;transition:background .3s,color .3s}
 ol li:first-child{border-radius:10px 10px 0 0}ol li:last-child{border-radius:0 0 10px 10px}ol li.on{background:var(--preto);color:var(--gema)}
 .resumo{background:var(--massa);border-radius:10px;padding:4px 16px 14px;margin-bottom:22px}.resumo .tot{margin:14px 0 0}
@@ -50,7 +50,7 @@ ol li:first-child{border-radius:10px 10px 0 0}ol li:last-child{border-radius:0 0
 <div id="menu" hidden><nav aria-label="Partes do cardápio"></nav><main id="lista"></main></div>
 <main id="acomp" hidden aria-live="polite"><h1></h1><p></p><ol><li>Recebido</li><li>Em preparo</li><li>Pronto</li></ol><p class="erro" hidden>Sem conexão. O pedido já foi enviado; estamos tentando atualizar.</p><div class="resumo"></div><button class="cheio so" id="mais">Pedir mais alguma coisa</button></main>
 <div id="barra" hidden><button class="cheio"><span></span><span></span></button></div>
-<dialog id="folha" aria-label="Escolher opções"></dialog><dialog id="sacola" aria-label="Seu pedido"></dialog>
+<dialog id="folha" aria-label="Escolher opções"></dialog><dialog id="sacola" tabindex="-1" aria-label="Seu pedido"></dialog>
 <script src="config.js"></script><script src="cardapio.js"></script><script src="canal.js"></script>
 <script>
 const $ = (s) => document.querySelector(s);
@@ -58,7 +58,7 @@ const uuid = () => crypto.randomUUID();
 const m = Number(new URLSearchParams(location.search).get("mesa"));
 const mesa = Number.isInteger(m) && m >= 1 && m <= 99 ? m : 0;
 const CH = "emaus-mesa-" + mesa;
-let sacola = [], obs = "", envio = null, relogio;
+let sacola = [], nome = localStorage.getItem("emaus-nome") || "", obs = "", envio = null, relogio;
 if (TESTE) $("#demo").textContent = "Demonstração em modo de teste, só neste aparelho.";
 
 function mostrar(tela) { for (const t of ["qual", "menu", "acomp"]) $("#" + t).hidden = t !== tela; barra(tela === "menu"); scrollTo(0, 0); }
@@ -96,31 +96,35 @@ function abrirSacola(erro) {
   const d = $("#sacola"); if (!sacola.length) return d.close();
   const muda = (l, v) => { envio = null; l.q = Math.min(20, l.q + v); if (l.q < 1) sacola.splice(sacola.indexOf(l), 1); barra(); abrirSacola(); };
   const t = el("textarea", { id: "obs", rows: 2, maxLength: 140, value: obs, placeholder: "Ex.: tapioca bem passada", oninput: () => { obs = t.value; envio = null; } });
+  const campo = el("input", { id: "nome", maxLength: 20, value: nome, placeholder: "Ex.: Maria", autocomplete: "given-name", oninput: () => { nome = campo.value; envio = null; if (erro === "nome") d.querySelector(".erro")?.remove(); } });
   const ok = el("button", { className: "cheio so", textContent: `Enviar pedido da mesa ${mesa}`, onclick: () => enviar(ok) });
   d.replaceChildren(fecha(d), el("h3", { textContent: "Seu pedido" }), ...linhas(sacola, (l) => { const nome = lerLinha(l).titulo; const b = (s, v, r) => { const e = el("button", { textContent: s, onclick: () => muda(l, v) }); e.setAttribute("aria-label", `${r} ${nome}`); return e; }; return el("div", { className: "q" }, b("−", -1, "Tirar"), el("span", { textContent: l.q }), b("+", 1, "Mais")); }),
-    el("label", { className: "obs", htmlFor: "obs", textContent: "Alguma observação?" }), t, el("div", { className: "tot" }, el("span", { textContent: "Total" }), el("span", { textContent: reais(somar(sacola)) })), erro ? el("p", { className: "erro", textContent: "O pedido não foi enviado. Confira a internet e toque em enviar de novo." }) : "", ok);
-  if (!d.open) d.showModal();
+    el("label", { className: "obs", htmlFor: "nome", textContent: "Seu nome" }), campo, erro === "nome" ? el("p", { className: "erro", textContent: "Escreva seu nome para a cozinha saber de quem é o pedido." }) : "",
+    el("label", { className: "obs", htmlFor: "obs", textContent: "Alguma observação?" }), t, el("div", { className: "tot" }, el("span", { textContent: "Total" }), el("span", { textContent: reais(somar(sacola)) })), erro === true ? el("p", { className: "erro", textContent: "O pedido não foi enviado. Confira a internet e toque em enviar de novo." }) : "", ok);
+  if (!d.open) { d.showModal(); d.focus(); }
+  if (erro === "nome") campo.focus();
 }
 async function enviar(b) {
+  nome = nome.trim(); if (!nome) return abrirSacola("nome");
   b.disabled = true; b.textContent = "Enviando...";
   // Mesmo código na segunda tentativa: se a internet cair no meio, o pedido não duplica.
   envio ??= uuid(); const itens = structuredClone(sacola);
-  try { await chamar("criar_pedido", { p_id: envio, p_mesa: mesa, p_tipo: "pedido", p_itens: itens, p_obs: obs.trim() }); }
+  try { await chamar("criar_pedido", { p_id: envio, p_mesa: mesa, p_tipo: "pedido", p_itens: [...itens, { nome }], p_obs: obs.trim() }); }
   catch { return abrirSacola(true); }
-  localStorage.setItem(CH, JSON.stringify({ id: envio, itens, quando: Date.now() })); sacola = []; obs = ""; envio = null; $("#sacola").close(); acompanhar();
+  localStorage.setItem("emaus-nome", nome); localStorage.setItem(CH, JSON.stringify({ id: envio, itens, nome, quando: Date.now() })); sacola = []; obs = ""; envio = null; $("#sacola").close(); acompanhar();
 }
 function acompanhar() {
   const p = JSON.parse(localStorage.getItem(CH) || "null"); if (!p) return mostrar("menu");
   $(".resumo").replaceChildren(...linhas(p.itens), el("div", { className: "tot" }, el("span", { textContent: "Total, pago no caixa" }), el("span", { textContent: reais(somar(p.itens)) })));
-  pintar(0); mostrar("acomp"); clearInterval(relogio); relogio = setInterval(olhar, 2000); olhar();
+  pintar(0, 0, p.nome); mostrar("acomp"); clearInterval(relogio); relogio = setInterval(olhar, 2000); olhar();
   async function olhar() {
-    try { const [r] = await chamar("ver_pedido", { p_id: p.id }); $("#acomp .erro").hidden = true; if (!r) { sair(); return; } pintar(r.status, r.numero); if (r.status === 3) clearInterval(relogio); }
+    try { const [r] = await chamar("ver_pedido", { p_id: p.id }); $("#acomp .erro").hidden = true; if (!r) { sair(); return; } pintar(r.status, r.numero, p.nome); if (r.status === 3) clearInterval(relogio); }
     catch { $("#acomp .erro").hidden = false; }
   }
 }
 function sair() { clearInterval(relogio); localStorage.removeItem(CH); mostrar("menu"); }
-function pintar(s, num) {
-  $("#acomp h1").textContent = ["Pedido enviado para a cozinha", "Seu pedido está sendo preparado", "Seu pedido está pronto", "Pedido entregue"][s];
+function pintar(s, num, quem) {
+  $("#acomp h1").textContent = ["Pedido enviado para a cozinha", "Seu pedido está sendo preparado", quem ? `${quem}, seu pedido está pronto` : "Seu pedido está pronto", "Pedido entregue"][s];
   $("#acomp h1+p").textContent = (num ? `Pedido ${num}. ` : "") + [`Pode ficar na mesa ${mesa}, a gente leva até você.`, `Vamos levar até a mesa ${mesa}.`, `Já vai chegar à mesa ${mesa}.`, "Bom apetite! O pagamento é no caixa."][s];
   document.querySelectorAll("ol li").forEach((l, i) => l.classList.toggle("on", i <= s));
 }

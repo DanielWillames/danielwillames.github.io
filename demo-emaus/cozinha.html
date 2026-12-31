@@ -15,7 +15,7 @@ header{display:flex;align-items:center;gap:20px;padding:12px 20px;border-bottom:
 #chamados{display:flex;flex-wrap:wrap;gap:12px;padding:16px 20px 0}#chamados div{background:var(--vermelho);border-radius:10px;padding:10px 10px 10px 18px;display:flex;align-items:center;gap:18px;font-weight:700}#chamados button{border:0;border-radius:7px;padding:12px 16px;background:var(--massa);font-weight:800}
 .p{background:var(--massa);color:var(--preto);border-radius:10px;padding:14px 16px 16px;margin-bottom:14px}.p.novo{background:var(--gema)}
 .p header{border:0;padding:0;align-items:baseline;justify-content:space-between}.p strong{font-size:34px;font-weight:800;letter-spacing:-.03em}.p time{font-weight:700;font-size:16px;text-align:right}
-.p ul{list-style:none;padding:8px 0 0;border-top:2px dashed var(--preto);margin-top:8px}.p li{padding:5px 0;font-weight:700;font-size:20px}.p small{display:block;font-size:17px;font-weight:600;padding-left:34px}.obs{border:2px solid var(--vermelho);border-radius:6px;padding:8px 10px;margin-top:8px;font-weight:700;overflow-wrap:anywhere}
+.p h3{font-size:24px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}.p .chame{background:var(--gema);border-radius:7px;padding:8px 12px;margin-top:8px}.p ul{list-style:none;padding:8px 0 0;border-top:2px dashed var(--preto);margin-top:8px}.p li{padding:5px 0;font-weight:700;font-size:20px}.p small{display:block;font-size:17px;font-weight:600;padding-left:34px}.obs{border:2px solid var(--vermelho);border-radius:6px;padding:8px 10px;margin-top:8px;font-weight:700;overflow-wrap:anywhere}
 @media(max-width:720px){#quadro{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.p.entrou{animation:chega .45s ease-out}@keyframes chega{from{transform:translateY(-30px);opacity:0}}}
 </style></head><body>
@@ -42,6 +42,8 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && !$
 async function atualizar() { try { desenhar(await chamar("listar_pedidos", { p_pin: pin })); falha(); } catch (e) { falha(e); } }
 async function ciclo() { if (!ocupado) await atualizar(); setTimeout(ciclo, 2000); }
 async function mudar(p, s, b) { b.disabled = ocupado = true; try { await chamar("mudar_status", { p_pin: pin, p_id: p.id, p_status: s }); await atualizar(); } catch (e) { falha(e); b.disabled = false; } ocupado = false; }
+// O nome vai junto dos itens, como { nome }, para não precisar mudar o banco.
+const nomeDe = (p) => String(p.itens.find((l) => l?.nome)?.nome || "").slice(0, 20);
 function desenhar(ps) {
   const novos = vistos ? ps.filter((p) => !vistos.has(p.id)) : []; if (novos.length) bipe();
   vistos = new Set([...(vistos || []), ...ps.map((p) => p.id)]);
@@ -53,6 +55,7 @@ function desenhar(ps) {
     return el("section", {}, el("h2", { textContent: `${nome} (${c.length})` }), ...(c.length ? c.map((p) => {
       const b = el("button", { className: "bt", textContent: acao, onclick: () => mudar(p, s + 1, b) });
       return el("article", { className: "p" + (s ? "" : " novo") + (novos.includes(p) ? " entrou" : "") }, el("header", {}, el("strong", { textContent: "Mesa " + p.mesa }), el("time", { textContent: `Pedido ${p.numero}, ${tempo(p)}` })),
+        nomeDe(p) ? el("h3", { className: s === 2 ? "chame" : "", textContent: (s === 2 ? "Chame por " : "") + nomeDe(p) }) : "",
         el("ul", {}, ...p.itens.map(lerLinha).filter(Boolean).map((l) => el("li", {}, `${l.q}x ${l.titulo}`, l.escolhas.length ? el("small", { textContent: l.escolhas.join(" e ") }) : "", ...l.extras.map((x) => el("small", { textContent: "+ " + x.toLowerCase() }))))), p.obs ? el("p", { className: "obs", textContent: p.obs }) : "", b);
     }) : [el("p", { className: "vazio", textContent: vazio })]));
   }));
