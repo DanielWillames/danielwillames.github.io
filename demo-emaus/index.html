@@ -17,10 +17,12 @@ nav a{flex:1;text-align:center;padding:14px 4px;color:inherit;font-weight:700;te
 main{max-width:640px;margin:auto;padding:0 18px}
 section{padding-top:26px;scroll-margin-top:40px}h2{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
 .fotos{display:flex;gap:10px;margin:8px 0 6px}.fotos img{flex:1;min-width:0;aspect-ratio:2/1;object-fit:cover;border-radius:10px}
-.item{width:100%;background:none;border:0;text-align:left;padding:13px 0;display:block}
+.item{width:100%;background:none;border:0;text-align:left;padding:17px 50px 17px 0;position:relative;display:block}
 .item+.item{border-top:1px solid var(--linha)}
-.l{display:flex;align-items:baseline;gap:6px;font-weight:700;font-size:17px}.l i{flex:1;min-width:14px;border-bottom:3px dotted var(--preto);opacity:.55}.l span:last-child{white-space:nowrap}
-.item small{display:block;font-size:13.5px;padding-right:70px}
+.dica{background:var(--preto);color:var(--gema);font-weight:700;border-radius:10px;padding:12px 16px;margin-top:18px;display:flex;align-items:center;gap:12px}.item:active{background:#f7cf72}
+.mais{flex:none;width:38px;height:38px;border-radius:9px;background:var(--vermelho);display:grid;place-items:center}.mais::before{content:"";width:18px;height:18px;background:linear-gradient(#fff,#fff) center/100% 3px no-repeat,linear-gradient(#fff,#fff) center/3px 100% no-repeat}.item .mais{position:absolute;right:0;top:50%;margin-top:-19px}
+.l{display:flex;align-items:baseline;gap:6px;font-weight:700;font-size:16px;letter-spacing:-.01em}.l i{flex:1;min-width:14px;border-bottom:3px dotted var(--preto);opacity:.55}.l .preco{white-space:nowrap}
+.item small{display:block;font-size:13.5px;padding-right:10px}
 .n{background:var(--vermelho);color:#fff;border-radius:6px;padding:1px 8px;font-size:15px}
 #barra{position:fixed;z-index:3;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--preto)}
 .cheio{display:flex;justify-content:space-between;width:100%;max-width:604px;margin:auto;background:var(--vermelho);color:#fff;border:0;border-radius:10px;padding:17px 18px;font-weight:800;font-size:17px}
@@ -67,12 +69,13 @@ function barra(ok = !$("#menu").hidden) {
 }
 function juntar(l) { envio = null; const k = (x) => JSON.stringify([x.i, x.e, x.x]), igual = sacola.find((x) => k(x) === k(l)); if (igual) igual.q = Math.min(20, igual.q + 1); else sacola.push(l); barra(); }
 
+$("#lista").append(el("p", { className: "dica" }, el("span", { className: "mais" }), "Toque no item para escolher"));
 for (const s of SECOES) {
   $("nav").append(el("a", { href: "#" + s.nome, textContent: s.nome }));
   const sec = el("section", { id: s.nome }, el("h2", { textContent: s.nome }));
   if (s.fotos) sec.append(el("div", { className: "fotos" }, el("img", { src: "assets/frango.jpg", alt: "Tapioca de frango" }), el("img", { src: "assets/carne.jpg", alt: "Tapioca de carne" })));
   for (const i of s.itens) {
-    const b = el("button", { className: "item" }, el("span", { className: "l" }, el("span", { className: "n", hidden: true }), el("span", { textContent: i.nome }), el("i"), el("span", { textContent: reais(i.preco) })), i.nota ? el("small", { textContent: i.nota }) : null);
+    const b = el("button", { className: "item" }, el("span", { className: "l" }, el("span", { className: "n", hidden: true }), el("span", { textContent: i.nome }), el("i"), el("span", { className: "preco", textContent: reais(i.preco) }), el("span", { className: "mais" })), i.nota ? el("small", { textContent: i.nota }) : null);
     b.dataset.id = i.id; b.onclick = () => (i.escolhas || i.extras ? escolher(ITENS[i.id]) : juntar({ i: i.id, q: 1, e: [], x: [] })); sec.append(b);
   }
   $("#lista").append(sec);
