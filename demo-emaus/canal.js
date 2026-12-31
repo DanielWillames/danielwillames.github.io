@@ -3,10 +3,11 @@ const TESTE = !(window.CONFIG?.url && window.CONFIG?.chave);
 const guarda = { ler: () => JSON.parse(localStorage.getItem("emaus-pedidos") || "[]"), gravar: (p) => localStorage.setItem("emaus-pedidos", JSON.stringify(p)) };
 const local = {
   criar_pedido({ p_id, p_mesa, p_tipo, p_itens, p_obs }) { const p = guarda.ler(); if (p.some((x) => x.id === p_id)) return; p.push({ id: p_id, numero: (p.at(-1)?.numero || 0) + 1, mesa: p_mesa, tipo: p_tipo, itens: p_itens, obs: p_obs, status: 0, criado: Date.now() }); guarda.gravar(p); },
-  ver_pedido({ p_id }) { return guarda.ler().filter((x) => x.id === p_id).map(({ numero, status }) => ({ numero, status })); },
+  ver_pedido({ p_id }) { return guarda.ler().filter((x) => x.id === p_id).map(({ numero, status, itens }) => ({ numero, status: itens.some((l) => l?.cancelado) ? 4 : status })); },
   listar_pedidos() { return guarda.ler().filter((x) => x.status < 3).map((x) => ({ ...x, segundos: Math.floor((Date.now() - x.criado) / 1000) })); },
   mudar_status({ p_id, p_status }) { guarda.gravar(guarda.ler().map((x) => (x.id === p_id ? { ...x, status: p_status } : x))); },
   cancelar_pedido({ p_id }) { guarda.gravar(guarda.ler().map((x) => (x.id === p_id && x.tipo === "pedido" && x.status === 0 ? { ...x, tipo: "chamado", itens: [...x.itens, { cancelado: true }] } : x))); return guarda.ler().some((x) => x.id === p_id && x.tipo === "chamado"); },
+  cancelar_na_cozinha({ p_id }) { guarda.gravar(guarda.ler().map((x) => (x.id === p_id && x.tipo === "pedido" && x.status < 3 ? { ...x, status: 3, itens: [...x.itens, { cancelado: true }] } : x))); },
   zerar() { guarda.gravar([]); },
 };
 async function chamar(fn, dados = {}) {

@@ -53,7 +53,7 @@ ol li:first-child{border-radius:10px 10px 0 0}ol li:last-child{border-radius:0 0
 <main id="qual" hidden><h1>Qual é o número da sua mesa?</h1><p>O número está na placa do QR Code.</p><form><input name="mesa" type="number" min="1" max="99" required aria-label="Número da mesa"><button class="cheio so">Abrir cardápio</button></form></main>
 <div id="menu" hidden><nav aria-label="Partes do cardápio"></nav><main id="lista"></main></div>
 <main id="acomp" hidden aria-live="polite"><div id="quais"></div><h1></h1><p></p><ol><li>Recebido</li><li>Em preparo</li><li>Pronto</li></ol><p class="erro" hidden>Sem conexão. O pedido já foi enviado; estamos tentando atualizar.</p><div class="resumo"></div><button class="cheio so" id="mais">Pedir mais alguma coisa</button><button class="sai" id="desistir">Cancelar este pedido</button><div id="certeza" hidden><p>Quer mesmo cancelar este pedido?</p><button class="sai" id="sim">Sim, cancelar</button><button class="sai" id="nao">Não, manter o pedido</button></div><p class="erro" id="naodeu" role="alert" hidden></p></main>
-<p id="aviso" role="status" hidden>Pedido cancelado. A cozinha já foi avisada.</p>
+<p id="aviso" role="status" hidden></p>
 <div id="barra" hidden><button class="cheio linha" id="ver"><span>Acompanhar pedido</span><span></span></button><button class="cheio" id="abrir"><span></span><span></span></button></div>
 <dialog id="folha" aria-label="Escolher opções"></dialog><dialog id="sacola" tabindex="-1" aria-label="Seu pedido"></dialog>
 <script src="config.js"></script><script src="cardapio.js"></script><script src="canal.js"></script>
@@ -65,14 +65,14 @@ const mesa = Number.isInteger(m) && m >= 1 && m <= 99 ? m : 0;
 const CH = "emaus-mesa-" + mesa;
 let sacola = [], nome = localStorage.getItem("emaus-nome") || "", obs = "", envio = null, relogio, aberto = null;
 // Pedidos feitos neste celular nas últimas 2 horas e ainda não entregues.
-let feitos = [].concat(JSON.parse(localStorage.getItem(CH) || "[]")).filter((p) => p.status !== 3 && Date.now() - p.quando < 7200000);
+let feitos = [].concat(JSON.parse(localStorage.getItem(CH) || "[]")).filter((p) => !(p.status >= 3) && Date.now() - p.quando < 7200000);
 const salvar = () => localStorage.setItem(CH, JSON.stringify(feitos));
 const SITUACAO = ["Recebido", "Em preparo", "Pronto", "Entregue"];
 if (TESTE) $("#demo").textContent = "Demonstração em modo de teste, só neste aparelho.";
 
 function mostrar(tela) { for (const t of ["qual", "menu", "acomp"]) $("#" + t).hidden = t !== tela; barra(tela === "menu"); scrollTo(0, 0); }
 function barra(ok = !$("#menu").hidden) {
-  const n = sacola.reduce((s, l) => s + l.q, 0), ativos = feitos.filter((p) => p.status !== 3); $("#barra").hidden = !ok || !(n || ativos.length);
+  const n = sacola.reduce((s, l) => s + l.q, 0), ativos = feitos.filter((p) => !(p.status >= 3)); $("#barra").hidden = !ok || !(n || ativos.length);
   $("#abrir").hidden = !n; $("#ver").hidden = !ativos.length;
   $("#ver span").textContent = ativos.length > 1 ? "Acompanhar pedidos" : "Acompanhar pedido"; $("#ver span+span").textContent = ativos.length > 1 ? ativos.length : SITUACAO[ativos[0]?.status || 0];
   const [a, b] = $("#abrir").querySelectorAll("span"); a.textContent = `Ver pedido (${n})`; b.textContent = reais(somar(sacola));
@@ -138,19 +138,21 @@ function situacao() {
   $("#desistir").hidden = !!p.status || !$("#certeza").hidden;
   pintar(p.status || 0, p.numero, p.nome);
 }
+let some; function avisar(t, ms) { const a = $("#aviso"); a.textContent = t; a.hidden = false; clearTimeout(some); some = setTimeout(() => (a.hidden = true), ms); }
 function vigiar() { clearInterval(relogio); relogio = setInterval(olhar, 2000); olhar(); }
 async function olhar() {
-  const ativos = feitos.filter((p) => p.status !== 3); if (!ativos.length) return clearInterval(relogio);
-  let mudou = false;
+  const ativos = feitos.filter((p) => !(p.status >= 3)); if (!ativos.length) return clearInterval(relogio);
+  let mudou = false, cancelado = null;
   try {
     for (const p of ativos) {
       const [r] = await chamar("ver_pedido", { p_id: p.id });
-      if (!r) { feitos = feitos.filter((x) => x !== p); mudou = true; } else if (r.status !== p.status || r.numero !== p.numero) { p.status = r.status; p.numero = r.numero; mudou = true; }
+      if (!r) { feitos = feitos.filter((x) => x !== p); mudou = true; } else if (r.status !== p.status || r.numero !== p.numero) { p.status = r.status; p.numero = r.numero; mudou = true; if (r.status === 4) cancelado = p; }
     }
     $("#acomp .erro").hidden = true;
   } catch { $("#acomp .erro").hidden = false; }
   if (!mudou) return;
-  salvar(); if (!$("#acomp").hidden) feitos.some((x) => x.id === aberto) ? situacao() : sair(); else barra();
+  salvar(); if (cancelado) { if (!$("#acomp").hidden) return acompanhar(cancelado.id); avisar(`A padaria cancelou o pedido ${cancelado.numero}. Qualquer dúvida, chame o atendente.`, 20000); }
+  if (!$("#acomp").hidden) feitos.some((x) => x.id === aberto) ? situacao() : sair(); else barra();
 }
 $("#desistir").onclick = () => { $("#naodeu").hidden = true; $("#certeza").hidden = false; $("#desistir").hidden = true; $("#nao").focus(); };
 $("#nao").onclick = () => { $("#certeza").hidden = true; situacao(); };
@@ -158,15 +160,16 @@ $("#sim").onclick = async () => {
   const id = aberto, avisa = (t) => { $("#naodeu").textContent = t; $("#naodeu").hidden = false; $("#certeza").hidden = true; situacao(); };
   $("#sim").disabled = true;
   try {
-    if (await chamar("cancelar_pedido", { p_id: id })) { feitos = feitos.filter((p) => p.id !== id); salvar(); sair(); $("#aviso").hidden = false; setTimeout(() => ($("#aviso").hidden = true), 6000); }
+    if (await chamar("cancelar_pedido", { p_id: id })) { feitos = feitos.filter((p) => p.id !== id); salvar(); sair(); avisar("Pedido cancelado. A cozinha já foi avisada.", 6000); }
     else { await olhar(); avisa("A cozinha já começou a preparar. Para cancelar, chame o atendente no botão lá em cima."); }
   } catch { avisa("Não deu para cancelar agora. Tente de novo ou chame o atendente no botão lá em cima."); }
   $("#sim").disabled = false;
 };
-function sair() { feitos = feitos.filter((p) => p.status !== 3); salvar(); aberto = null; mostrar("menu"); }
+function sair() { feitos = feitos.filter((p) => !(p.status >= 3)); salvar(); aberto = null; mostrar("menu"); }
 function pintar(s, num, quem) {
-  $("#acomp h1").textContent = ["Pedido enviado para a cozinha", "Seu pedido está sendo preparado", quem ? `${quem}, seu pedido está pronto` : "Seu pedido está pronto", "Pedido entregue"][s];
-  $("#acomp h1+p").textContent = (num ? `Pedido ${num}. ` : "") + [`Pode ficar na mesa ${mesa}, a gente leva até você.`, `Vamos levar até a mesa ${mesa}.`, `Já vai chegar à mesa ${mesa}.`, "Bom apetite! O pagamento é no caixa."][s];
+  $("#acomp h1").textContent = ["Pedido enviado para a cozinha", "Seu pedido está sendo preparado", quem ? `${quem}, seu pedido está pronto` : "Seu pedido está pronto", "Pedido entregue", "Seu pedido foi cancelado"][s];
+  $("#acomp h1+p").textContent = (num ? `Pedido ${num}. ` : "") + [`Pode ficar na mesa ${mesa}, a gente leva até você.`, `Vamos levar até a mesa ${mesa}.`, `Já vai chegar à mesa ${mesa}.`, "Bom apetite! O pagamento é no caixa.", "Qualquer dúvida, chame o atendente."][s];
+  $("ol").hidden = s === 4; const tot = $(".resumo .tot"); if (tot) tot.hidden = s === 4;
   document.querySelectorAll("ol li").forEach((l, i) => l.classList.toggle("on", i <= s));
 }
 $("#abrir").onclick = () => abrirSacola(); $("#ver").onclick = () => acompanhar(); $("#mais").onclick = sair;
