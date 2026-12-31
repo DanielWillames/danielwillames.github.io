@@ -24,7 +24,7 @@ header{display:flex;align-items:center;gap:20px;padding:12px 20px;border-bottom:
 <p id="erro" role="alert" hidden></p>
 <form id="entrada"><h1>Pedidos da cozinha</h1><p>Deixe esta tela aberta. Um aviso sonoro toca quando chega pedido.</p><input id="pin" type="password" placeholder="PIN da cozinha" aria-label="PIN da cozinha" autocomplete="off" hidden><button class="bt">Começar</button></form>
 <div id="tela" hidden><div id="chamados" aria-live="polite"></div><div id="quadro"></div></div>
-<script src="config.js"></script><script src="cardapio.js"></script><script src="canal.js"></script>
+<script>const VERSAO = "20261231-5";</script><script src="config.js?v=5"></script><script src="cardapio.js?v=5"></script><script src="canal.js?v=5"></script>
 <script>
 const $ = (s) => document.querySelector(s);
 const COLUNAS = [["Novos", "Começar preparo", "Nenhum pedido novo"], ["Em preparo", "Marcar como pronto", "Nada na chapa"], ["Prontos para levar", "Entregue na mesa", "Nada esperando"]];
@@ -32,6 +32,7 @@ let pin = localStorage.getItem("emaus-pin") || "", vistos = null, certeza = null
 $("#pin").hidden = TESTE; $("#pin").value = pin;
 if (TESTE) $("#info").textContent = "Demonstração em modo de teste, só neste aparelho";
 function bipe() { [0, .22].forEach((t) => { const o = som.createOscillator(), g = som.createGain(), a = som.currentTime + t; o.frequency.value = t ? 1175 : 880; g.gain.setValueAtTime(.35, a); g.gain.exponentialRampToValueAtTime(.001, a + .2); o.connect(g).connect(som.destination); o.start(a); o.stop(a + .2); }); }
+conferirVersao();
 async function acesa() { try { await navigator.wakeLock?.request("screen"); } catch {} }
 function falha(e) { const p = $("#erro"); p.hidden = !e; if (e) p.textContent = e.message === "pin errado" ? "PIN errado. Confira e tente de novo." : "Sem conexão. Pedidos novos podem não aparecer. Tentando de novo..."; }
 $("#entrada").onsubmit = async (e) => {

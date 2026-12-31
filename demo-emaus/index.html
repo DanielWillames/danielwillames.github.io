@@ -56,7 +56,7 @@ ol li:first-child{border-radius:10px 10px 0 0}ol li:last-child{border-radius:0 0
 <p id="aviso" role="status" hidden></p>
 <div id="barra" hidden><button class="cheio linha" id="ver"><span>Acompanhar pedido</span><span></span></button><button class="cheio" id="abrir"><span></span><span></span></button></div>
 <dialog id="folha" aria-label="Escolher opções"></dialog><dialog id="sacola" tabindex="-1" aria-label="Seu pedido"></dialog>
-<script src="config.js"></script><script src="cardapio.js"></script><script src="canal.js"></script>
+<script>const VERSAO = "20261231-5";</script><script src="config.js?v=5"></script><script src="cardapio.js?v=5"></script><script src="canal.js?v=5"></script>
 <script>
 const $ = (s) => document.querySelector(s);
 const uuid = () => crypto.randomUUID();
@@ -179,6 +179,9 @@ $("#chamar").onclick = async (e) => {
   try { await chamar("criar_pedido", { p_id: uuid(), p_mesa: mesa, p_tipo: "chamado", p_itens: [], p_obs: "" }); } catch { t = "Tente de novo"; }
   b.textContent = t; setTimeout(() => { b.replaceChildren("Chamar", el("br"), "atendente"); b.disabled = false; }, t === "Tente de novo" ? 2500 : 20000);
 };
+conferirVersao();
+// Ao voltar para a página, só confere se não há pedido pela metade.
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !sacola.length && !document.querySelector("dialog[open]")) conferirVersao(); });
 if (!mesa) mostrar("qual"); else {
   $("#mesa").textContent = "Mesa " + mesa; $("#chamar").hidden = false; document.title = `Mesa ${mesa} | Demonstração Padaria Emaús`;
   salvar(); feitos.length ? acompanhar() : mostrar("menu");

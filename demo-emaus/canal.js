@@ -10,6 +10,14 @@ const local = {
   cancelar_na_cozinha({ p_id }) { guarda.gravar(guarda.ler().map((x) => (x.id === p_id && x.tipo === "pedido" && x.status < 3 ? { ...x, status: 3, itens: [...x.itens, { cancelado: true }] } : x))); },
   zerar() { guarda.gravar([]); },
 };
+// O navegador guarda a página por até 10 minutos. Se há versão nova no ar, recarrega (uma vez por versão).
+// Ao publicar mudança: trocar VERSAO e os ?v= em index.html e cozinha.html.
+async function conferirVersao() {
+  try {
+    const nova = (await (await fetch(location.href.split("#")[0], { cache: "reload" })).text()).match(/VERSAO = "([\w-]+)"/)?.[1];
+    if (nova && nova !== VERSAO && sessionStorage.getItem("emaus-versao") !== nova) { sessionStorage.setItem("emaus-versao", nova); location.reload(); }
+  } catch {}
+}
 async function chamar(fn, dados = {}) {
   if (TESTE) return local[fn](dados);
   const r = await fetch(`${window.CONFIG.url}/rest/v1/rpc/${fn}`, { method: "POST", headers: { apikey: window.CONFIG.chave, "Content-Type": "application/json" }, body: JSON.stringify(dados), signal: AbortSignal.timeout(10000) });
