@@ -1,0 +1,16 @@
+// Caminho do pedido: Supabase quando config.js está preenchido; senão, a memória deste navegador (teste).
+const TESTE = !(window.CONFIG?.url && window.CONFIG?.chave);
+const guarda = { ler: () => JSON.parse(localStorage.getItem("emaus-pedidos") || "[]"), gravar: (p) => localStorage.setItem("emaus-pedidos", JSON.stringify(p)) };
+const local = {
+  criar_pedido({ p_id, p_mesa, p_tipo, p_itens, p_obs }) { const p = guarda.ler(); if (p.some((x) => x.id === p_id)) return; p.push({ id: p_id, numero: (p.at(-1)?.numero || 0) + 1, mesa: p_mesa, tipo: p_tipo, itens: p_itens, obs: p_obs, status: 0, criado: Date.now() }); guarda.gravar(p); },
+  ver_pedido({ p_id }) { return guarda.ler().filter((x) => x.id === p_id).map(({ numero, status }) => ({ numero, status })); },
+  listar_pedidos() { return guarda.ler().filter((x) => x.status < 3).map((x) => ({ ...x, segundos: Math.floor((Date.now() - x.criado) / 1000) })); },
+  mudar_status({ p_id, p_status }) { guarda.gravar(guarda.ler().map((x) => (x.id === p_id ? { ...x, status: p_status } : x))); },
+  zerar() { guarda.gravar([]); },
+};
+async function chamar(fn, dados = {}) {
+  if (TESTE) return local[fn](dados);
+  const r = await fetch(`${window.CONFIG.url}/rest/v1/rpc/${fn}`, { method: "POST", headers: { apikey: window.CONFIG.chave, "Content-Type": "application/json" }, body: JSON.stringify(dados), signal: AbortSignal.timeout(10000) });
+  if (!r.ok) { const e = await r.json().catch(() => ({})); throw new Error(e.message || "erro " + r.status); }
+  const t = await r.text(); return t ? JSON.parse(t) : null;
+}

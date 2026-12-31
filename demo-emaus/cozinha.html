@@ -1,0 +1,61 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#15110d">
+<title>Cozinha | Demonstração Padaria Emaús</title>
+<style>
+@font-face{font-family:Sora;src:url(assets/sora-latin.woff2) format("woff2");font-weight:100 800}
+:root{--gema:#efb63e;--preto:#15110d;--vermelho:#a92a1e;--massa:#fffaf0}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:500 18px/1.35 Sora,system-ui,sans-serif;background:var(--preto);color:var(--massa);min-height:100dvh}
+button,input{font:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+header{display:flex;align-items:center;gap:20px;padding:12px 20px;border-bottom:3px solid var(--gema)}header img{width:100px;height:auto}header p{flex:1;font-size:15px}
+#zerar{background:none;color:inherit;border:2px solid #7d7264;border-radius:8px;padding:9px 14px;font-size:15px}
+#erro{background:var(--vermelho);padding:12px 20px;font-weight:700}
+#entrada{max-width:460px;margin:12vh auto;padding:0 20px}#entrada h1{font-size:34px;line-height:1.15;margin-bottom:12px}#entrada input{display:block;width:100%;padding:14px;border-radius:8px;border:0;margin:18px 0 0;cursor:text}
+.bt{width:100%;border:0;border-radius:8px;background:var(--vermelho);color:#fff;font-weight:800;font-size:19px;padding:16px;margin-top:16px}
+#quadro{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:16px 20px}h2{font-size:21px;margin-bottom:12px}.vazio{color:#b3a896;font-size:16px}
+#chamados{display:flex;flex-wrap:wrap;gap:12px;padding:16px 20px 0}#chamados div{background:var(--vermelho);border-radius:10px;padding:10px 10px 10px 18px;display:flex;align-items:center;gap:18px;font-weight:700}#chamados button{border:0;border-radius:7px;padding:12px 16px;background:var(--massa);font-weight:800}
+.p{background:var(--massa);color:var(--preto);border-radius:10px;padding:14px 16px 16px;margin-bottom:14px}.p.novo{background:var(--gema)}
+.p header{border:0;padding:0;align-items:baseline;justify-content:space-between}.p strong{font-size:34px;font-weight:800;letter-spacing:-.03em}.p time{font-weight:700;font-size:16px;text-align:right}
+.p ul{list-style:none;padding:8px 0 0;border-top:2px dashed var(--preto);margin-top:8px}.p li{padding:5px 0;font-weight:700;font-size:20px}.p small{display:block;font-size:17px;font-weight:600;padding-left:34px}.obs{border:2px solid var(--vermelho);border-radius:6px;padding:8px 10px;margin-top:8px;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:720px){#quadro{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.p.entrou{animation:chega .45s ease-out}@keyframes chega{from{transform:translateY(-30px);opacity:0}}}
+</style></head><body>
+<header><img src="assets/logo.webp" alt="Padaria Emaús" width="520" height="285"><p id="info">Demonstração</p><button id="zerar" hidden>Limpar pedidos</button></header>
+<p id="erro" role="alert" hidden></p>
+<form id="entrada"><h1>Pedidos da cozinha</h1><p>Deixe esta tela aberta. Um aviso sonoro toca quando chega pedido.</p><input id="pin" type="password" placeholder="PIN da cozinha" aria-label="PIN da cozinha" autocomplete="off" hidden><button class="bt">Começar</button></form>
+<div id="tela" hidden><div id="chamados" aria-live="polite"></div><div id="quadro"></div></div>
+<script src="config.js"></script><script src="cardapio.js"></script><script src="canal.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const COLUNAS = [["Novos", "Começar preparo", "Nenhum pedido novo"], ["Em preparo", "Marcar como pronto", "Nada na chapa"], ["Prontos para levar", "Entregue na mesa", "Nada esperando"]];
+let pin = localStorage.getItem("emaus-pin") || "", vistos = null, ultimo = "", som, ocupado = false;
+$("#pin").hidden = TESTE; $("#pin").value = pin;
+if (TESTE) $("#info").textContent = "Demonstração em modo de teste, só neste aparelho";
+function bipe() { [0, .22].forEach((t) => { const o = som.createOscillator(), g = som.createGain(), a = som.currentTime + t; o.frequency.value = t ? 1175 : 880; g.gain.setValueAtTime(.35, a); g.gain.exponentialRampToValueAtTime(.001, a + .2); o.connect(g).connect(som.destination); o.start(a); o.stop(a + .2); }); }
+async function acesa() { try { await navigator.wakeLock?.request("screen"); } catch {} }
+function falha(e) { const p = $("#erro"); p.hidden = !e; if (e) p.textContent = e.message === "pin errado" ? "PIN errado. Confira e tente de novo." : "Sem conexão. Pedidos novos podem não aparecer. Tentando de novo..."; }
+$("#entrada").onsubmit = async (e) => {
+  e.preventDefault(); pin = $("#pin").value.trim(); som ??= new AudioContext(); som.resume();
+  try { desenhar(await chamar("listar_pedidos", { p_pin: pin })); } catch (x) { return falha(x); }
+  falha(); localStorage.setItem("emaus-pin", pin); $("#entrada").hidden = true; $("#tela").hidden = $("#zerar").hidden = false; acesa(); ciclo();
+};
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("#tela").hidden) acesa(); });
+async function atualizar() { try { desenhar(await chamar("listar_pedidos", { p_pin: pin })); falha(); } catch (e) { falha(e); } }
+async function ciclo() { if (!ocupado) await atualizar(); setTimeout(ciclo, 2000); }
+async function mudar(p, s, b) { b.disabled = ocupado = true; try { await chamar("mudar_status", { p_pin: pin, p_id: p.id, p_status: s }); await atualizar(); } catch (e) { falha(e); b.disabled = false; } ocupado = false; }
+function desenhar(ps) {
+  const novos = vistos ? ps.filter((p) => !vistos.has(p.id)) : []; if (novos.length) bipe();
+  vistos = new Set([...(vistos || []), ...ps.map((p) => p.id)]);
+  const tempo = (p) => (p.segundos < 60 ? "agora" : `há ${Math.floor(p.segundos / 60)} min`);
+  const marca = JSON.stringify(ps.map((p) => [p.id, p.status, tempo(p)])); if (marca === ultimo) return; ultimo = marca;
+  $("#chamados").replaceChildren(...ps.filter((p) => p.tipo === "chamado").map((p) => { const b = el("button", { textContent: "Atendido", onclick: () => mudar(p, 3, b) }); return el("div", {}, `Mesa ${p.mesa} chamou o atendente`, b); }));
+  $("#quadro").replaceChildren(...COLUNAS.map(([nome, acao, vazio], s) => {
+    const c = ps.filter((p) => p.tipo === "pedido" && p.status === s);
+    return el("section", {}, el("h2", { textContent: `${nome} (${c.length})` }), ...(c.length ? c.map((p) => {
+      const b = el("button", { className: "bt", textContent: acao, onclick: () => mudar(p, s + 1, b) });
+      return el("article", { className: "p" + (s ? "" : " novo") + (novos.includes(p) ? " entrou" : "") }, el("header", {}, el("strong", { textContent: "Mesa " + p.mesa }), el("time", { textContent: `Pedido ${p.numero}, ${tempo(p)}` })),
+        el("ul", {}, ...p.itens.map(lerLinha).filter(Boolean).map((l) => el("li", {}, `${l.q}x ${l.titulo}`, l.escolhas.length ? el("small", { textContent: l.escolhas.join(" e ") }) : "", ...l.extras.map((x) => el("small", { textContent: "+ " + x.toLowerCase() }))))), p.obs ? el("p", { className: "obs", textContent: p.obs }) : "", b);
+    }) : [el("p", { className: "vazio", textContent: vazio })]));
+  }));
+}
+$("#zerar").onclick = async () => { if (!confirm("Apagar todos os pedidos da demonstração?")) return; try { await chamar("zerar", { p_pin: pin }); await atualizar(); } catch (e) { falha(e); } };
+</script></body></html>
