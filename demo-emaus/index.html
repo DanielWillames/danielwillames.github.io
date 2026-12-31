@@ -17,6 +17,9 @@ nav a{flex:1;text-align:center;padding:14px 4px;color:inherit;font-weight:700;te
 main{max-width:640px;margin:auto;padding:0 18px}
 section{padding-top:26px;scroll-margin-top:40px}h2{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
 .fotos{display:flex;gap:10px;margin:8px 0 6px}.fotos img{flex:1;min-width:0;aspect-ratio:2/1;object-fit:cover;border-radius:10px}
+.destaque{display:block;position:relative;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--preto);text-align:left;margin:8px 0 6px}.destaque video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.destaque .faixa{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;color:var(--massa);font-weight:800;font-size:19px}.destaque .faixa span:first-child{flex:1}.destaque small,.palco small{position:absolute;left:10px;top:10px;background:rgba(21,17,13,.72);color:var(--massa);font-size:12px;border-radius:5px;padding:3px 8px}
+.palco{position:relative;margin:-22px -18px 18px;background:var(--preto)}.palco video{display:block;width:100%;aspect-ratio:1;max-height:44dvh;object-fit:cover}.palco+.fecha{background:var(--massa);border-radius:8px;padding:8px 12px}
 .item{width:100%;background:none;border:0;text-align:left;padding:17px 50px 17px 0;position:relative;display:block}
 .item+.item{border-top:1px solid var(--linha)}
 .dica{background:var(--preto);color:var(--gema);font-weight:700;border-radius:10px;padding:12px 16px;margin-top:18px;display:flex;align-items:center;gap:12px}.item:active{background:#f7cf72}
@@ -56,7 +59,7 @@ ol li:first-child{border-radius:10px 10px 0 0}ol li:last-child{border-radius:0 0
 <p id="aviso" role="status" hidden></p>
 <div id="barra" hidden><button class="cheio linha" id="ver"><span>Acompanhar pedido</span><span></span></button><button class="cheio" id="abrir"><span></span><span></span></button></div>
 <dialog id="folha" aria-label="Escolher opções"></dialog><dialog id="sacola" tabindex="-1" aria-label="Seu pedido"></dialog>
-<script>const VERSAO = "20261231-5";</script><script src="config.js?v=5"></script><script src="cardapio.js?v=5"></script><script src="canal.js?v=5"></script>
+<script>const VERSAO = "20261231-6";</script><script src="config.js?v=6"></script><script src="cardapio.js?v=6"></script><script src="canal.js?v=6"></script>
 <script>
 const $ = (s) => document.querySelector(s);
 const uuid = () => crypto.randomUUID();
@@ -80,11 +83,14 @@ function barra(ok = !$("#menu").hidden) {
 }
 function juntar(l) { envio = null; const k = (x) => JSON.stringify([x.i, x.e, x.x]), igual = sacola.find((x) => k(x) === k(l)); if (igual) igual.q = Math.min(20, igual.q + 1); else sacola.push(l); barra(); }
 
+// Vídeo do item, sem som. Quem pediu menos movimento no celular vê só a foto.
+function filme(i) { const v = el("video", { src: i.video + ".mp4", poster: i.video + ".jpg", muted: true, loop: true, playsInline: true, autoplay: !matchMedia("(prefers-reduced-motion: reduce)").matches }); v.setAttribute("aria-label", i.nome + " girando no prato"); return v; }
 $("#lista").append(el("p", { className: "dica" }, el("span", { className: "mais" }), "Toque no item para escolher"));
 for (const s of SECOES) {
   $("nav").append(el("a", { href: "#" + s.nome, textContent: s.nome }));
   const sec = el("section", { id: s.nome }, el("h2", { textContent: s.nome }));
-  if (s.fotos) sec.append(el("div", { className: "fotos" }, el("img", { src: "assets/frango.jpg", alt: "Tapioca de frango" }), el("img", { src: "assets/carne.jpg", alt: "Tapioca de carne" })));
+  const v = s.itens.find((i) => i.video);
+  if (v) sec.append(el("button", { className: "destaque", onclick: () => escolher(ITENS[v.id]) }, filme(v), el("span", { className: "faixa" }, el("span", { textContent: v.nome }), el("span", { textContent: reais(v.preco) }), el("span", { className: "mais" })), el("small", { textContent: "Imagem ilustrativa" })));
   for (const i of s.itens) {
     const b = el("button", { className: "item" }, el("span", { className: "l" }, el("span", { className: "n", hidden: true }), el("span", { textContent: i.nome }), el("i"), el("span", { className: "preco", textContent: reais(i.preco) }), el("span", { className: "mais" })), i.nota ? el("small", { textContent: i.nota }) : null);
     b.dataset.id = i.id; b.onclick = () => (i.escolhas || i.extras ? escolher(ITENS[i.id]) : juntar({ i: i.id, q: 1, e: [], x: [] })); sec.append(b);
@@ -99,8 +105,8 @@ function escolher(it) {
     const c = el("input", { type: limite === 1 ? "radio" : "checkbox", name: titulo });
     c.onchange = () => { if (limite === 1) marcados.splice(0, 1, n); else if (!c.checked) marcados.splice(marcados.indexOf(n), 1); else if (limite && marcados.length >= limite) c.checked = false; else marcados.push(n); marcados.sort((a, b) => a - b); atual(); };
     return el("label", { className: "op" }, c, el("span", { textContent: nome }), v ? "+ " + reais(v) : ""); }));
-  d.replaceChildren(fecha(d), el("h3", { textContent: it.titulo }), it.escolhas ? grupo(it.qtos > 1 ? `Escolha ${it.qtos} recheios` : "Sabor", it.escolhas.map((n) => [n]), e, it.qtos) : "", it.extras ? grupo("Acréscimos, se quiser", it.extras, x) : "", ok);
-  ok.onclick = () => { juntar({ i: it.id, q: 1, e, x }); d.close(); }; atual(); d.showModal(); d.scrollTop = 0;
+  d.replaceChildren(it.video ? el("div", { className: "palco" }, filme(it), el("small", { textContent: "Imagem ilustrativa" })) : "", fecha(d), el("h3", { textContent: it.titulo }), it.escolhas ? grupo(it.qtos > 1 ? `Escolha ${it.qtos} recheios` : "Sabor", it.escolhas.map((n) => [n]), e, it.qtos) : "", it.extras ? grupo("Acréscimos, se quiser", it.extras, x) : "", ok);
+  ok.onclick = () => { juntar({ i: it.id, q: 1, e, x }); d.close(); }; atual(); d.onclose = () => d.querySelector("video")?.pause(); d.showModal(); d.scrollTop = 0;
 }
 const linhas = (ls, extra) => ls.map((l) => { const r = lerLinha(l); return r && el("div", { className: "cl" }, el("div", {}, el("b", { textContent: (extra ? "" : r.q + "x ") + r.titulo }), r.escolhas.length ? el("small", { textContent: r.escolhas.join(" e ") }) : "", r.extras.length ? el("small", { textContent: "Com acréscimo de " + r.extras.join(", ").toLowerCase() }) : "", el("small", { textContent: reais(r.total) })), extra ? extra(l) : ""); });
 function abrirSacola(erro) {

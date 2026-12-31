@@ -9,7 +9,8 @@ const SECOES = [
     { id: "t1", nome: "Tradicional manteiga", preco: 3.5 },
     { id: "t2", nome: "Com ovo", preco: 4.5 },
     { id: "t3", nome: "Mista", preco: 10, extras: RECHEIO },
-    { id: "t4", nome: "Sertaneja", preco: 11, extras: RECHEIO },
+    { id: "t4", nome: "Sertaneja", preco: 11, video: "assets/sertaneja", // imagem feita por IA a partir da foto do cardápio: só para demonstração
+      extras: RECHEIO },
     { id: "t5", nome: "Frango com queijo", preco: 10, extras: RECHEIO },
     { id: "t6", nome: "Frango com catupiry", preco: 10, extras: RECHEIO },
     { id: "t7", nome: "Pizza", preco: 10, extras: RECHEIO },
