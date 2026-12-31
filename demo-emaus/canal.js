@@ -6,6 +6,7 @@ const local = {
   ver_pedido({ p_id }) { return guarda.ler().filter((x) => x.id === p_id).map(({ numero, status }) => ({ numero, status })); },
   listar_pedidos() { return guarda.ler().filter((x) => x.status < 3).map((x) => ({ ...x, segundos: Math.floor((Date.now() - x.criado) / 1000) })); },
   mudar_status({ p_id, p_status }) { guarda.gravar(guarda.ler().map((x) => (x.id === p_id ? { ...x, status: p_status } : x))); },
+  cancelar_pedido({ p_id }) { guarda.gravar(guarda.ler().map((x) => (x.id === p_id && x.tipo === "pedido" && x.status === 0 ? { ...x, tipo: "chamado", itens: [...x.itens, { cancelado: true }] } : x))); return guarda.ler().some((x) => x.id === p_id && x.tipo === "chamado"); },
   zerar() { guarda.gravar([]); },
 };
 async function chamar(fn, dados = {}) {

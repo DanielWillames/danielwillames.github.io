@@ -45,11 +45,11 @@ async function mudar(p, s, b) { b.disabled = ocupado = true; try { await chamar(
 // O nome vai junto dos itens, como { nome }, para não precisar mudar o banco.
 const nomeDe = (p) => String(p.itens.find((l) => l?.nome)?.nome || "").slice(0, 20);
 function desenhar(ps) {
-  const novos = vistos ? ps.filter((p) => !vistos.has(p.id)) : []; if (novos.length) bipe();
-  vistos = new Set([...(vistos || []), ...ps.map((p) => p.id)]);
+  const novos = vistos ? ps.filter((p) => !vistos.has(p.id + p.tipo)) : []; if (novos.length) bipe();
+  vistos = new Set([...(vistos || []), ...ps.map((p) => p.id + p.tipo)]);
   const tempo = (p) => (p.segundos < 60 ? "agora" : `há ${Math.floor(p.segundos / 60)} min`);
-  const marca = JSON.stringify(ps.map((p) => [p.id, p.status, tempo(p)])); if (marca === ultimo) return; ultimo = marca;
-  $("#chamados").replaceChildren(...ps.filter((p) => p.tipo === "chamado").map((p) => { const b = el("button", { textContent: "Atendido", onclick: () => mudar(p, 3, b) }); return el("div", {}, `Mesa ${p.mesa} chamou o atendente`, b); }));
+  const marca = JSON.stringify(ps.map((p) => [p.id, p.tipo, p.status, tempo(p)])); if (marca === ultimo) return; ultimo = marca;
+  $("#chamados").replaceChildren(...ps.filter((p) => p.tipo === "chamado").map((p) => { const saiu = p.itens.some((l) => l?.cancelado), b = el("button", { textContent: saiu ? "Entendi" : "Atendido", onclick: () => mudar(p, 3, b) }); return el("div", {}, saiu ? `Cancelado: pedido ${p.numero}, mesa ${p.mesa}${nomeDe(p) ? ", " + nomeDe(p) : ""}` : `Mesa ${p.mesa} chamou o atendente`, b); }));
   $("#quadro").replaceChildren(...COLUNAS.map(([nome, acao, vazio], s) => {
     const c = ps.filter((p) => p.tipo === "pedido" && p.status === s);
     return el("section", {}, el("h2", { textContent: `${nome} (${c.length})` }), ...(c.length ? c.map((p) => {
