@@ -1,0 +1,67 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#15110d">
+<title>Caixa | Demonstração Padaria Emaús</title>
+<style>
+@font-face{font-family:Sora;src:url(assets/sora-latin.woff2) format("woff2");font-weight:100 800}
+:root{--gema:#efb63e;--preto:#15110d;--vermelho:#a92a1e;--massa:#fffaf0}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:500 18px/1.35 Sora,system-ui,sans-serif;background:var(--preto);color:var(--massa);min-height:100dvh}
+button,input{font:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+header{display:flex;align-items:center;gap:20px;padding:12px 20px;border-bottom:3px solid var(--gema)}header img{width:100px;height:auto}header p{flex:1;font-size:15px}
+#zerar{background:none;color:inherit;border:2px solid #7d7264;border-radius:8px;padding:9px 14px;font-size:15px}
+#erro{background:var(--vermelho);padding:12px 20px;font-weight:700}
+#entrada{max-width:460px;margin:12vh auto;padding:0 20px}#entrada h1{font-size:34px;line-height:1.15;margin-bottom:12px}#entrada input{display:block;width:100%;padding:14px;border-radius:8px;border:0;margin:18px 0 0;cursor:text}
+.bt{width:100%;border:0;border-radius:8px;background:var(--vermelho);color:#fff;font-weight:800;font-size:19px;padding:16px;margin-top:16px}
+.leve{background:none;border:2px solid var(--preto);color:var(--preto);font-size:16px;padding:12px;margin-top:10px}.sim{background:var(--preto);color:var(--gema);margin-top:10px}.certeza{font-weight:800;margin-top:16px}
+#vazio{padding:24px 20px;color:#b3a896}#contas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:16px 20px;align-items:start}
+.c{background:var(--massa);color:var(--preto);border-radius:10px}.c>button{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:12px;background:none;border:0;color:inherit;padding:16px;text-align:left}
+.c strong{font-size:30px;font-weight:800}.c b{font-size:24px;white-space:nowrap}.c small{display:block;font-size:15px;font-weight:600}.d{padding:0 16px 16px}
+.d h3{font-size:19px;border-top:2px dashed var(--preto);padding-top:10px;margin-top:10px}.d li{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-weight:700}.d ul{list-style:none;padding:0}.falta{color:var(--vermelho);font-weight:800;font-size:15px}
+.bt{width:100%;border:0;border-radius:8px;background:var(--vermelho);color:#fff;font-weight:800;font-size:19px;padding:16px;margin-top:16px}
+.leve{background:none;border:2px solid var(--preto);color:var(--preto);font-size:16px;padding:12px;margin-top:10px}.certeza{font-weight:800;margin-top:16px}
+</style></head><body>
+<header><img src="assets/logo.webp" alt="Padaria Emaús" width="520" height="285"><p id="info">Demonstração</p></header>
+<p id="erro" role="alert" hidden></p>
+<form id="entrada"><h1>Caixa</h1><p>Contas em aberto por mesa. Confira os itens e toque em Pago depois de receber.</p><input id="pin" type="password" placeholder="PIN da cozinha" aria-label="PIN da cozinha" autocomplete="off" hidden><button class="bt">Abrir</button></form>
+<div id="tela" hidden><p id="vazio" hidden>Nenhuma conta em aberto.</p><div id="contas"></div></div>
+<script>const VERSAO = "20270102-1";</script><script src="config.js?v=7"></script><script src="cardapio.js?v=7"></script><script src="canal.js?v=7"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+let pin = localStorage.getItem("emaus-pin") || "", lista = [], aberta = null, certeza = null, falhou = false, ultimo = "", ocupado = false;
+$("#pin").hidden = TESTE; $("#pin").value = pin;
+if (TESTE) $("#info").textContent = "Demonstração em modo de teste, só neste aparelho";
+conferirVersao();
+function falha(e) { const p = $("#erro"); p.hidden = !e; if (e) p.textContent = e.message === "pin errado" ? "PIN errado. Confira e tente de novo." : "Sem conexão. As contas podem estar desatualizadas. Tentando de novo..."; }
+$("#entrada").onsubmit = async (e) => {
+  e.preventDefault(); pin = $("#pin").value.trim();
+  try { desenhar(await chamar("listar_contas", { p_pin: pin })); } catch (x) { return falha(x); }
+  falha(); localStorage.setItem("emaus-pin", pin); $("#entrada").hidden = true; $("#tela").hidden = false; setTimeout(ciclo, 3000);
+};
+async function atualizar() { try { desenhar(await chamar("listar_contas", { p_pin: pin })); falha(); } catch (e) { falha(e); } }
+async function ciclo() { if (!ocupado) await atualizar(); setTimeout(ciclo, 3000); }
+const nomeDe = (p) => String(p.itens.find((l) => l?.nome)?.nome || "").slice(0, 20);
+async function pagar(ids, b) {
+  b.disabled = ocupado = true; falhou = false;
+  try { await chamar("pagar_pedidos", { p_pin: pin, p_ids: ids }); aberta = certeza = null; await atualizar(); } catch { falhou = true; desenhar(lista); }
+  ocupado = false;
+}
+function conta(mesa, ps) {
+  const total = ps.reduce((s, p) => s + somar(p.itens), 0), ids = ps.map((p) => p.id), nomes = [...new Set(ps.map(nomeDe).filter(Boolean))].join(", ");
+  const topo = el("button", { onclick: () => { aberta = aberta === mesa ? null : mesa; certeza = null; falhou = false; desenhar(lista); } }, el("span", {}, el("strong", { textContent: "Mesa " + mesa }), el("small", { textContent: nomes })), el("b", { textContent: reais(total) }));
+  topo.setAttribute("aria-expanded", aberta === mesa);
+  const caixa = el("article", { className: "c" }, topo); caixa.dataset.mesa = mesa; if (aberta !== mesa) return caixa;
+  const d = el("div", { className: "d" }, ...ps.map((p) => el("section", {}, el("h3", { textContent: `Pedido ${p.numero}${nomeDe(p) ? ", " + nomeDe(p) : ""}` }), p.status < 3 ? el("p", { className: "falta", textContent: "Ainda não foi entregue" }) : "",
+    el("ul", {}, ...p.itens.map(lerLinha).filter(Boolean).map((l) => el("li", {}, el("span", {}, `${l.q}x ${l.titulo}`, el("small", { textContent: [...l.escolhas, ...l.extras.map((x) => "+ " + x.toLowerCase())].join(", ") })), el("span", { textContent: reais(l.total) })))))));
+  // A confirmação vale só para os pedidos que estavam na tela: se entrar outro, pergunta de novo.
+  if (certeza !== ids.join()) d.append(el("button", { className: "bt", textContent: "Pago", onclick: () => { certeza = ids.join(); desenhar(lista); } }));
+  else { const sim = el("button", { className: "bt", textContent: "Sim, recebi", onclick: () => pagar(ids, sim) });
+    d.append(el("p", { className: "certeza", textContent: falhou ? "Não deu para registrar. Tente de novo." : `Recebeu ${reais(total)} da mesa ${mesa}?` }), sim, el("button", { className: "bt leve", textContent: "Não, voltar", onclick: () => { certeza = null; desenhar(lista); } })); }
+  caixa.append(d); return caixa;
+}
+function desenhar(ps) {
+  lista = ps;
+  const marca = JSON.stringify([aberta, certeza, falhou, ps.map((p) => [p.id, p.status])]); if (marca === ultimo) return; ultimo = marca;
+  const mesas = [...new Set(ps.map((p) => p.mesa))];
+  $("#vazio").hidden = !!mesas.length;
+  $("#contas").replaceChildren(...mesas.map((m) => conta(m, ps.filter((p) => p.mesa === m))));
+}
+</script></body></html>
