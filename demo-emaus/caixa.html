@@ -18,12 +18,13 @@ header{display:flex;align-items:center;gap:20px;padding:12px 20px;border-bottom:
 .d h3{font-size:19px;border-top:2px dashed var(--preto);padding-top:10px;margin-top:10px}.d li{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-weight:700}.d ul{list-style:none;padding:0}.falta{color:var(--vermelho);font-weight:800;font-size:15px}
 .bt{width:100%;border:0;border-radius:8px;background:var(--vermelho);color:#fff;font-weight:800;font-size:19px;padding:16px;margin-top:16px}
 .leve{background:none;border:2px solid var(--preto);color:var(--preto);font-size:16px;padding:12px;margin-top:10px}.certeza{font-weight:800;margin-top:16px}
+.titulo{flex:1}.titulo h1{font-size:26px;font-weight:800;color:var(--gema);line-height:1.2}
 </style></head><body>
-<header><img src="assets/logo.webp" alt="Padaria Emaús" width="520" height="285"><p id="info">Demonstração</p></header>
+<header><img src="assets/logo.webp" alt="Padaria Emaús" width="520" height="285"><div class="titulo"><h1>Tela do caixa</h1><p id="info">Demonstração</p></div></header>
 <p id="erro" role="alert" hidden></p>
 <form id="entrada"><h1>Caixa</h1><p>Contas em aberto por mesa. Confira os itens e toque em Pago depois de receber.</p><input id="pin" type="password" placeholder="PIN da cozinha" aria-label="PIN da cozinha" autocomplete="off" hidden><button class="bt">Abrir</button></form>
 <div id="tela" hidden><p id="vazio" hidden>Nenhuma conta em aberto.</p><div id="contas"></div></div>
-<script>const VERSAO = "20270102-1";</script><script src="config.js?v=7"></script><script src="cardapio.js?v=7"></script><script src="canal.js?v=7"></script>
+<script>const VERSAO = "20270102-2";</script><script src="config.js?v=8"></script><script src="cardapio.js?v=8"></script><script src="canal.js?v=8"></script>
 <script>
 const $ = (s) => document.querySelector(s);
 let pin = localStorage.getItem("emaus-pin") || "", lista = [], aberta = null, certeza = null, falhou = false, ultimo = "", ocupado = false;

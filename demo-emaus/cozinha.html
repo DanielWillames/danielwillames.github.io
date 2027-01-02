@@ -19,12 +19,13 @@ header{display:flex;align-items:center;gap:20px;padding:12px 20px;border-bottom:
 .p h3{font-size:24px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}.p .chame{background:var(--gema);border-radius:7px;padding:8px 12px;margin-top:8px}.p ul{list-style:none;padding:8px 0 0;border-top:2px dashed var(--preto);margin-top:8px}.p li{padding:5px 0;font-weight:700;font-size:20px}.p small{display:block;font-size:17px;font-weight:600;padding-left:34px}.obs{border:2px solid var(--vermelho);border-radius:6px;padding:8px 10px;margin-top:8px;font-weight:700;overflow-wrap:anywhere}
 @media(max-width:720px){#quadro{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.p.entrou{animation:chega .45s ease-out}@keyframes chega{from{transform:translateY(-30px);opacity:0}}}
+.titulo{flex:1}.titulo h1{font-size:26px;font-weight:800;color:var(--gema);line-height:1.2}
 </style></head><body>
-<header><img src="assets/logo.webp" alt="Padaria Emaús" width="520" height="285"><p id="info">Demonstração</p><button id="zerar" hidden>Limpar pedidos</button></header>
+<header><img src="assets/logo.webp" alt="Padaria Emaús" width="520" height="285"><div class="titulo"><h1>Tela da cozinha</h1><p id="info">Demonstração</p></div><button id="zerar" hidden>Limpar pedidos</button></header>
 <p id="erro" role="alert" hidden></p>
 <form id="entrada"><h1>Pedidos da cozinha</h1><p>Deixe esta tela aberta. Um aviso sonoro toca quando chega pedido.</p><input id="pin" type="password" placeholder="PIN da cozinha" aria-label="PIN da cozinha" autocomplete="off" hidden><button class="bt">Começar</button></form>
 <div id="tela" hidden><div id="chamados" aria-live="polite"></div><div id="quadro"></div></div>
-<script>const VERSAO = "20270102-1";</script><script src="config.js?v=7"></script><script src="cardapio.js?v=7"></script><script src="canal.js?v=7"></script>
+<script>const VERSAO = "20270102-2";</script><script src="config.js?v=8"></script><script src="cardapio.js?v=8"></script><script src="canal.js?v=8"></script>
 <script>
 const $ = (s) => document.querySelector(s);
 const COLUNAS = [["Novos", "Começar preparo", "Nenhum pedido novo"], ["Em preparo", "Marcar como pronto", "Nada na chapa"], ["Prontos para levar", "Entregue na mesa", "Nada esperando"]];
