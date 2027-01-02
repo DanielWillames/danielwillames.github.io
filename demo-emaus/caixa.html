@@ -15,7 +15,7 @@ header{display:flex;align-items:center;gap:20px;padding:12px 20px;border-bottom:
 #vazio{padding:24px 20px;color:#b3a896}#contas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:16px 20px;align-items:start}
 .c{background:var(--massa);color:var(--preto);border-radius:10px}.c>button{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:12px;background:none;border:0;color:inherit;padding:16px;text-align:left}
 .c strong{font-size:30px;font-weight:800}.c b{font-size:24px;white-space:nowrap}.c small{display:block;font-size:15px;font-weight:600}.d{padding:0 16px 16px}
-.d h3{font-size:19px;border-top:2px dashed var(--preto);padding-top:10px;margin-top:10px}.d li{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-weight:700}.d ul{list-style:none;padding:0}.falta{color:var(--vermelho);font-weight:800;font-size:15px}
+.d h3{font-size:19px;border-top:2px dashed var(--preto);padding-top:10px;margin-top:10px}.d li{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-weight:700}.d ul{list-style:none;padding:0}.falta{color:var(--vermelho);font-weight:800;font-size:15px}.foi{font-weight:600;font-size:15px}
 .bt{width:100%;border:0;border-radius:8px;background:var(--vermelho);color:#fff;font-weight:800;font-size:19px;padding:16px;margin-top:16px}
 .leve{background:none;border:2px solid var(--preto);color:var(--preto);font-size:16px;padding:12px;margin-top:10px}.certeza{font-weight:800;margin-top:16px}
 .titulo{flex:1}.titulo h1{font-size:26px;font-weight:800;color:var(--gema);line-height:1.2}
@@ -24,7 +24,7 @@ header{display:flex;align-items:center;gap:20px;padding:12px 20px;border-bottom:
 <p id="erro" role="alert" hidden></p>
 <form id="entrada"><h1>Caixa</h1><p>Contas em aberto por mesa. Confira os itens e toque em Pago depois de receber.</p><input id="pin" type="password" placeholder="PIN da cozinha" aria-label="PIN da cozinha" autocomplete="off" hidden><button class="bt">Abrir</button></form>
 <div id="tela" hidden><p id="vazio" hidden>Nenhuma conta em aberto.</p><div id="contas"></div></div>
-<script>const VERSAO = "20270102-2";</script><script src="config.js?v=8"></script><script src="cardapio.js?v=8"></script><script src="canal.js?v=8"></script>
+<script>const VERSAO = "20270102-3";</script><script src="config.js?v=9"></script><script src="cardapio.js?v=9"></script><script src="canal.js?v=9"></script>
 <script>
 const $ = (s) => document.querySelector(s);
 let pin = localStorage.getItem("emaus-pin") || "", lista = [], aberta = null, certeza = null, falhou = false, ultimo = "", ocupado = false;
@@ -50,7 +50,7 @@ function conta(mesa, ps) {
   const topo = el("button", { onclick: () => { aberta = aberta === mesa ? null : mesa; certeza = null; falhou = false; desenhar(lista); } }, el("span", {}, el("strong", { textContent: "Mesa " + mesa }), el("small", { textContent: nomes })), el("b", { textContent: reais(total) }));
   topo.setAttribute("aria-expanded", aberta === mesa);
   const caixa = el("article", { className: "c" }, topo); caixa.dataset.mesa = mesa; if (aberta !== mesa) return caixa;
-  const d = el("div", { className: "d" }, ...ps.map((p) => el("section", {}, el("h3", { textContent: `Pedido ${p.numero}${nomeDe(p) ? ", " + nomeDe(p) : ""}` }), p.status < 3 ? el("p", { className: "falta", textContent: "Ainda não foi entregue" }) : "",
+  const d = el("div", { className: "d" }, ...ps.map((p) => el("section", {}, el("h3", { textContent: `Pedido ${p.numero}${nomeDe(p) ? ", " + nomeDe(p) : ""}` }), el("p", { className: p.status < 3 ? "falta" : "foi", textContent: ["Esperando a cozinha", "Em preparo, não entregue", "Pronto, ainda não entregue", "Entregue na mesa"][p.status] }),
     el("ul", {}, ...p.itens.map(lerLinha).filter(Boolean).map((l) => el("li", {}, el("span", {}, `${l.q}x ${l.titulo}`, el("small", { textContent: [...l.escolhas, ...l.extras.map((x) => "+ " + x.toLowerCase())].join(", ") })), el("span", { textContent: reais(l.total) })))))));
   // A confirmação vale só para os pedidos que estavam na tela: se entrar outro, pergunta de novo.
   if (certeza !== ids.join()) d.append(el("button", { className: "bt", textContent: "Pago", onclick: () => { certeza = ids.join(); desenhar(lista); } }));
