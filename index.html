@@ -135,6 +135,9 @@
   @media (min-width: 640px) and (max-width: 1023px) { #servicos, #trabalhos, #como-funciona, #exemplos, #setores { --h: 2 } }
   @media (max-width: 639px) { #servicos .panel, #como-funciona .panel { --p-h: 200px; } #servicos, #exemplos, #setores { --hm: 2 } .faq__photo { display: none; } }
 
+  /* carrosséis: em tela estreita o bloco cresce até caber as três capas, do mesmo tamanho */
+  @media (max-width: 1023px) { #trabalhos > .wrap > .fill { flex: none; } #trabalhos .grid > .tile:last-child { grid-column: 4 / span 6; } }
+
   /* segmentos: seletor "Qual é o seu negócio?" */
   .seg__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--s-5); }
   .seg__tab { font: 500 15px/1 var(--font-text); color: var(--muted); background: #11265a; border: 1px solid #2a4380; border-radius: 99px; padding: 10px 16px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
@@ -929,7 +932,7 @@
         <div class="span-2 footer__col"><h3>Contato</h3><ul><li><a href="https://wa.me/5584988674691">WhatsApp</a></li><li><a href="mailto:willamesstore@gmail.com">E-mail</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 Willames Store · D W DA S ASEVEDO COMERCIO E SERVICOS · CNPJ 43.743.105/0001-43 · Parnamirim-RN &nbsp; <a href="politica-de-privacidade.html">Política de Privacidade</a></span>
+        <span>&copy; 2027 Willames Store · D W DA S ASEVEDO COMERCIO E SERVICOS · CNPJ 43.743.105/0001-43 · Parnamirim-RN &nbsp; <a href="politica-de-privacidade.html">Política de Privacidade</a></span>
         <div class="socials"></div>
         <a class="credits" href="credits.html">Fotos via Wikimedia Commons</a>
       </div>
