@@ -44,3 +44,14 @@ function lerLinha(l) {
 const somar = (ls) => ls.reduce((s, l) => s + (lerLinha(l)?.total || 0), 0);
 // Monta elementos sem innerHTML: o que o cliente digita nunca vira código na tela da cozinha.
 function el(tag, props = {}, ...filhos) { const n = Object.assign(document.createElement(tag), props); n.append(...filhos.filter((f) => f != null && f !== "")); return n; }
+// Lista recolhida de pedidos finalizados (cozinha: entregues; caixa: pagos).
+function finalizados(caixa, titulo, ps, comValor) {
+  const total = ps.reduce((s, p) => s + somar(p.itens), 0);
+  caixa.hidden = false;
+  caixa.querySelector("summary").textContent = `${titulo} (${ps.length})` + (comValor ? `: ${reais(total)}` : "");
+  caixa.querySelector("ul").replaceChildren(...(ps.length ? ps.map((p) => {
+    const nome = String(p.itens.find((l) => l?.nome)?.nome || "").slice(0, 20), hora = new Date(p.criado).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    return el("li", {}, el("b", {}, `Mesa ${p.mesa}${nome ? ", " + nome : ""}` + (comValor ? `: ${reais(somar(p.itens))}` : "")),
+      el("small", { textContent: `Pedido ${p.numero}, feito às ${hora}. ` + p.itens.map(lerLinha).filter(Boolean).map((l) => `${l.q}x ${l.titulo}`).join(", ") }));
+  }) : [el("li", { textContent: "Nenhum ainda." })]));
+}

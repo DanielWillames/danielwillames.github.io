@@ -10,6 +10,7 @@ const local = {
   cancelar_na_cozinha({ p_id }) { guarda.gravar(guarda.ler().map((x) => (x.id === p_id && x.tipo === "pedido" && x.status < 3 ? { ...x, status: 3, itens: [...x.itens, { cancelado: true }] } : x))); },
   listar_contas() { return guarda.ler().filter((x) => x.tipo === "pedido" && !x.pago && !x.itens.some((l) => l?.cancelado)).sort((a, b) => a.mesa - b.mesa || a.criado - b.criado); },
   pagar_pedidos({ p_ids }) { guarda.gravar(guarda.ler().map((x) => (p_ids.includes(x.id) ? { ...x, pago: true } : x))); },
+  listar_finalizados() { return guarda.ler().filter((x) => x.tipo === "pedido" && (x.status === 3 || x.pago) && !x.itens.some((l) => l?.cancelado)).reverse(); },
   zerar() { guarda.gravar([]); },
 };
 // O navegador guarda a página por até 10 minutos. Se há versão nova no ar, recarrega (uma vez por versão).

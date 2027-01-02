@@ -20,12 +20,13 @@ header{display:flex;align-items:center;gap:20px;padding:12px 20px;border-bottom:
 @media(max-width:720px){#quadro{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.p.entrou{animation:chega .45s ease-out}@keyframes chega{from{transform:translateY(-30px);opacity:0}}}
 .titulo{flex:1}.titulo h1{font-size:26px;font-weight:800;color:var(--gema);line-height:1.2}
+#feitos{margin:8px 20px 24px;border-top:2px solid #7d7264;padding-top:12px}#feitos summary{font-size:21px;font-weight:700;cursor:pointer;padding:6px 0}#feitos ul{list-style:none;padding:0}#feitos li{padding:10px 0;border-bottom:1px dashed #7d7264}#feitos small{display:block;font-size:15px;color:#b3a896}
 </style></head><body>
 <header><img src="assets/logo.webp" alt="Padaria Emaús" width="520" height="285"><div class="titulo"><h1>Tela da cozinha</h1><p id="info">Demonstração</p></div><button id="zerar" hidden>Limpar pedidos</button></header>
 <p id="erro" role="alert" hidden></p>
 <form id="entrada"><h1>Pedidos da cozinha</h1><p>Deixe esta tela aberta. Um aviso sonoro toca quando chega pedido.</p><input id="pin" type="password" placeholder="PIN da cozinha" aria-label="PIN da cozinha" autocomplete="off" hidden><button class="bt">Começar</button></form>
-<div id="tela" hidden><div id="chamados" aria-live="polite"></div><div id="quadro"></div></div>
-<script>const VERSAO = "20270102-3";</script><script src="config.js?v=9"></script><script src="cardapio.js?v=9"></script><script src="canal.js?v=9"></script>
+<div id="tela" hidden><div id="chamados" aria-live="polite"></div><div id="quadro"></div><details id="feitos" hidden><summary></summary><ul></ul></details></div>
+<script>const VERSAO = "20270102-4";</script><script src="config.js?v=10"></script><script src="cardapio.js?v=10"></script><script src="canal.js?v=10"></script>
 <script>
 const $ = (s) => document.querySelector(s);
 const COLUNAS = [["Novos", "Começar preparo", "Nenhum pedido novo"], ["Em preparo", "Marcar como pronto", "Nada na chapa"], ["Prontos para levar", "Entregue na mesa", "Nada esperando"]];
@@ -43,8 +44,11 @@ $("#entrada").onsubmit = async (e) => {
 };
 document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("#tela").hidden) acesa(); });
 async function atualizar() { try { desenhar(await chamar("listar_pedidos", { p_pin: pin })); falha(); } catch (e) { falha(e); } }
-async function ciclo() { if (!ocupado) await atualizar(); setTimeout(ciclo, 2000); }
-async function mudar(p, s, b) { b.disabled = ocupado = true; try { await chamar("mudar_status", { p_pin: pin, p_id: p.id, p_status: s }); await atualizar(); } catch (e) { falha(e); b.disabled = false; } ocupado = false; }
+// Sem o comando 5 no banco, a lista fica escondida e o resto funciona igual. Busca a cada 10 s, para não dobrar o consumo.
+async function entregues() { try { finalizados($("#feitos"), "Entregues", (await chamar("listar_finalizados", { p_pin: pin })).filter((p) => p.status === 3), false); } catch {} }
+let voltas = 0;
+async function ciclo() { if (!ocupado) await atualizar(); if (voltas++ % 5 === 0) await entregues(); setTimeout(ciclo, 2000); }
+async function mudar(p, s, b) { b.disabled = ocupado = true; try { await chamar("mudar_status", { p_pin: pin, p_id: p.id, p_status: s }); await atualizar(); if (s === 3) await entregues(); } catch (e) { falha(e); b.disabled = false; } ocupado = false; }
 // O nome vai junto dos itens, como { nome }, para não precisar mudar o banco.
 const nomeDe = (p) => String(p.itens.find((l) => l?.nome)?.nome || "").slice(0, 20);
 function desistencia(p) {
@@ -71,5 +75,5 @@ function desenhar(ps) {
     }) : [el("p", { className: "vazio", textContent: vazio })]));
   }));
 }
-$("#zerar").onclick = async () => { if (!confirm("Apagar todos os pedidos da demonstração?")) return; try { await chamar("zerar", { p_pin: pin }); await atualizar(); } catch (e) { falha(e); } };
+$("#zerar").onclick = async () => { if (!confirm("Apagar todos os pedidos da demonstração?")) return; try { await chamar("zerar", { p_pin: pin }); await atualizar(); await entregues(); } catch (e) { falha(e); } };
 </script></body></html>
