@@ -1,3 +1,4 @@
+// Item novo aqui precisa entrar também na lista de códigos do banco (supabase-6-validacao.sql).
 // Preços do cardápio impresso da padaria (foto de 30/12/2026).
 const COMUNS = ["Acerola", "Abacaxi", "Goiaba", "Manga", "Mangaba", "Caju", "Cajá"];
 const ESPECIAIS = ["Graviola", "Morango", "Maracujá", "Uva", "Laranja"];
@@ -37,7 +38,7 @@ const reais = (v) => "R$ " + v.toFixed(2).replace(".", ",");
 // Linha do pedido: { i: id, q: quantidade, e: [índices das escolhas], x: [índices dos acréscimos] }
 function lerLinha(l) {
   const it = l && ITENS[l.i]; if (!it) return null;
-  const e = (l.e || []).map((n) => it.escolhas?.[n]).filter(Boolean), x = (l.x || []).map((n) => it.extras?.[n]).filter(Boolean);
+  const e = [].concat(l.e || []).map((n) => it.escolhas?.[n]).filter(Boolean), x = [].concat(l.x || []).map((n) => it.extras?.[n]).filter(Boolean);
   const q = Math.min(20, Math.max(1, parseInt(l.q) || 1));
   return { titulo: it.titulo, q, escolhas: e, extras: x.map((a) => a[0]), total: q * (it.preco + x.reduce((s, a) => s + a[1], 0)) };
 }
